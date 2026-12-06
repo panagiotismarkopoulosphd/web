@@ -3,7 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panagiotis Markopoulos, Ph.D.</title>
+  <title>Panagiotis Markopoulos, Ph.D. | UT San Antonio</title>
+  <meta name="description" content="Panagiotis (Panos) Markopoulos, Associate Professor of Computer Engineering and Computer Science at The University of Texas at San Antonio (CAICC) and Director of the MILOS Lab. Research in machine learning, signal processing, and quantum computing." />
+  <link rel="canonical" href="https://markopoulos.us/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://markopoulos.us/" />
+  <meta property="og:title" content="Panagiotis Markopoulos, Ph.D. | UT San Antonio" />
+  <meta property="og:description" content="Associate Professor, Computer Engineering and Computer Science, UT San Antonio. Director, MILOS Lab. Machine learning, signal processing, quantum computing." />
+  <meta property="og:image" content="https://markopoulos.us/markopoulos-400.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Panagiotis Markopoulos, Ph.D. | UT San Antonio" />
+  <meta name="twitter:description" content="Associate Professor, Computer Engineering and Computer Science, UT San Antonio. Director, MILOS Lab." />
+  <meta name="twitter:image" content="https://markopoulos.us/markopoulos-400.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Panagiotis (Panos) Markopoulos","jobTitle":"Associate Professor","affiliation":{"@type":"CollegeOrUniversity","name":"The University of Texas at San Antonio"},"url":"https://markopoulos.us/","image":"https://markopoulos.us/markopoulos-400.jpg","email":"mailto:panagiotis.markopoulos@utsa.edu","sameAs":["https://scholar.google.com/citations?user=8NPXGZkAAAAJ","https://orcid.org/0000-0001-9686-779X","https://www.linkedin.com/in/panagiotis-panos-markopoulos-phd-750b5842/"]}
+  </script>
   <style>
 :root {
   --bg: #ffffff;
@@ -27,7 +42,7 @@ body.dark {
   --accent: #b4c9f0;
   --card: #161920;
 }
-body.dark h1, body.dark h2, body.dark strong { color: var(--heading); }
+body.dark h1, body.dark h2, body.dark h3, body.dark strong { color: var(--heading); }
 body.dark a { color: var(--link); }
 * { box-sizing: border-box; }
 body { padding-top: 48px;
@@ -40,7 +55,7 @@ body { padding-top: 48px;
 }
 a { color: var(--link); text-decoration: underline; }
 a:hover { text-decoration: underline; }
-h1 {
+h2.sec {
   scroll-margin-top: 60px;
   font-size: 1.35em;
   color: var(--heading);
@@ -48,7 +63,7 @@ h1 {
   padding-bottom: 0.2em;
   margin-top: 1.6em;
 }
-h2 { scroll-margin-top: 60px; font-size: 1.1em; color: var(--heading); margin-top: 1.2em; }
+h3.sub { scroll-margin-top: 60px; font-size: 1.1em; color: var(--heading); margin-top: 1.2em; }
 img { max-width: 100%; height: auto; }
 
 /* Top bar */
@@ -94,10 +109,11 @@ img { max-width: 100%; height: auto; }
 }
 #layout-menu a {
   display: block;
-  padding: 6px 12px;
+  padding: 7px 12px;
   color: var(--nav-text);
-  font-size: 0.92em;
-  border-radius: 4px;
+  font-size: 0.86em;
+  border-radius: 8px;
+  text-decoration: none;
 }
 #layout-menu a:hover { background: var(--card); text-decoration: none; }
 #layout-content {
@@ -151,15 +167,12 @@ body.dark #toptitle strong { color: #e0ecff; }
 
 /* Print / PDF styles aiming for clean academic CV look */
 @media print {
-  .topbar, #layout-menu, .mobile-nav, #pub-search-container { display: none !important; }
-  body { padding-top: 48px; background: white; color: black; font-size: 10.5pt; }
+  .topbar, #layout-menu, .mobile-nav { display: none !important; }
+  body { padding-top: 0; background: white; color: black; font-size: 10.5pt; }
   .layout { display: block; }
   #layout-content { margin: 0; padding: 0; max-width: none; }
   a { color: black; text-decoration: none; }
-  h1 { page-break-after: avoid; border-bottom: 1px solid #333; }
-  body.print-resume #sec\:research,
-  body.print-resume #sec\:presentations,
-  body.print-resume #sec\:service { display: none !important; }
+  h2.sec { page-break-after: avoid; border-bottom: 1px solid #333; }
   @page { margin: 0.7in; }
 }
   
@@ -178,9 +191,8 @@ body.dark #toptitle strong { color: #e0ecff; }
 @media print {
   .section-search, .topbar, #layout-menu, .mobile-nav, #back-top { display: none !important; }
   img { display: none !important; }
-  body { padding-top: 48px; font-family: "Times New Roman", Times, serif !important; color: black !important; }
-  a, h1, h2, strong { color: black !important; }
-  body.print-pubs [id^="sec:"]:not(#sec\:research) { display: none !important; }
+  body { padding-top: 0; font-family: "Times New Roman", Times, serif !important; color: black !important; }
+  a, h1, h2, h3, strong { color: black !important; }
   @page {
   margin: 0.7in;
   size: letter;
@@ -207,18 +219,12 @@ body.dark .cv-table small { color:#aaa; }
     border-right: 1px solid var(--border);
   }
   #layout-menu a {
-    transition: background 0.15s, color 0.15s, padding-left 0.15s;
-    border-left: 3px solid transparent;
+    transition: background 0.15s, color 0.15s;
   }
-  #layout-menu a:hover {
-    background: var(--card);
-    border-left-color: var(--accent);
-    padding-left: 14px;
-  }
-  h1 {
+  h2.sec {
     position: relative;
   }
-  h1::after {
+  h2.sec::after {
     content: "";
     display: block;
     width: 48px;
@@ -280,12 +286,7 @@ body.dark .cv-table small { color:#aaa; }
   #back-top:hover { background: var(--link); }
   /* Slightly better list readability */
   ol, ul { padding-left: 1.4em; }
-  /* Active menu hint */
-  #layout-menu a.active {
-    border-left-color: var(--accent);
-    background: var(--card);
-    font-weight: 600;
-  }
+  /* Active menu styles live in the modern-nav block below */
 }
 
 @media screen {
@@ -356,48 +357,228 @@ body.dark .cv-table small { color:#aaa; }
   
 }
 .stat-box strong { color: var(--heading); }
+
+/* ===== Added Dec 2026: a11y, mobile top bar, heading classes, News column ===== */
+:root { --muted: #666; }
+body.dark { --muted: #9aa0a6; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip-link { position:absolute; left:-9999px; top:0; z-index:300; background:var(--accent); color:#fff !important; padding:8px 14px; border-radius:0 0 6px 0; font-family:system-ui,sans-serif; }
+.skip-link:focus { left:0; }
+/* name is now the page's single <h1>; keep the old look */
+h1#toptitle { font-size:1.6em; margin:0 0 0.4em; font-weight:normal; line-height:1.5; }
+h2.sec { margin-bottom:0.67em; }
+h3.sub { margin-bottom:0.83em; }
+/* top bar controls */
+.topbar #hamburger-btn { display:none; margin-right:auto; cursor:pointer; font-size:15px; font-family:system-ui,sans-serif; padding:4px 6px; color:var(--text); }
+.topbar .news-btn { display:none; }
+.export { position:relative; }
+.export > summary { list-style:none; padding:6px 12px; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:4px; cursor:pointer; font-size:13px; font-family:system-ui,sans-serif; user-select:none; }
+.export > summary::-webkit-details-marker { display:none; }
+.export-menu { position:absolute; right:0; top:calc(100% + 4px); background:var(--bg); border:1px solid var(--border); border-radius:6px; box-shadow:0 4px 16px rgba(0,0,0,0.12); padding:4px; display:flex; flex-direction:column; min-width:200px; z-index:120; }
+.topbar .export-menu button { text-align:left; border:none; background:none; padding:7px 10px; }
+.topbar .export-menu button:hover { background:var(--card); }
+/* News column */
+#news { width:300px; flex-shrink:0; position:sticky; top:48px; height:calc(100vh - 48px); display:flex; flex-direction:column; overflow:hidden; border-left:1px solid var(--border); background:var(--nav-bg); font-size:0.9em; }
+#news .news-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; padding:0.85em 1em 0.4em; }
+#news .news-title { font-size:1.2em; margin:0; color:var(--heading); }
+#news-years { flex:1; min-height:0; overflow-y:auto; padding:0 0.85em 1.6em; scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--text) 28%, transparent) transparent; }
+#news-years::-webkit-scrollbar { width:6px; }
+#news-years::-webkit-scrollbar-track { background:transparent; }
+#news-years::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--text) 22%, transparent); border-radius:3px; }
+#news h3 { font-size:1em; margin:1em 0 0.5em; color:var(--heading); border-bottom:1px solid var(--border); padding-bottom:4px; background:var(--nav-bg); position:sticky; top:0; z-index:1; }
+#news .news-count { color:var(--muted); font-weight:normal; font-size:0.85em; }
+.news-list { list-style:none; padding:0 !important; margin:0; display:flex; flex-direction:column; gap:7px; }
+.news-item { padding:8px 10px; border-radius:8px; line-height:1.4; }
+.news-meta { display:flex; gap:6px; align-items:center; font-family:system-ui,sans-serif; font-size:0.78em; color:var(--muted); margin-bottom:2px; }
+.news-tag { padding:0 7px; border-radius:9px; border:1px solid var(--border); background:var(--bg); color:var(--heading); font-weight:600; text-transform:uppercase; letter-spacing:0.03em; font-size:0.92em; }
+.news-tag[data-cat="Paper"] { color:#1f5fbf; border-color:#1f5fbf; background:#1f5fbf14; }
+.news-tag[data-cat="Patent"] { color:#6a3fb5; border-color:#6a3fb5; background:#6a3fb514; }
+.news-tag[data-cat="Award"] { color:#c27c0e; border-color:#c27c0e; background:#c27c0e14; }
+.news-tag[data-cat="Grant"] { color:#1e8a4c; border-color:#1e8a4c; background:#1e8a4c14; }
+.news-tag[data-cat="Position"] { color:#0c2340; border-color:#0c2340; background:#0c234014; }
+.news-tag[data-cat="Students"] { color:#0f8a8a; border-color:#0f8a8a; background:#0f8a8a14; }
+.news-tag[data-cat="Talk"] { color:#c2410c; border-color:#c2410c; background:#c2410c14; }
+.news-tag[data-cat="Event"] { color:#b0306b; border-color:#b0306b; background:#b0306b14; }
+.news-tag[data-cat="Outreach"] { color:#b0306b; border-color:#b0306b; background:#b0306b14; }
+.news-tag[data-cat="Editorial"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
+.news-tag[data-cat="Service"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
+.news-tag[data-cat="News"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
+body.dark .news-tag[data-cat="Paper"] { color:#7fb0ff; border-color:#7fb0ff; background:#7fb0ff26; }
+body.dark .news-tag[data-cat="Patent"] { color:#b99cf0; border-color:#b99cf0; background:#b99cf026; }
+body.dark .news-tag[data-cat="Award"] { color:#f2b84b; border-color:#f2b84b; background:#f2b84b26; }
+body.dark .news-tag[data-cat="Grant"] { color:#5fd08f; border-color:#5fd08f; background:#5fd08f26; }
+body.dark .news-tag[data-cat="Position"] { color:#9fb8de; border-color:#9fb8de; background:#9fb8de26; }
+body.dark .news-tag[data-cat="Students"] { color:#5fd3d3; border-color:#5fd3d3; background:#5fd3d326; }
+body.dark .news-tag[data-cat="Talk"] { color:#ff9a5c; border-color:#ff9a5c; background:#ff9a5c26; }
+body.dark .news-tag[data-cat="Event"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
+body.dark .news-tag[data-cat="Outreach"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
+body.dark .news-tag[data-cat="Editorial"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+body.dark .news-tag[data-cat="Service"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+body.dark .news-tag[data-cat="News"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+/* Soft category cards — no left bars; ~8% tint in light, slightly stronger in dark */
+.news-item:has(.news-tag[data-cat="Paper"]) { background:#1f5fbf14; }
+.news-item:has(.news-tag[data-cat="Patent"]) { background:#6a3fb514; }
+.news-item:has(.news-tag[data-cat="Award"]) { background:#c27c0e14; }
+.news-item:has(.news-tag[data-cat="Grant"]) { background:#1e8a4c14; }
+.news-item:has(.news-tag[data-cat="Position"]) { background:#0c234014; }
+.news-item:has(.news-tag[data-cat="Students"]) { background:#0f8a8a14; }
+.news-item:has(.news-tag[data-cat="Talk"]) { background:#c2410c14; }
+.news-item:has(.news-tag[data-cat="Event"]) { background:#b0306b14; }
+.news-item:has(.news-tag[data-cat="Outreach"]) { background:#b0306b14; }
+.news-item:has(.news-tag[data-cat="Editorial"]) { background:#5b6b7a14; }
+.news-item:has(.news-tag[data-cat="Service"]) { background:#5b6b7a14; }
+.news-item:has(.news-tag[data-cat="News"]) { background:#5b6b7a14; }
+body.dark .news-item:has(.news-tag[data-cat="Paper"]) { background:#7fb0ff26; }
+body.dark .news-item:has(.news-tag[data-cat="Patent"]) { background:#b99cf026; }
+body.dark .news-item:has(.news-tag[data-cat="Award"]) { background:#f2b84b26; }
+body.dark .news-item:has(.news-tag[data-cat="Grant"]) { background:#5fd08f26; }
+body.dark .news-item:has(.news-tag[data-cat="Position"]) { background:#9fb8de26; }
+body.dark .news-item:has(.news-tag[data-cat="Students"]) { background:#5fd3d326; }
+body.dark .news-item:has(.news-tag[data-cat="Talk"]) { background:#ff9a5c26; }
+body.dark .news-item:has(.news-tag[data-cat="Event"]) { background:#f08cbb26; }
+body.dark .news-item:has(.news-tag[data-cat="Outreach"]) { background:#f08cbb26; }
+body.dark .news-item:has(.news-tag[data-cat="Editorial"]) { background:#a9b6c226; }
+body.dark .news-item:has(.news-tag[data-cat="Service"]) { background:#a9b6c226; }
+body.dark .news-item:has(.news-tag[data-cat="News"]) { background:#a9b6c226; }
+.news-close { display:none; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:4px; cursor:pointer; font-size:16px; line-height:1; padding:3px 8px; flex-shrink:0; }
+.news-empty { color:var(--muted); }
+@media (max-width: 1199px) {
+  .topbar .news-btn { display:inline-block; }
+  #news { position:fixed; top:48px; right:0; bottom:0; height:auto; width:min(360px, 92vw); transform:translateX(105%); visibility:hidden; transition:transform 0.2s, visibility 0.2s; z-index:110; box-shadow:-4px 0 16px rgba(0,0,0,0.15); }
+  body.news-open #news { transform:none; visibility:visible; }
+  .news-close { display:inline-block; }
+}
+@media (max-width: 900px) {
+  .topbar { justify-content:flex-end; }
+  .topbar #hamburger-btn { display:inline-block; font-size:15px; }
+  #layout-menu { margin-top:0; }
+}
+/* Modern sidebar nav: no underlines, sans-serif pills, scrollspy highlight */
+#layout-menu {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 0.85em 0.65em;
+}
+#layout-menu a {
+  text-decoration: none !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  margin: 1px 0;
+  border-left: none;
+}
+#layout-menu a:hover,
+#layout-menu a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--heading);
+}
+#layout-menu a.active,
+#layout-menu a[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+body.dark #layout-menu a:hover,
+body.dark #layout-menu a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--heading);
+}
+body.dark #layout-menu a.active,
+body.dark #layout-menu a[aria-current="true"] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: #d5e4ff;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+#layout-menu .menu-ext {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+#layout-menu .menu-ext a {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 5px 12px;
+}
+#layout-menu .menu-ext a:hover,
+#layout-menu .menu-ext a:focus-visible {
+  color: var(--heading);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+@media print {
+  body { padding-top:0 !important; }
+  #news, .skip-link, .topbar { display:none !important; }
+  h2.sec { page-break-after:avoid; border-bottom:1px solid #333; }
+  h3.sub { page-break-after:avoid; }
+  body.print-pubs .pp-hide { display:none !important; }
+}
+
+/* Collapsed list of graduated M.S./B.S. advisees (prints expanded) */
+details.alumni-ms { margin: 0.4em 0 1.1em; }
+details.alumni-ms > summary { list-style:none; cursor:pointer; display:inline-block; font-family:system-ui,sans-serif; font-size:14px; font-weight:600; color:var(--heading); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--card); user-select:none; }
+details.alumni-ms > summary::-webkit-details-marker { display:none; }
+details.alumni-ms > summary::before { content:"▸"; display:inline-block; font-size:12px; margin-right:8px; transition:transform .15s; }
+details.alumni-ms[open] > summary::before { transform:rotate(90deg); }
+details.alumni-ms > summary:hover { background:color-mix(in srgb, var(--accent) 8%, var(--card)); }
+details.alumni-ms > ul { margin-top: 0.7em; }
+@media print {
+  details.alumni-ms > summary { display:none !important; }
+}
+@media print {
+  details.alumni-ms::details-content { content-visibility: visible; display: block; }
+}
 </style>
 </head>
 <body>
-<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<a class="skip-link" href="#layout-content">Skip to content</a>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
 <div class="topbar">
-  <button id="theme-toggle" title="Toggle theme">🌙</button>
-  <button onclick="exportCV()">Export CV (PDF)</button>
-    <button onclick="exportCVTxt()">Export CV (TXT)</button>
-</div>
-<div class="mobile-nav">
-  <label for="menu-toggle" id="hamburger-btn">☰ Menu</label>
+  <label for="menu-toggle" id="hamburger-btn" class="hamburger">☰ Menu</label>
+  <button type="button" id="news-toggle" class="news-btn" aria-controls="news" aria-expanded="false">News</button>
+  <button type="button" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+  <details class="export">
+    <summary>Export ▾</summary>
+    <div class="export-menu">
+      <button type="button" onclick="exportCV()">CV (PDF / print)</button>
+      <button type="button" onclick="exportCVTxt()">CV (TXT)</button>
+      <button type="button" onclick="exportPubs()">Publications only (PDF / print)</button>
+      <button type="button" onclick="downloadBiosketch()">Short bio (TXT)</button>
+    </div>
+  </details>
 </div>
 <div class="layout">
   <nav id="layout-menu">
-    <a href="#sec:contact" target="_blank" rel="noopener noreferrer">Contact</a>
-    <a href="#sec:bio" target="_blank" rel="noopener noreferrer">Bio</a>
-    <a href="#sec:areas" target="_blank" rel="noopener noreferrer">Areas</a>
-    <a href="#sec:education" target="_blank" rel="noopener noreferrer">Education</a>
-    <a href="#sec:employment" target="_blank" rel="noopener noreferrer">Employment</a>
-    <a href="#sec:member" target="_blank" rel="noopener noreferrer">Memberships</a>
-    <a href="#sec:awards" target="_blank" rel="noopener noreferrer">Awards & Honors</a>
-    <a href="#sec:research" target="_blank" rel="noopener noreferrer">Publications</a>
-    <a href="#sec:presentations" target="_blank" rel="noopener noreferrer">Invited Talks, Panels, and Tutorials</a>
-    <a href="#sec:ip" target="_blank" rel="noopener noreferrer">Patents</a>
-    <a href="#sec:grants" target="_blank" rel="noopener noreferrer">Funding</a>
-    <a href="#sec:teaching" target="_blank" rel="noopener noreferrer">Teaching</a>
-    <a href="#sec:team" target="_blank" rel="noopener noreferrer">Mentoring</a>
-    <a href="#sec:service" target="_blank" rel="noopener noreferrer">Service</a>
+    <a href="#sec:contact">Contact</a>
+    <a href="#sec:bio">Bio</a>
+    <a href="#sec:areas">Areas</a>
+    <a href="#sec:education">Education</a>
+    <a href="#sec:employment">Employment</a>
+    <a href="#sec:member">Memberships</a>
+    <a href="#sec:awards">Awards & Honors</a>
+    <a href="#sec:research">Publications</a>
+    <a href="#sec:presentations">Invited Talks, Panels, and Tutorials</a>
+    <a href="#sec:ip">Patents</a>
+    <a href="#sec:grants">Funding</a>
+    <a href="#sec:teaching">Teaching</a>
+    <a href="#sec:team">Mentoring</a>
+    <a href="#sec:service">Service</a>
   
-  <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-    <a href="https://www.linkedin.com/in/panagiotis-panos-markopoulos-phd-750b5842/" target="_blank">LinkedIn</a>
-    <a href="https://scholar.google.com/citations?user=8NPXGZkAAAAJ" target="_blank">Google Scholar</a>
-    <a href="https://orcid.org/0000-0001-9686-779X" target="_blank">ORCID</a>
+  <div class="menu-ext">
+    <a href="https://www.linkedin.com/in/panagiotis-panos-markopoulos-phd-750b5842/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=8NPXGZkAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    <a href="https://orcid.org/0000-0001-9686-779X" target="_blank" rel="noopener noreferrer">ORCID</a>
   </div>
 </nav>
-  <div id="layout-content">
+  <div id="layout-content" role="main" tabindex="-1">
 <div style="display:flex; align-items:flex-start; gap:24px; margin-bottom:1.5em;">
-<img src="./markopoulos.png" alt="Dr. Panagiotis Markopoulos" style="width:130px; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,0.12); flex-shrink:0;">
+<img src="./markopoulos-400.jpg" alt="Dr. Panagiotis Markopoulos" width="130" height="182" style="width:130px; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,0.12); flex-shrink:0;">
 <div>
-<div id="toptitle">
+<h1 id="toptitle">
   <span><strong>Panagiotis Markopoulos, Ph.D.</strong></span>
-</div>
+</h1>
 <p style="margin:0.2em 0 0;">
   Associate Professor, Departments of
   <a href="https://caicc.utsa.edu/computer-engineering/" target="_blank" rel="noopener noreferrer">Computer Engineering</a>
@@ -412,7 +593,7 @@ body.dark .cv-table small { color:#aaa; }
   <a href="https://www.milos-lab.org/" target="_blank" rel="noopener noreferrer">
     Machine Learning Optimization and Systems Laboratory (MILOS)
   </a><br>
-  <a href="https://utsa.edu/" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.utsa.edu/" target="_blank" rel="noopener noreferrer">
     The University of Texas at San Antonio
   </a>
 </p></div></div>
@@ -420,11 +601,11 @@ body.dark .cv-table small { color:#aaa; }
 
 
 
-<h1 id="sec:contact">Contact</h1>
+<h2 class="sec" id="sec:contact">Contact</h2>
 <ul>
 <li><p>Mailing Address: The University of Texas at San Antonio, Central Receiving, 501 W. César E. Chavez Blvd., San Antonio, TX 78207</p></li>
 <li><p>Office: 440B San Pedro II, 506 Dolorosa St., San Antonio, TX 78204</p></li>
-<li><p>E-mail: <a href="mailto:panagiotis.markopoulos@utsa.edu" target="_blank" rel="noopener noreferrer">panagiotis.markopoulos@utsa.edu</a>; <a href="mailto:panagiotis.markopoulos.phd@gmail.com" target="_blank" rel="noopener noreferrer">panagiotis.markopoulos.phd@gmail.com</a></p></li>
+<li><p>E-mail: <a href="mailto:panagiotis.markopoulos@utsa.edu">panagiotis.markopoulos@utsa.edu</a>; <a href="mailto:panagiotis.markopoulos.phd@gmail.com">panagiotis.markopoulos.phd@gmail.com</a></p></li>
 <li><p>Phone: 210-458-4011</p></li>
 <li>
   <p>Links: 
@@ -439,10 +620,21 @@ body.dark .cv-table small { color:#aaa; }
 
 
 <!-- EDIT FROM HERE -->
+<!--
+  NEWS COLUMN: generated automatically at page load from the entries below, grouped by year (all years, newest first). The column scrolls independently; there is no “show more” cap.
+  One-line rule: add new entries as usual with their date in the text ("Mon. YYYY" or "YYYY", ranges like "Sept. 2026 – present");
+  if a date is missing/ambiguous add data-date="YYYY-MM" to the <li>; add data-news="skip" to keep an entry out of News;
+  optional: data-news="Award" (category) or data-news-text="custom sentence" to override.
+  Manual news items: add <li data-date="YYYY-MM" data-news="News">text</li> to <ul id="news-manual"> near the end of this file.
+  Publication counts (bio + stat box) are counted from the three <ol data-pubs="..."> lists automatically.
+  M.S./B.S. alumni sit in a collapsed <details class="alumni-ms"> (count auto-filled, prints expanded); add new alumni as <li> entries inside it.
+  MILOS lab page (milos-lab.org) reads this page too: optional data-lab="skip" hides an entry there, data-lab="news" forces it into the lab News,
+  data-fullname="First Last" on a student <li> gives the lab page the full name.
+-->
 
 
 
-<h1 id="sec:bio">Brief Biography</h1>
+<h2 class="sec" id="sec:bio">Brief Biography</h2>
 <p>Dr. Panagiotis (Panos) Markopoulos is an Associate Professor in the Departments of Computer
 Engineering and Computer Science at The University of Texas at San
 Antonio. He is the Founding Director of the Machine Learning
@@ -453,7 +645,7 @@ processing, computer vision, remote sensing, wireless communications,
 quantum computing, numerical/stochastic optimization, and multilinear
 algebra, all with emphasis on solutions for high-stakes and
 resource-constrained applications in defense, healthcare, cybersecurity,
-and networked autonomous systems. He has authored 99 peer-reviewed journal and conference papers, cited 1,886 times, and has received research funding from the National Science Foundation, the Air Force Office of Scientific Research, the National Geospatial-Intelligence Agency, the National Institutes of Health, and other agencies. Dr. Markopoulos is a recipient of the Air Force Office of Scientific Research Young
+and networked autonomous systems. He has authored <span data-count="refereed">91</span> peer-reviewed journal and conference papers, cited <span data-cites>1,886</span> times, and has received research funding from the National Science Foundation, the Air Force Office of Scientific Research, the National Geospatial-Intelligence Agency, the National Institutes of Health, and other agencies. Dr. Markopoulos is a recipient of the Air Force Office of Scientific Research Young
 Investigator Program Award. He is an IEEE Senior Member (Societies: Signal Processing, Computer, Education) and a member of
 SPIE and ASEE. He has been elected a member of IEEE-Eta Kappa Nu
 (IEEE-HKN), the Honor Society of IEEE, and Sigma Xi, The Scientific
@@ -462,7 +654,7 @@ engineering from the University at Buffalo in 2015 and the Diploma and
 M.Sc. degrees, both in Electronic and Computer Engineering, from the
 Technical University of Crete, Greece, in 2010 and 2012,
 respectively.</p>
-<h1 id="sec:areas">Research Areas</h1>
+<h2 class="sec" id="sec:areas">Research Areas</h2>
 <p>Technical Domains</p>
 <ul>
 <li><p><strong>Machine Learning</strong> (statistical learning
@@ -512,7 +704,7 @@ gait sensing; radar- and sensor-based human activity recognition;
 privacy-preserving and federated learning in healthcare and clinical
 research environments.</p></li>
 </ul>
-<h1 id="sec:education">Education</h1>
+<h2 class="sec" id="sec:education">Education</h2>
 <ul>
 <li><p>Ph.D., Electrical Engineering, 2015<br />
 University at Buffalo (UB), The State University of New York, Buffalo,
@@ -532,7 +724,7 @@ Technical University of Crete (TUC), Chania, Crete, Greece<br />
 <em>Thesis title:</em> “Maximum-Likelihood Noncoherent M-PSK OSTBC
 Detection with Polynomial Complexity”</p></li>
 </ul>
-<h1 id="sec:employment">Employment</h1>
+<h2 class="sec" id="sec:employment">Employment</h2>
 <ul>
 <li><p>Associate Professor, Sept. 2025 - Present.<br />
 Depts. of Computer Engineering (CE) and Computer Science (CS)<br />
@@ -549,8 +741,8 @@ Engineering</p></li>
 Engineering</p></li>
 <li><p>Faculty Member, PhD Program in Biomedical Engineering (joint
 program, UT San Antonio Main Campus and Health Science Center)</p></li>
-<li><p>Cloud Technology Endowed Fellow, awarded by the Office of the Provost, 2025 - 2026.</p></li>
 </ul></li>
+<li data-news="skip"><p>Cloud Technology Endowed Fellow, Office of the Provost, The University of Texas at San Antonio, Sept. 2025 – Sept. 2026</p></li>
 <li><p>Associate Professor and Margie and Bill Klesse Endowed
 Professor 2022 – 2025<br />
 Depts. of Electrical &amp; Computer Engineering (CE) and Computer
@@ -581,7 +773,7 @@ School of Engineering and Applied Sciences<br />
 University at Buffalo (UB), The State University of New York<br />
 Buffalo, NY</p></li>
 </ul>
-<h1 id="sec:member">Memberships</h1>
+<h2 class="sec" id="sec:member">Memberships</h2>
 <p><u>Professional Society Memberships</u></p>
 <ul>
 <li><p>Senior Member, IEEE (Societies: Signal Processing, Computer,
@@ -596,8 +788,8 @@ IEEE</p></li>
 <li><p>Full Member, Sigma Xi, The Scientific Research Honor
 Society</p></li>
 </ul>
-<h1 id="sec:awards">Awards &amp; Honors</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:awards" placeholder="Search awards…"></div>
+<h2 class="sec" id="sec:awards">Awards &amp; Honors</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:awards" placeholder="Search awards…" aria-label="Search awards"></div>
 
 <p><u>Professional Honors and Major Awards</u></p>
 <ul>
@@ -640,7 +832,7 @@ university admission examinations), Oct. 2004</p></li>
 </ul>
 <p><u>Paper Awards</u></p>
 <ul>
-<li><p>Awarded the Distinguished Conference Paper Award
+<li data-news="skip"><p>Awarded the Distinguished Conference Paper Award
 for “Robust Federated Learning via Stable Cosine Similarity,” IEEE
 International Carnahan Conference on Security Technology (ICCST),
 2025</p></li>
@@ -661,7 +853,7 @@ Communication Systems (ISWCS), 2013</p></li>
 </ul>
 <p><u>Selected Advisee Distinctions</u></p>
 <ul>
-<li><p>Ph.D. advisee Rakib Ul Haque received the <strong>the Distinguished Conference Paper Award </strong>
+<li data-news="skip"><p>Ph.D. advisee Rakib Ul Haque received the <strong>Distinguished Conference Paper Award </strong>
 for our paper “Robust Federated Learning via Stable Cosine Similarity,” IEEE
 International Carnahan Conference on Security Technology (ICCST),
 2025</p></li>
@@ -672,235 +864,235 @@ Success Summit, Rice University, Mar. 2026</p></li>
 Doctoral Dissertation Award</strong> (university-wide), Rochester
 Institute of Technology, Apr. 2023</p></li>
 </ul>
-<h1 id="sec:research">Publications</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:research" placeholder="Search publications by author, year, keyword…"></div>
+<h2 class="sec" id="sec:research">Publications</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:research" placeholder="Search publications by author, year, keyword…" aria-label="Search publications by author, year, keyword"></div>
 
 <div class="stat-box">
-<strong>25</strong> journal articles | <strong>67</strong> refereed conference papers<br>
-<strong>1,886</strong> citations (1,156 since 2021) | h-index <strong>21</strong> | i10-index <strong>43</strong><br>
+<strong data-count="journal">25</strong> journal articles | <strong data-count="conference">66</strong> refereed conference papers | <strong data-count="chapter">3</strong> invited book chapters<br>
+<strong id="scholar-cites">1,886</strong> citations (1,156 since 2021) | h-index <strong>21</strong> | i10-index <strong>43</strong><br>
 <span style="color:var(--muted);">As of November 2026. Multiple papers under review not listed.</span>
 </div>
 <p><u><strong>Journal Articles (Refereed)</strong></u><br />
 <em>Advisees are marked with
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>).</em></p>
-<ol>
-<li><p>I. Tomeo<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+(<sup>†</sup>).</em></p>
+<ol data-pubs="journal">
+<li><p>I. Tomeo<sup>†</sup>,
 <strong>P. Markopoulos</strong>, and A. Savakis, “Quantum Annealing for
 Robust Principal Component Analysis,” <em>IEEE Trans. Quantum Eng.</em>,
 pp. 1 – 11, Feb. 2026.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TQE.2026.3661822" target="_blank" rel="noopener noreferrer">10.1109/TQE.2026.3661822</a></p></li>
-<li><p>R. U. Haque<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Federated
+href="https://doi.org/10.1109/TQE.2026.3661822" target="_blank" rel="noopener noreferrer">10.1109/TQE.2026.3661822</a></p></li>
+<li><p>R. U. Haque<sup>†</sup>
+and <strong>P. Markopoulos</strong>, “Federated
 Learning With Automated Dual-Level Hyperparameter Tuning,” <em>IEEE Open
 J. Signal Process.</em>, vol. 6, pp. 795 – 802, Jun. 2025.<br />
 DOI: <a
-href="https://DOI.org/10.1109/OJSP.2025.3578273" target="_blank" rel="noopener noreferrer">10.1109/OJSP.2025.3578273</a></p></li>
-<li><p>M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+href="https://doi.org/10.1109/OJSP.2025.3578273" target="_blank" rel="noopener noreferrer">10.1109/OJSP.2025.3578273</a></p></li>
+<li><p>M. Sharma<sup>†</sup>,
 J. Heard, E. Saber, and <strong>P. Markopoulos</strong>, “Convolutional
 Neural Network Compression via Dynamic Parameter Rank Pruning,” <em>IEEE
 Access</em>, vol. 13, pp. 18441 – 18456, 2025.<br />
 DOI: <a
-href="https://DOI.org/10.1109/ACCESS.2025.3533419" target="_blank" rel="noopener noreferrer">10.1109/ACCESS.2025.3533419</a></p></li>
+href="https://doi.org/10.1109/ACCESS.2025.3533419" target="_blank" rel="noopener noreferrer">10.1109/ACCESS.2025.3533419</a></p></li>
 <li><p>S. Singh, E. Saber,
-<strong><strong>P. Markopoulos</strong></strong>, and J. Heard,
+<strong>P. Markopoulos</strong>, and J. Heard,
 “Regulating Modality Utilization within Multimodal Fusion Networks,”
 <em>Sensors</em>, vol. 24, no. 6054, Sept. 2024.<br />
 DOI: <a
-href="https://DOI.org/10.3390/s24186054" target="_blank" rel="noopener noreferrer">10.3390/s24186054</a></p></li>
+href="https://doi.org/10.3390/s24186054" target="_blank" rel="noopener noreferrer">10.3390/s24186054</a></p></li>
 <li><p>S. Colonnese, G. Scarano, M. Marra,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados,
+<strong>P. Markopoulos</strong>, and D. A. Pados,
 “Joint Analysis and Segmentation of Time-varying Data with Outliers,”
 <em>Digital Signal Processing (Elsevier)</em>, vol. 145, no. 104338,
 Feb. 2024.<br />
 DOI: <a
-href="https://DOI.org/10.1016/j.dsp.2023.104338" target="_blank" rel="noopener noreferrer">10.1016/j.dsp.2023.104338</a></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “On the Asymptotic
+href="https://doi.org/10.1016/j.dsp.2023.104338" target="_blank" rel="noopener noreferrer">10.1016/j.dsp.2023.104338</a></p></li>
+<li><p>M. Dhanaraj<sup>†</sup>
+and <strong>P. Markopoulos</strong>, “On the Asymptotic
 L1-PC of Elliptical Distributions,” <em>IEEE Signal Process. Lett.</em>,
 vol. 29, pp. 2343 – 2347, Sept. 2022.<br />
 DOI: <a
-href="https://DOI.org/10.1109/LSP.2022.3205274" target="_blank" rel="noopener noreferrer">10.1109/LSP.2022.3205274</a></p></li>
-<li><p>S. Colonnese, <strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1109/LSP.2022.3205274" target="_blank" rel="noopener noreferrer">10.1109/LSP.2022.3205274</a></p></li>
+<li><p>S. Colonnese, <strong>P. Markopoulos</strong>,
 G. Scarano, and D. A. Pados, “FFT Calculation of the L1-norm Principal
 Component of a Data Matrix,” <em>Signal Processing (Elsevier)</em>,
 vol. 189, no. 108286, Aug. 2021.<br />
 DOI: <a
-href="https://DOI.org/10.1016/j.sigpro.2021.108286" target="_blank" rel="noopener noreferrer">10.1016/j.sigpro.2021.108286</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-T. Zhou, F. Ahmad, and <strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1016/j.sigpro.2021.108286" target="_blank" rel="noopener noreferrer">10.1016/j.sigpro.2021.108286</a></p></li>
+<li><p>D. G. Chachlakis<sup>†</sup>,
+T. Zhou, F. Ahmad, and <strong>P. Markopoulos</strong>,
 “Minimum Mean-Squared-Error Autocorrelation Processing in Coprime
 Arrays,” <em>Digital Signal Processing (Elsevier)</em>, vol. 114,
 no. 103034, Jul.  2021.<br />
 DOI: <a
-href="https://DOI.org/10.1016/j.dsp.2021.103034" target="_blank" rel="noopener noreferrer">10.1016/j.dsp.2021.103034</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+href="https://doi.org/10.1016/j.dsp.2021.103034" target="_blank" rel="noopener noreferrer">10.1016/j.dsp.2021.103034</a></p></li>
+<li><p>D. G. Chachlakis<sup>†</sup>,
+M. Dhanaraj<sup>†</sup>,
 A. Prater-Bennette, and
-<strong><strong>P. Markopoulos</strong></strong>, “Dynamic L1-norm
+<strong>P. Markopoulos</strong>, “Dynamic L1-norm
 Tucker Tensor Decomposition,” <em>IEEE J. Sel. Topics Signal
 Process.</em>, vol. 15, no. 3, pp. 587 – 602, Apr. 2021.<br />
 DOI: <a
-href="https://DOI.org/10.1109/JSTSP.2021.3058846" target="_blank" rel="noopener noreferrer">10.1109/JSTSP.2021.3058846</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Structured
+href="https://doi.org/10.1109/JSTSP.2021.3058846" target="_blank" rel="noopener noreferrer">10.1109/JSTSP.2021.3058846</a></p></li>
+<li><p>D. G. Chachlakis<sup>†</sup>
+and <strong>P. Markopoulos</strong>, “Structured
 Autocorrelation Matrix Estimation for Coprime Arrays,” <em>Signal
 Processing (Elsevier)</em>, vol. 183, no. 107987, Jun. 2021.<br />
 DOI: <a
-href="https://DOI.org/10.1016/j.sigpro.2021.107987" target="_blank" rel="noopener noreferrer">10.1016/j.sigpro.2021.107987</a></p></li>
-<li><p>M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-S. Karam, R. Ptucha, <strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1016/j.sigpro.2021.107987" target="_blank" rel="noopener noreferrer">10.1016/j.sigpro.2021.107987</a></p></li>
+<li><p>M. Sharma<sup>†</sup>,
+M. Dhanaraj<sup>†</sup>,
+D. G. Chachlakis<sup>†</sup>,
+S. Karam, R. Ptucha, <strong>P. Markopoulos</strong>,
 and E. Saber, “YOLOrs: Object Detection in Multimodal Remote Sensing
 Imagery,” <em>IEEE J. Sel. Topics Appl. Earth Obs. Remote Sens.</em>,
 vol. 14, pp. 1497 – 1508, Nov. 2021.<br />
 DOI: <a
-href="https://DOI.org/10.1109/JSTARS.2020.3041316" target="_blank" rel="noopener noreferrer">10.1109/JSTARS.2020.3041316</a></p></li>
+href="https://doi.org/10.1109/JSTARS.2020.3041316" target="_blank" rel="noopener noreferrer">10.1109/JSTARS.2020.3041316</a></p></li>
 <li><p>H. Kamrani, A. Zoghadr Asli,
-<strong><strong>P. Markopoulos</strong></strong>, M. Langberg,
+<strong>P. Markopoulos</strong>, M. Langberg,
 D. A. Pados, and G. N. Karystinos, “Reduced-Rank L1-Norm
 Principal-Component Analysis with Performance Guarantees,” <em>IEEE
 Trans. Signal Process.</em>, vol. 69, pp. 240 – 255, Nov. 2020.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TSP.2020.3039599" target="_blank" rel="noopener noreferrer">10.1109/TSP.2020.3039599</a></p></li>
+href="https://doi.org/10.1109/TSP.2020.3039599" target="_blank" rel="noopener noreferrer">10.1109/TSP.2020.3039599</a></p></li>
 <li><p>S. A. Mamun, A. Ganguly,
-<strong><strong>P. Markopoulos</strong></strong>, M. Kwon, and
+<strong>P. Markopoulos</strong>, M. Kwon, and
 A. Kwasinski, “NASCon: Network-Aware Server Consolidation for
 Server-Centric Wireless Datacenters,” <em>Sustainable Computing:
 Informatics and Systems (Elsevier)</em>, vol. 29 (part A), no. 100452,
 Mar. 2021.<br />
 DOI: <a
-href="https://DOI.org/10.1016/j.suscom.2020.100452" target="_blank" rel="noopener noreferrer">10.1016/j.suscom.2020.100452</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and
+href="https://doi.org/10.1016/j.suscom.2020.100452" target="_blank" rel="noopener noreferrer">10.1016/j.suscom.2020.100452</a></p></li>
+<li><p>D. G. Chachlakis<sup>†</sup>,
+<strong>P. Markopoulos</strong>, and
 A. Prater-Bennette, “L1-Norm Tucker Tensor Decomposition,” <em>IEEE
 Access</em>, vol. 7, pp. 178454 – 178465, Nov. 2019.<br />
 DOI: <a
-href="https://DOI.org/10.1109/ACCESS.2019.2955134" target="_blank" rel="noopener noreferrer">10.1109/ACCESS.2019.2955134</a></p></li>
-<li><p>Y. Liang, <strong><strong>P. Markopoulos</strong></strong>, and
+href="https://doi.org/10.1109/ACCESS.2019.2955134" target="_blank" rel="noopener noreferrer">10.1109/ACCESS.2019.2955134</a></p></li>
+<li><p>Y. Liang, <strong>P. Markopoulos</strong>, and
 E. Saber, “Spatial-Spectral Segmentation of Hyperspectral Images for
 Subpixel Target Detection,” <em>J. Appl. Remote Sens.</em>, vol. 13,
 no. 3, pp. 036502:1 – 036502:16, Jul.  2019.<br />
 DOI: <a
-href="https://DOI.org/10.1117/1.JRS.13.036502" target="_blank" rel="noopener noreferrer">10.1117/1.JRS.13.036502</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>, N. Tsagkarakis,
+href="https://doi.org/10.1117/1.JRS.13.036502" target="_blank" rel="noopener noreferrer">10.1117/1.JRS.13.036502</a></p></li>
+<li><p><strong>P. Markopoulos</strong>, N. Tsagkarakis,
 D. A. Pados, and G. N. Karystinos, “Realified L1-PCA for
 Direction-of-Arrival Estimation: Theory and Algorithms,” <em>EURASIP
 J. Adv. Signal Process.</em>, no. 30, Jun. 2019.<br />
 DOI: <a
-href="https://DOI.org/10.1186/s13634-019-0625-5" target="_blank" rel="noopener noreferrer">10.1186/s13634-019-0625-5</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>, S. Zlotnikov,
+href="https://doi.org/10.1186/s13634-019-0625-5" target="_blank" rel="noopener noreferrer">10.1186/s13634-019-0625-5</a></p></li>
+<li><p><strong>P. Markopoulos</strong>, S. Zlotnikov,
 and F. Ahmad, “Adaptive Radar-Based Human Activity Recognition with
 L1-norm Linear Discriminant Analysis,” <em>IEEE J. Electromagn. RF
 Microw. Med. Biol.</em>, vol. 3, no. 2, pp. 120 – 126, Jun. 2019.<br />
 DOI: <a
-href="https://DOI.org/10.1109/JERM.2019.2893587" target="_blank" rel="noopener noreferrer">10.1109/JERM.2019.2893587</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
+href="https://doi.org/10.1109/JERM.2019.2893587" target="_blank" rel="noopener noreferrer">10.1109/JERM.2019.2893587</a></p></li>
+<li><p><strong>P. Markopoulos</strong>,
+M. Dhanaraj<sup>†</sup>
 and A. Savakis, “Adaptive L1-Norm Principal-Component Analysis with
 Online Outlier Rejection,” <em>IEEE J. Sel. Topics Signal Process.</em>,
 vol. 12, no. 6, pp. 1131 – 1143, Dec. 2018.<br />
 DOI: <a
-href="https://DOI.org/10.1109/JSTSP.2018.2874165" target="_blank" rel="noopener noreferrer">10.1109/JSTSP.2018.2874165</a></p></li>
-<li><p>N. Tsagkarakis, <strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1109/JSTSP.2018.2874165" target="_blank" rel="noopener noreferrer">10.1109/JSTSP.2018.2874165</a></p></li>
+<li><p>N. Tsagkarakis, <strong>P. Markopoulos</strong>,
 and D. A. Pados, “L1-Norm Principal-Component Analysis of Complex Data,”
 <em>IEEE Trans. Signal Process.</em>, vol. 66, no. 12, pp. 3256 – 3267,
 Jun. 2018.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TSP.2018.2821641" target="_blank" rel="noopener noreferrer">10.1109/TSP.2018.2821641</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
+href="https://doi.org/10.1109/TSP.2018.2821641" target="_blank" rel="noopener noreferrer">10.1109/TSP.2018.2821641</a></p></li>
+<li><p><strong>P. Markopoulos</strong>,
+D. G. Chachlakis<sup>†</sup>
 and E. E. Papalexakis, “The Exact Solution to Rank-1 L1-Norm TUCKER2
 Decomposition,” <em>IEEE Signal Process. Lett.</em>, vol. 25, no. 4,
 pp. 511 – 515, Apr. 2018.<br />
 DOI: <a
-href="https://DOI.org/10.1109/LSP.2018.2790901" target="_blank" rel="noopener noreferrer">10.1109/LSP.2018.2790901</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong> and
+href="https://doi.org/10.1109/LSP.2018.2790901" target="_blank" rel="noopener noreferrer">10.1109/LSP.2018.2790901</a></p></li>
+<li><p><strong>P. Markopoulos</strong> and
 G. N. Karystinos, “Noncoherent Alamouti Phase-Shift Keying with
 Full-Rate Encoding and Polynomial-Complexity Maximum-Likelihood
 Decoding,” <em>IEEE Trans. Wireless Commun.</em>, vol. 16, no. 10,
 pp. 6688 – 6697, Jul.  2017.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TWC.2017.2728524" target="_blank" rel="noopener noreferrer">10.1109/TWC.2017.2728524</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>, S. Kundu,
+href="https://doi.org/10.1109/TWC.2017.2728524" target="_blank" rel="noopener noreferrer">10.1109/TWC.2017.2728524</a></p></li>
+<li><p><strong>P. Markopoulos</strong>, S. Kundu,
 S. Chamadia, and D. A. Pados, “Efficient L1-Norm Principal-Component
 Analysis via Bit Flipping,” <em>IEEE Trans. Signal Process.</em>,
 vol. 65, no. 16, pp. 4252 – 4264, Aug. 2017.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TSP.2017.2708023" target="_blank" rel="noopener noreferrer">10.1109/TSP.2017.2708023</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1109/TSP.2017.2708023" target="_blank" rel="noopener noreferrer">10.1109/TSP.2017.2708023</a></p></li>
+<li><p><strong>P. Markopoulos</strong>,
 G. N. Karystinos, and D. A. Pados, “Optimal Algorithms for L1-Subspace
 Signal Processing,” <em>IEEE Trans. Signal Process.</em>, vol. 62,
 no. 19, pp. 5046 – 5058, Oct. 2014.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TSP.2014.2338077" target="_blank" rel="noopener noreferrer">10.1109/TSP.2014.2338077</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong>, S. Kundu, and
+href="https://doi.org/10.1109/TSP.2014.2338077" target="_blank" rel="noopener noreferrer">10.1109/TSP.2014.2338077</a></p></li>
+<li><p><strong>P. Markopoulos</strong>, S. Kundu, and
 D. A. Pados, “Small-Sample-Support Suppression of Interference to
 PN-Masked Data,” <em>IEEE Trans. Commun.</em>, vol. 61, no. 7,
 pp. 2979 – 2987, Jul.  2013.<br />
 DOI: <a
-href="https://DOI.org/10.1109/TCOMM.2013.043013.120643" target="_blank" rel="noopener noreferrer">10.1109/TCOMM.2013.043013.120643</a></p></li>
+href="https://doi.org/10.1109/TCOMM.2013.043013.120643" target="_blank" rel="noopener noreferrer">10.1109/TCOMM.2013.043013.120643</a></p></li>
 <li><p>A. Bletsas, A. Vlachaki, E. Kampianakis, G. Sklivanitis,
 J. Kimionis, K. Tountas, M. Asteris, and
-<strong><strong>P. Markopoulos</strong></strong>, “Building a Low-Cost
+<strong>P. Markopoulos</strong>, “Building a Low-Cost
 Digital Garden as a Telecom Lab Exercise,” <em>IEEE Pervasive
 Computing</em>, vol. 12, no. 1, pp. 48 – 57, Jan. 2013.<br />
 DOI: <a
-href="https://DOI.org/10.1109/MPRV.2011.83" target="_blank" rel="noopener noreferrer">10.1109/MPRV.2011.83</a></p></li>
+href="https://doi.org/10.1109/MPRV.2011.83" target="_blank" rel="noopener noreferrer">10.1109/MPRV.2011.83</a></p></li>
 </ol>
 <p><u><strong>Conference Proceeding Articles
 (Refereed)</strong></u><br />
 <em>Advisees are marked with
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>).
+(<sup>†</sup>).
 Presenter is marked with
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>).</em></p>
-<ol>
+(<sup>‡</sup>).</em></p>
+<ol data-pubs="conference">
 <li><p>E. Moncada, J. G. Perez-Blanco, L. G. Hernández-Rojas,
 <strong>P. Markopoulos</strong>, and J. M. Antelis, “Modality
 Utilization in EEG – EMG Multimodal Neural Networks for Movement
 Detection,” accepted to appear in <em>Proc. Mexican International Conference on Artificial
 Intelligence (MICAI 2026)</em>, 2026.</p></li>
-<li><p>V. T. Nguyen<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
+<li><p>V. T. Nguyen<sup>†,‡</sup>
 and <strong>P. Markopoulos</strong>, “Parameter-Efficient Multilinear
 Readout for Quantum Reservoir Computing,” accepted to appear in <em>Proc. 4th Int. Workshop on
 Quantum Machine Learning (QML), held at IEEE Int. Conf. Quantum Comput.
 Eng. (QCE)</em>, Jul.  2026.</p></li>
-<li><p>V. T. Nguyen<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
+<li><p>V. T. Nguyen<sup>†,‡</sup>
 and <strong>P. Markopoulos</strong>, “VQBR: Variational Quantum Bayesian
 Regression via Measurement-Based MAP Direction Recovery,” accepted to
 appear in <em>Proc. IEEE Int. Conf. Quantum Comput. Eng. (QCE)</em>,
 Jul.  2026.</p></li>
-<li><p>V. T. Nguyen<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+<li><p>V. T. Nguyen<sup>†,‡</sup>,
+M. Dhanaraj<sup>†</sup>,
 and <strong>P. Markopoulos</strong>, “Depth- and Rank-Selective
 Multilinear Transformation Layers for Compact CNNs,” accepted to appear
 in <em>Proc. 60th Asilomar Conf. Signals, Syst., Comput.</em>, 2026.</p></li>
-<li><p>R. U. Haque<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
+<li><p>R. U. Haque<sup>†,‡</sup>
 and <strong>P. Markopoulos</strong>, “Robust Federated Learning via
 Stable Cosine Similarity,” in <em>Proc. 2025 IEEE Int. Carnahan
 Conf. Security Technol. (ICCST)</em>, 2025, pp. 1 – 6.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICCST63435.2025.11295691" target="_blank" rel="noopener noreferrer">10.1109/ICCST63435.2025.11295691</a><br />
-<span><strong><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>
+<span><strong><em>⋆
 Distinguished Paper Award</em></strong></span></p></li>
-<li><p>R. U. Haque<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
+<li><p>R. U. Haque<sup>†</sup>
 and
-<strong>P. Markopoulos</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 “LG-XLR: Loss-Guided Exponential Learning Rate Adaptation,” in
 <em>Proc. 2025 IEEE Int. Conf. Digit. Signal Process. (DSP)</em>,
 pp. 1 – 5, 2025.<br />
 DOI: <a
 href="https://doi.org/10.1109/DSP65409.2025.11075054" target="_blank" rel="noopener noreferrer">10.1109/DSP65409.2025.11075054</a></p></li>
-<li><p>I. Tomeo<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and A. Savakis,
+<li><p>I. Tomeo<sup>†,‡</sup>,
+<strong>P. Markopoulos</strong>, and A. Savakis,
 “Robust Interbattery Factor Analysis by Uniform Sample Contributions,”
 in <em>Signal Process., Sensor/Information Fusion, and Target
 Recognition XXXIV, Proc. SPIE 13479</em>, pp. 384 – 390, May 2025.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.3058624" target="_blank" rel="noopener noreferrer">10.1117/12.3058624</a></p></li>
-<li><p>D. Velychko<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-S. Singh, <strong><strong>P. Markopoulos</strong></strong>, E. Saber,
+<li><p>D. Velychko<sup>‡</sup>,
+S. Singh, <strong>P. Markopoulos</strong>, E. Saber,
 and J. Heard, “Image Preprocessing and YOLO Architectures for Enhanced
 Small and Slow-Moving Object Detection,” in <em>Proc. 2024 IEEE WNY
 Image Signal Process. Workshop (WNYISPW)</em>, pp. 1 – 4, Nov. 2024.<br />
@@ -908,429 +1100,429 @@ DOI: <a
 href="https://doi.org/10.1109/WNYISPW63690.2024.10786503" target="_blank" rel="noopener noreferrer">10.1109/WNYISPW63690.2024.10786503</a></p></li>
 <li><p>M. Krol, R. Hyder, M. Peechatt, A. Prater-Bennette, M. S. Asif,
 and
-<strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 “Continual Learning in Convolutional Neural Networks with Tensor Rank
 Updates,” in <em>Proc. 2024 IEEE 13th Sensor Array Multichannel Signal
 Process. Workshop (SAM)</em>, pp. 1 – 5, 2024.<br />
 DOI: <a
 href="https://doi.org/10.1109/SAM60225.2024.10636545" target="_blank" rel="noopener noreferrer">10.1109/SAM60225.2024.10636545</a></p></li>
-<li><p>I. Tomeo<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and A. Savakis,
+<li><p>I. Tomeo<sup>†,‡</sup>,
+<strong>P. Markopoulos</strong>, and A. Savakis,
 “L1-PCA with Quantum Annealing,” in <em>Proc. SPIE 13036, Big Data VI:
 Learning, Analytics, and Applications</em>, National Harbor, MD,
 Apr. 2024, p. 1303605.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.3015944" target="_blank" rel="noopener noreferrer">10.1117/12.3015944</a></p></li>
 <li><p>J. A. Sanchez
-Viloria<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-D. Stripelis, <strong><strong>P. Markopoulos</strong></strong>,
+Viloria<sup>‡</sup>,
+D. Stripelis, <strong>P. Markopoulos</strong>,
 G. Sklivanitis, and D. A. Pados, “Adaptive Federated Learning for
 Automatic Modulation Classification Under Class and Noise Imbalance,” in
 <em>Proc. AAAI 2024 Spring Symp. Series</em>, Stanford, CA, Mar. 2024,
 p. 309.<br />
 DOI: <a
 href="https://doi.org/10.1609/aaaiss.v3i1.31223" target="_blank" rel="noopener noreferrer">10.1609/aaaiss.v3i1.31223</a></p></li>
-<li><p>S. Singh<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, E. Saber, J. D. Lew,
+<li><p>S. Singh<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, E. Saber, J. D. Lew,
 and J. Heard, “Measuring Modality Utilization in Multi-Modal Neural
 Networks,” in <em>Proc. IEEE Conf. Artif. Intell. (IEEE CAI)</em>, Santa
 Clara, CA, Jun. 2023, pp. 11 – 14.<br />
 DOI: <a
 href="https://doi.org/10.1109/CAI54212.2023.00014" target="_blank" rel="noopener noreferrer">10.1109/CAI54212.2023.00014</a></p></li>
 <li><p>S. Singh,
-M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+M. Sharma<sup>†</sup>,
 J. Heard, J. D. Lew, E. Saber, and
-<strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 “Multimodal Aerial View Object Classification with Disjoint Unimodal
 Feature Extraction and Fully-Connected-Layer Fusion,” in <em>Proc. SPIE
 12522, Big Data V: Learning, Analytics, and Applications</em>, Orlando,
 FL, Apr. 2023, p. 1252206.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2664041" target="_blank" rel="noopener noreferrer">10.1117/12.2664041</a></p></li>
-<li><p>I. Tomeo<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “HDA: An Iterative
+<li><p>I. Tomeo<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “HDA: An Iterative
 Hyperplane-Search Method for Discriminant Analysis,” in <em>Proc. SPIE
 12538, AI and Machine Learning for Multi-Domain Operations Applications
 V</em>, Orlando, FL, Apr. 2023, p. 125381U.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2664331" target="_blank" rel="noopener noreferrer">10.1117/12.2664331</a></p></li>
-<li><p>D. H. Le<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Robust Singular
+<li><p>D. H. Le<sup>‡</sup>
+and <strong>P. Markopoulos</strong>, “Robust Singular
 Values Based on L1-norm PCA,” in <em>Proc. IEEE Workshop Signal
 Process. Syst. (IEEE SiPS)</em>, Rennes, France, Nov. 2022,
 pp. 1 – 6.<br />
 DOI: <a
 href="https://doi.org/10.1109/SiPS55645.2022.9919215" target="_blank" rel="noopener noreferrer">10.1109/SiPS55645.2022.9919215</a></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Robust Stochastic
+<li><p>M. Dhanaraj<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Robust Stochastic
 Principal Component Analysis via Barron Loss,” in <em>Proc. IEEE
 Asilomar Conf. Signals, Syst., Comput. (IEEE ACSSC)</em>, Pacific Grove,
 CA, Oct. 2022, pp. 1286 – 1290.<br />
 DOI: <a
 href="https://doi.org/10.1109/IEEECONF56349.2022.10051902" target="_blank" rel="noopener noreferrer">10.1109/IEEECONF56349.2022.10051902</a></p></li>
-<li><p>R. Hyder<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-K. Shao, B. Hou, <strong><strong>P. Markopoulos</strong></strong>,
+<li><p>R. Hyder<sup>‡</sup>,
+K. Shao, B. Hou, <strong>P. Markopoulos</strong>,
 A. Prater-Bennette, and M. S. Asif, “Incremental Task Learning with
 Incremental Rank Updates,” in <em>Proc. Eur. Conf. Comput. Vision
 (ECCV)</em>, Tel Aviv, Israel, Oct. 2022, pp. 566 – 582.<br />
 DOI: <a
 href="https://doi.org/10.1007/978-3-031-20050-2_34" target="_blank" rel="noopener noreferrer">10.1007978-3-031-20050-2_34</a></p></li>
-<li><p>M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>M. Sharma<sup>†</sup>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 E. Saber, M. S. Asif, and A. Prater-Bennette, “Convolutional
 Auto-Encoder with Tensor-Train Factorization,” in
 <em>Proc. Int. Conf. Comput. Vision (ICCV)</em>, Montreal, QC, Canada,
 Oct. 2021, pp. 198 – 206.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICCVW54120.2021.00027" target="_blank" rel="noopener noreferrer">10.1109/ICCVW54120.2021.00027</a></p></li>
-<li><p>M. Mozaffari<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and
+<li><p>M. Mozaffari<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and
 A. Prater-Bennette, “Improved L1-Tucker via L1-Fitting,” in
 <em>Proc. Eur. Signal Process. Conf. (EUSIPCO)</em>, Dublin, Ireland,
 Aug. 2021, pp. 1075 – 1079.<br />
 DOI: <a
 href="https://doi.org/10.23919/EUSIPCO54536.2021.9616014" target="_blank" rel="noopener noreferrer">10.23919/EUSIPCO54536.2021.9616014</a></p></li>
-<li><p>M. Mozaffari<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Robust
+<li><p>M. Mozaffari<sup>‡</sup>
+and <strong>P. Markopoulos</strong>, “Robust
 Barron-Loss Tucker Tensor Decomposition,” in <em>Proc. IEEE Asilomar
 Conf. Signals, Syst., Comput.</em>, Pacific Grove, CA, Oct. 2021,
 pp. 1651 – 1655.<br />
 DOI: <a
 href="https://doi.org/10.1109/IEEECONF53345.2021.9723232" target="_blank" rel="noopener noreferrer">10.1109/IEEECONF53345.2021.9723232</a></p></li>
-<li><p>M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>M. Sharma<sup>†</sup>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 and E. Saber, “YOLOrs-LITE: A Lightweight CNN for Real-time Object
 Detection in Remote Sensing,” in <em>Proc. IEEE Int. Geosci. Remote
 Sens. Symp. (IGARSS)</em>, Brussels, Belgium, Jul. 2021,
 pp. 2604 – 2607.<br />
 DOI: <a
 href="https://doi.org/10.1109/IGARSS47720.2021.9554418" target="_blank" rel="noopener noreferrer">10.1109/IGARSS47720.2021.9554418</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>
+<li><p>D. G. Chachlakis<sup>†</sup>
 and
-<strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<strong>P. Markopoulos</strong><sup>‡</sup>,
 “Novel Algorithms for Lp-quasi-norm Principal-Component Analysis,” in
 <em>Proc. Eur. Signal Process. Conf. (EUSIPCO)</em>, Amsterdam,
 Netherlands, Jan. 2021, pp. 1045 – 1049.<br />
 DOI: <a
 href="https://doi.org/10.23919/Eusipco47968.2020.9287335" target="_blank" rel="noopener noreferrer">10.23919/Eusipco47968.2020.9287335</a></p></li>
-<li><p>G. Sklivanitis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, D. A. Pados, and
+<li><p>G. Sklivanitis<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, D. A. Pados, and
 R. Diamant, “Robust Graph Localization for Underwater Acoustic
 Networks,” in <em>Proc. IEEE Underwater
 Commun. Netw. Conf. (UComms)</em>, Lerici, Italy, Aug. 2021,
 pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/UComms50339.2021.9598114" target="_blank" rel="noopener noreferrer">10.1109/UComms50339.2021.9598114</a></p></li>
-<li><p>S. A. Mamun<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-A. Ganguly, <strong><strong>P. Markopoulos</strong></strong>,
+<li><p>S. A. Mamun<sup>‡</sup>,
+A. Ganguly, <strong>P. Markopoulos</strong>,
 A. Kwasinski, and M. Kwon, “What Can Ail Thee: New and Old Security
 Vulnerabilities of Wireless Datacenters,” in <em>Proc. IEEE Global
 Commun. Conf. (GLOBECOM)</em>, Taipei, Taiwan, Dec. 2020, pp. 1 – 7.<br />
 DOI: <a
 href="https://doi.org/10.1109/GLOBECOM42002.2020.9322619" target="_blank" rel="noopener noreferrer">10.1109/GLOBECOM42002.2020.9322619</a></p></li>
-<li><p>Y. Tsitsikas<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-E. Papalexakis, and <strong><strong>P. Markopoulos</strong></strong>,
+<li><p>Y. Tsitsikas<sup>‡</sup>,
+D. G. Chachlakis<sup>†</sup>,
+E. Papalexakis, and <strong>P. Markopoulos</strong>,
 “L1-Norm RESCAL Decomposition,” in <em>Proc. IEEE Asilomar
 Conf. Signals, Syst., Comput.</em>, Pacific Grove, CA, Nov. 2020,
 pp. 940 – 944.<br />
 DOI: <a
 href="https://doi.org/10.1109/IEEECONF51394.2020.9443401" target="_blank" rel="noopener noreferrer">10.1109/IEEECONF51394.2020.9443401</a></p></li>
-<li><p>D. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>D. Chachlakis<sup>‡</sup>,
 A. Prater-Bennette, and
-<strong><strong>P. Markopoulos</strong></strong>, “L1-Norm Higher-order
+<strong>P. Markopoulos</strong>, “L1-Norm Higher-order
 Orthogonal Iterations for Robust Tensor Analysis,” in <em>Proc. IEEE
 Int. Conf. Acoust., Speech, Signal Process. (ICASSP)</em>, Barcelona,
 Spain, May 2020, pp. 4826 – 4830.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP40776.2020.9053701" target="_blank" rel="noopener noreferrer">10.1109/ICASSP40776.2020.9053701</a></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-M. Sharma<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+<li><p>M. Dhanaraj<sup>†,‡</sup>,
+M. Sharma<sup>†</sup>,
 T. Sarkar, S. Karnam,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-R. Ptucha, <strong><strong>P. Markopoulos</strong></strong>, and
+D. G. Chachlakis<sup>†</sup>,
+R. Ptucha, <strong>P. Markopoulos</strong>, and
 E. Saber, “Vehicle Detection from Multi-modal Aerial Imagery Using
 YOLOv3 with Mid-level Fusion,” in <em>Proc. SPIE 11395, Big Data II:
 Learning, Analytics, and Applications</em>, Anaheim, CA, Apr. 2020,
 p. 1139506.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2558115" target="_blank" rel="noopener noreferrer">10.1117/12.2558115</a></p></li>
-<li><p>K. Tountas<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados,
+<li><p>K. Tountas<sup>‡</sup>,
+D. G. Chachlakis<sup>†</sup>,
+<strong>P. Markopoulos</strong>, and D. A. Pados,
 “Iteratively Re-weighted L1-PCA of Tensor Data,” in <em>Proc. IEEE
 Asilomar Conf. Signals, Syst., Comput.</em>, Pacific Grove, CA,
 Oct. 2019, pp. 1658 – 1661.<br />
 DOI: <a
 href="https://doi.org/10.1109/IEEECONF44664.2019.9048775" target="_blank" rel="noopener noreferrer">10.1109/IEEECONF44664.2019.9048775</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Combinatorial
+<li><p>D. G. Chachlakis<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Combinatorial
 Search for the Lp-Norm Principal Component of a Matrix,” in
 <em>Proc. IEEE Asilomar Conf. Signals, Syst., Comput.</em>, Pacific
 Grove, CA, Oct. 2019, pp. 1611 – 1615.<br />
 DOI: <a
 href="https://doi.org/10.1109/IEEECONF44664.2019.9048980" target="_blank" rel="noopener noreferrer">10.1109/IEEECONF44664.2019.9048980</a></p></li>
-<li><p>S. A. Mamun<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>S. A. Mamun<sup>‡</sup>,
 A. Ganguly, M. Kwon, A. Kwasinski, and
-<strong><strong>P. Markopoulos</strong></strong>, “Network-Aware Server
+<strong>P. Markopoulos</strong>, “Network-Aware Server
 Consolidation for Wireless Data Centers,” in
 <em>Proc. Int. Conf. Netw. Future (NoF)</em>, Rome, Italy, Oct. 2019,
 pp. 58 – 65.<br />
 DOI: <a
 href="https://doi.org/10.1109/NoF47743.2019.9014979" target="_blank" rel="noopener noreferrer">10.1109/NoF47743.2019.9014979</a></p></li>
-<li><p>D. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>D. Chachlakis<sup>‡</sup>,
 Y. Tsitsikas, E. Papalexakis, and
-<strong><strong>P. Markopoulos</strong></strong>, “Robust
+<strong>P. Markopoulos</strong>, “Robust
 Multi-Relational Learning with Absolute Projection RESCAL,” in
 <em>Proc. IEEE Global Conf. Signal Inf. Process. (GlobalSIP)</em>,
 Ottawa, ON, Canada, Nov. 2019, pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/GlobalSIP45357.2019.8969097" target="_blank" rel="noopener noreferrer">10.1109/GlobalSIP45357.2019.8969097</a></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Stochastic
+<li><p>M. Dhanaraj<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Stochastic
 Principal Component Analysis via Mean Absolute Projection Maximization,”
 in <em>Proc. IEEE Global Conf. Signal Inf. Process. (GlobalSIP)</em>,
 Ottawa, ON, Canada, Nov. 2019, pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/GlobalSIP45357.2019.8969411" target="_blank" rel="noopener noreferrer">10.1109/GlobalSIP45357.2019.8969411</a></p></li>
-<li><p>G. Orru<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+<li><p>G. Orru<sup>‡</sup>,
 T. Cattai, S. Colonnese, G. Scarano, F. De Vico Fallani,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados, “Deep
+<strong>P. Markopoulos</strong>, and D. A. Pados, “Deep
 L1-PCA of Time-Variant Data with Application to Brain Connectivity
 Measurements,” in <em>Proc. Eur. Signal Process. Conf. (EUSIPCO)</em>, A
 Coruna, Spain, Sep. 2019, pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.23919/EUSIPCO.2019.8903169" target="_blank" rel="noopener noreferrer">10.23919/EUSIPCO.2019.8903169</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and
+<li><p>D. G. Chachlakis<sup>†,‡</sup>,
+M. Dhanaraj<sup>†</sup>,
+<strong>P. Markopoulos</strong>, and
 A. Prater-Bennette, “Options for Multimodal Classification Based on
 L1-Tucker Decomposition,” in <em>Proc. SPIE 10989, Big Data: Learning,
 Analytics, and Applications</em>, Baltimore, MD, Apr. 2019,
 109890O.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2520140" target="_blank" rel="noopener noreferrer">10.1117/12.2520140</a></p></li>
-<li><p>S. Zlotnikov<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and F. Ahmad,
+<li><p>S. Zlotnikov<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and F. Ahmad,
 “Incremental L1-Norm Linear Discriminant Analysis for Indoor Human
 Activity Classification,” in <em>Proc. IEEE Radar
 Conf. (RadarConf)</em>, Boston, MA, Apr. 2019, pp. 1 – 4.<br />
 DOI: <a
 href="https://doi.org/10.1109/RADAR.2019.8835593" target="_blank" rel="noopener noreferrer">10.1109/RADAR.2019.8835593</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
+D. G. Chachlakis<sup>†</sup>,
 and A. Prater-Bennette, “L1-Norm Higher-Order Singular-Value
 Decomposition,” in <em>Proc. IEEE Global Conf. Signal
 Inf. Process. (GlobalSIP)</em>, Anaheim, CA, Nov. 2018,
 pp. 1353 – 1357.<br />
 DOI: <a
 href="https://doi.org/10.1109/GlobalSIP.2018.8646384" target="_blank" rel="noopener noreferrer">10.1109/GlobalSIP.2018.8646384</a></p></li>
-<li><p>K. Bichave<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-O. Brewer, M. Gusinov, <strong><strong>P. Markopoulos</strong></strong>,
+<li><p>K. Bichave<sup>‡</sup>,
+O. Brewer, M. Gusinov, <strong>P. Markopoulos</strong>,
 and I. Puchades, “Gait Recognition Based on Tensor Analysis of
 Acceleration Data from Wearable Sensors,” in <em>Proc. IEEE Western New
 York Image Signal Process. Workshop (WNYISPW)</em>, Rochester, NY,
 Oct. 2018, pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/WNYIPW.2018.8576383" target="_blank" rel="noopener noreferrer">10.1109/WNYIPW.2018.8576383</a><br />
-<span><strong><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>
+<span><strong><em>⋆
 Best Poster Award Runner-up</em></strong></span></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-and <strong><strong>P. Markopoulos</strong></strong>, “Incremental
+<li><p>M. Dhanaraj<sup>†,‡</sup>,
+D. G. Chachlakis<sup>†</sup>,
+and <strong>P. Markopoulos</strong>, “Incremental
 Complex L1-PCA for Direction-of-Arrival Estimation,” in <em>Proc. IEEE
 Western New York Image Signal Process. Workshop (WNYISPW)</em>,
 Rochester, NY, Oct. 2018, pp. 1 – 5.<br />
 DOI: <a
-href="https://doi.org/10.1109/WNYIPW.2018.8576444" target="_blank" rel="noopener noreferrer">10.1109/WNYIPW.2018.8576444</a></p></li>
-<li><p>A. Gannon<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-G. Sklivanitis, <strong><strong>P. Markopoulos</strong></strong>,
+href="https://doi.org/10.1109/WNYIPW.2018.8576447" target="_blank" rel="noopener noreferrer">10.1109/WNYIPW.2018.8576447</a></p></li>
+<li><p>A. Gannon<sup>‡</sup>,
+G. Sklivanitis, <strong>P. Markopoulos</strong>,
 D. A. Pados, and S. N. Batalama, “Semi-Blind Signal Recovery in
 Impulsive Noise with L1-Norm PCA,” in <em>Proc. IEEE Asilomar
 Conf. Signals, Syst., Comput.</em>, Pacific Grove, CA, Oct. 2018,
 pp. 477 – 481.<br />
 DOI: <a
 href="https://doi.org/10.1109/ACSSC.2018.8645514" target="_blank" rel="noopener noreferrer">10.1109/ACSSC.2018.8645514</a></p></li>
-<li><p>M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Novel Algorithm
+<li><p>M. Dhanaraj<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Novel Algorithm
 for Incremental L1-Norm Principal-Component Analysis,” in
 <em>Proc. Eur. Signal Process. Conf. (EUSIPCO)</em>, Rome, Italy,
 Sep. 2018, pp. 2020 – 2024.<br />
 DOI: <a
 href="https://doi.org/10.23919/EUSIPCO.2018.8553234" target="_blank" rel="noopener noreferrer">10.23919/EUSIPCO.2018.8553234</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>
 and F. Ahmad, “Robust Radar-Based Human Motion Recognition with L1-Norm
 Linear Discriminant Analysis,” in <em>Proc. IEEE
 Int. Microw. Biomed. Conf. (IMBioC)</em>, Philadelphia, PA, Jun. 2018,
 pp. 145 – 147.<br />
 DOI: <a
 href="https://doi.org/10.1109/IMBIOC.2018.8428927" target="_blank" rel="noopener noreferrer">10.1109/IMBIOC.2018.8428927</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and F. Ahmad,
+<li><p>D. G. Chachlakis<sup>†,‡</sup>,
+<strong>P. Markopoulos</strong>, and F. Ahmad,
 “MMSE-Based Autocorrelation Sampling for Coprime Arrays,” in
 <em>Proc. IEEE Int. Conf. Acoust., Speech, Signal
 Process. (ICASSP)</em>, Calgary, AB, Canada, Apr. 2018,
 pp. 3474 – 3478.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2018.8461676" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2018.8461676</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Novel Algorithms
+<li><p>D. G. Chachlakis<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Novel Algorithms
 for Exact and Efficient L1-Norm-Based TUCKER2 Decomposition,” in
 <em>Proc. IEEE Int. Conf. Acoust., Speech, Signal
 Process. (ICASSP)</em>, Calgary, AB, Canada, Apr. 2018,
 pp. 6294 – 6298.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2018.8461834" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2018.8461834</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>
-and <strong><strong>P. Markopoulos</strong></strong>, “Robust
+<li><p>D. G. Chachlakis<sup>†,‡</sup>
+and <strong>P. Markopoulos</strong>, “Robust
 Decomposition of 3-Way Tensors Based on L1-Norm,” in <em>Proc. SPIE
 10658, Compressive Sensing VII</em>, Orlando, FL, Apr. 2018,
 p. 1065807.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2307844" target="_blank" rel="noopener noreferrer">10.1117/12.2307844</a></p></li>
-<li><p>S. Zlotnikov<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-P. Somaru, <strong><strong>P. Markopoulos</strong></strong>, and
+<li><p>S. Zlotnikov<sup>‡</sup>,
+P. Somaru, <strong>P. Markopoulos</strong>, and
 F. Ahmad, “A Linear Discriminative Analysis Based Fall Motion Detector
 Using Radar,” in <em>Proc. SPIE 10658, Compressive Sensing VII</em>,
 Orlando, FL, Apr. 2018, p. 106580D.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2311574" target="_blank" rel="noopener noreferrer">10.1117/12.2311574</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and F. Ahmad, “The
+<li><p>D. G. Chachlakis<sup>†,‡</sup>,
+<strong>P. Markopoulos</strong>, and F. Ahmad, “The
 Mean-Squared-Error of Autocorrelation Sampling in Coprime Arrays,” in
 <em>Proc. IEEE Int. Workshop Comput. Adv. Multi-Sensor
 Adapt. Process. (CAMSAP)</em>, Curacao, Dutch Antilles, Dec. 2017,
 pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/CAMSAP.2017.8313121" target="_blank" rel="noopener noreferrer">10.1109/CAMSAP.2017.8313121</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>
 and F. Ahmad, “Indoor Human Motion Classification by L1-Norm Subspaces
 of Micro-Doppler Signatures,” in <em>Proc. IEEE Radar
 Conf. (RadarConf)</em>, Seattle, WA, May 2017, pp. 1807 – 1810.<br />
 DOI: <a
 href="https://doi.org/10.1109/RADAR.2017.7944504" target="_blank" rel="noopener noreferrer">10.1109/RADAR.2017.7944504</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 D. A. Pados, G. N. Karystinos, and M. Langberg, “L1-Norm
 Principal-Component Analysis in L2-Norm-Reduced-Rank Data Subspaces,” in
 <em>Proc. SPIE 10211, Compressive Sensing VI</em>, Anaheim, CA,
 Apr. 2017, p. 1021104.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2263733" target="_blank" rel="noopener noreferrer">10.1117/12.2263733</a></p></li>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>†</mi><mo>,</mo><mi>‡</mi></mrow></msup><annotation encoding="application/x-tex">^{\dag,\ddag}</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, R. J. Muchhala, and
+<li><p>D. G. Chachlakis<sup>†,‡</sup>,
+<strong>P. Markopoulos</strong>, R. J. Muchhala, and
 A. Savakis, “Visual Tracking with L1-Grassmann Manifold Modeling,” in
 <em>Proc. SPIE 10211, Compressive Sensing VI</em>, Anaheim, CA,
 Apr. 2017, p. 1021102.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2263691" target="_blank" rel="noopener noreferrer">10.1117/12.2263691</a></p></li>
-<li><p>G. Sklivanitis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, S. Batalama, and
+<li><p>G. Sklivanitis<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, S. Batalama, and
 D. A. Pados, “Adaptive Sparse-Binary Waveform Design for All-Spectrum
 Channelization,” in <em>Proc. SPIE 10211, Compressive Sensing VI</em>,
 Anaheim, CA, Apr. 2017, p. 102110B.<br />
-<span><strong><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>
+<span><strong><em>⋆
 Student Travel Grant Award</em></strong></span></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 “Linear Discriminant Analysis with Few Training Data,” in <em>Proc. IEEE
 Int. Conf. Acoust., Speech, Signal Process. (ICASSP)</em>, New Orleans,
 LA, Mar. 2017, pp. 4626 – 4630.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2017.7953033" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2017.7953033</a></p></li>
-<li><p>G. Sklivanitis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, S. Batalama, and
+<li><p>G. Sklivanitis<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, S. Batalama, and
 D. A. Pados, “Sparse Waveform Design for All-Spectrum Channelization,”
 in <em>Proc. IEEE Int. Conf. Acoust., Speech, Signal
 Process. (ICASSP)</em>, New Orleans, LA, Mar. 2017, pp. 3764 – 3768.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2017.7952860" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2017.7952860</a></p></li>
-<li><p>N. Tsagkarakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados, “On
+<li><p>N. Tsagkarakis<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and D. A. Pados, “On
 the L1-norm Approximation of a Matrix by Another of Lower Rank,” in
 <em>Proc. IEEE Int. Conf. Mach. Learn. Appl. (ICMLA)</em>, Anaheim, CA,
 Dec. 2016, pp. 768 – 773.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICMLA.2016.0137" target="_blank" rel="noopener noreferrer">10.1109/ICMLA.2016.0137</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 S. Kundu, S. Chamadia, and D. A. Pados, “L1-Norm Principal-Component
 Analysis via Bit Flipping,” in <em>Proc. IEEE
 Int. Conf. Mach. Learn. Appl. (ICMLA)</em>, Anaheim, CA, Dec. 2016,
 pp. 326 – 332.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICMLA.2016.0060" target="_blank" rel="noopener noreferrer">10.1109/ICMLA.2016.0060</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 N. Tsagkarakis, D. A. Pados, and G. N. Karystinos, “Direction-of-Arrival
 Estimation from L1-Norm Principal Components,” in <em>Proc. IEEE
 Int. Symp. Phased Array Syst. Technol. (PAST)</em>, Waltham, MA,
 Oct. 2016, pp. 1 – 6.<br />
 DOI: <a
 href="https://doi.org/10.1109/ARRAY.2016.7832585" target="_blank" rel="noopener noreferrer">10.1109/ARRAY.2016.7832585</a></p></li>
-<li><p>Y. Liang<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and E. Saber,
+<li><p>Y. Liang<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and E. Saber,
 “Subpixel Target Detection in Hyperspectral Images with Local Matched
 Filtering in SLIC Superpixels,” in <em>Proc. IEEE Workshop Hyperspectral
 Image Signal Process. (WHISPERS)</em>, Los Angeles, CA, Aug. 2016,
 pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/WHISPERS.2016.8071719" target="_blank" rel="noopener noreferrer">10.1109/WHISPERS.2016.8071719</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 “Reduced-Rank Filtering on L1-Norm Subspaces,” in <em>Proc. IEEE Sensor
 Array Multichannel Signal Process. Workshop (SAM)</em>, Rio de Janeiro,
 Brazil, Jul. 2016, pp. 1 – 5.<br />
 DOI: <a
 href="https://doi.org/10.1109/SAM.2016.7569743" target="_blank" rel="noopener noreferrer">10.1109/SAM.2016.7569743</a></p></li>
-<li><p>Y. Liang<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and E. Saber,
+<li><p>Y. Liang<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and E. Saber,
 “Subpixel Target Detection in Hyperspectral Images from Superpixel
 Background Statistics,” in <em>Proc. IEEE Int. Geosci. Remote
 Sens. Symp. (IGARSS)</em>, Beijing, China, Jul. 2016,
 pp. 7018 – 7021.<br />
 DOI: <a
 href="https://doi.org/10.1109/IGARSS.2016.7730830" target="_blank" rel="noopener noreferrer">10.1109/IGARSS.2016.7730830</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 S. Kundu, and D. A. Pados, “L1-Fusion: Robust Linear-Time Image Recovery
 from Few Severely Corrupted Copies,” in <em>Proc. IEEE Int. Conf. Image
 Process. (ICIP)</em>, Quebec City, QC, Canada, Sep. 2015,
 pp. 1225 – 1229.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICIP.2015.7350995" target="_blank" rel="noopener noreferrer">10.1109/ICIP.2015.7350995</a></p></li>
-<li><p>N. Tsagkarakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados,
+<li><p>N. Tsagkarakis<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and D. A. Pados,
 “Direction Finding by Complex L1-Principal Component Analysis,” in
 <em>Proc. IEEE Int. Workshop Signal Process. Adv. Wireless
 Commun. (SPAWC)</em>, Stockholm, Sweden, Jun. 2015, pp. 475 – 479.<br />
 DOI: <a
 href="https://doi.org/10.1109/SPAWC.2015.7227083" target="_blank" rel="noopener noreferrer">10.1109/SPAWC.2015.7227083</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 N. Tsagkarakis, D. A. Pados, and G. N. Karystinos, “Direction Finding
 with L1-Norm Subspaces,” in <em>Proc. SPIE 9109, Compressive Sensing
 III</em>, Baltimore, MD, May 2014, p. 91090J.<br />
 DOI: <a
 href="https://doi.org/10.1117/12.2053049" target="_blank" rel="noopener noreferrer">10.1117/12.2053049</a><br />
-<span><strong><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>
+<span><strong><em>⋆
 Student Travel Grant Award</em></strong></span></p></li>
-<li><p>S. Kundu<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
-<strong><strong>P. Markopoulos</strong></strong>, and D. A. Pados, “Fast
+<li><p>S. Kundu<sup>‡</sup>,
+<strong>P. Markopoulos</strong>, and D. A. Pados, “Fast
 Computation of the L1-Principal Component of Real-Valued Data,” in
 <em>Proc. IEEE Int. Conf. Acoust., Speech, Signal
 Process. (ICASSP)</em>, Florence, Italy, May 2014, pp. 8028 – 8032.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2014.6855164" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2014.6855164</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 G. N. Karystinos, and D. A. Pados, “Some Options for L1-Subspace Signal
 Processing,” in <em>Proc. IEEE Int. Symp. Wireless
 Commun. Syst. (ISWCS)</em>, Ilmenau, Germany, Aug. 2013,
 pp. 622 – 626.<br />
-<span><strong><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>
+<span><strong><em>⋆
 Best Paper Award in Physical Layer
 Communications</em></strong></span></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>
 and G. N. Karystinos, “Novel Full-Rate Noncoherent Alamouti Encoding
 that Allows Polynomial-Complexity Optimal Decoding,” in <em>Proc. IEEE
 Int. Conf. Acoust., Speech, Signal Process. (ICASSP)</em>, Vancouver,
 BC, Canada, May 2013, pp. 5075 – 5079.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2013.6638628" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2013.6638628</a></p></li>
-<li><p><strong><strong>P. Markopoulos</strong></strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^{\ddag}</annotation></semantics></math>,
+<li><p><strong>P. Markopoulos</strong><sup>‡</sup>,
 S. Kundu, and D. A. Pados, “Short-Data-Record Filtering of PN-Masked
 Data,” in <em>Proc. IEEE Int. Conf. Acoust., Speech, Signal
 Process. (ICASSP)</em>, Vancouver, BC, Canada, May 2013,
@@ -1338,18 +1530,18 @@ pp. 4559 – 4563.<br />
 DOI: <a
 href="https://doi.org/10.1109/ICASSP.2013.6638523" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2013.6638523</a></p></li>
 <li><p>A. Bletsas, A. Vlachaki,
-E. Kampianakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>,
+E. Kampianakis<sup>‡</sup>,
 G. Sklivanitis, J. Kimionis, K. Tountas, M. Asteris, and
-<strong><strong>P. Markopoulos</strong></strong>, “Towards Precision
+<strong>P. Markopoulos</strong>, “Towards Precision
 Agriculture: Building a Soil Wetness Multi-Hop WSN from First
 Principles,” in <em>Proc. Int. Workshop Sensing Technol. Architecture,
 Forestry Environ. (ECOSENSE)</em>, Belgrade, Serbia, Apr. 2011, pp. 1 – 4.
 7)</p></li>
 </ol>
 <p><u><strong>Book Chapters (Invited, Non-Refereed)</strong></u></p>
-<ol>
-<li><p>D. G. Chachlakis<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
-M. Dhanaraj<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>†</mo></msup><annotation encoding="application/x-tex">^\dag</annotation></semantics></math>,
+<ol data-pubs="chapter">
+<li><p>D. G. Chachlakis<sup>†</sup>,
+M. Dhanaraj<sup>†</sup>,
 <strong>P. Markopoulos</strong>, and A. Prater-Bennette, “Dynamic and
 Robust Analysis of Tensor Data in the DDDAS Framework,” in <em>Handbook
 of Dynamic Data-Driven Application Systems (Vol. III)</em>,
@@ -1371,14 +1563,14 @@ Ed. Springer, 2018.<br />
 DOI: <a
 href="https://doi.org/10.1007/978-981-10-6704-4_6" target="_blank" rel="noopener noreferrer">10.1007/978-981-10-6704-4_6</a></p></li>
 </ol>
-<h1 id="sec:presentations">Talks &amp; Tutorials</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:presentations" placeholder="Search invited talks, panels, and tutorials…"></div>
+<h2 class="sec" id="sec:presentations">Talks &amp; Tutorials</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:presentations" placeholder="Search invited talks, panels, and tutorials…" aria-label="Search invited talks, panels, and tutorials"></div>
 
 <p><u>Refereed Conference Presentations</u><br />
 <em>All presentations associated with refereed conference papers are
 listed in detail above, under subsection “Conference Proceeding Articles
 (Refereed)”, where the presenter is marked with
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mo>‡</mo></msup><annotation encoding="application/x-tex">^\ddag</annotation></semantics></math>).</em></p>
+(<sup>‡</sup>).</em></p>
 <p><u><strong>Invited Talks and Panels</strong></u></p>
 <ol>
 <li><p>P. Markopoulos, Panelist, “Distinguished Panel: Quantum in Academia,” Quantum Student Success Summit (QS3) 2026, Rice University, Houston, TX, 2026. Panelists: V. Bulchandani (Rice), L. Fan (University of Houston), P. Markopoulos (UT San Antonio). <a href="https://sites.google.com/view/qs3-2026/home" target="_blank" rel="noopener noreferrer">Event page</a>.</p></li>
@@ -1483,30 +1675,30 @@ Communications and Signal Processing,” poster presented at IEEE North
 American School of Information Theory, Toronto, Canada, Jun.
 2014.</p></li>
 </ol>
-<h1 id="sec:ip">Patents</h1>
+<h2 class="sec" id="sec:ip">Patents</h2>
 <ul>
 <li><p>Method for Classical Deployment of a Quantum-Trained Machine Learning Model (QCAR). Provisional application filed with the U.S. Patent Office on Nov. 2, 2026, application number 64/189,452. Inventors: P. Markopoulos and V. T. Nguyen.</p></li>
 </ul>
-<h1 id="sec:grants">Funding</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:grants" placeholder="Search funding…"></div>
+<h2 class="sec" id="sec:grants">Funding</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:grants" placeholder="Search funding…" aria-label="Search funding"></div>
 
 <div class="stat-box">
 Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. Personal share of about <strong>$1.8M</strong>. About <strong>67%</strong> of project totals secured since tenure in August 2021.<br>Sponsors include the National Science Foundation, Air Force Office of Scientific Research, National Geospatial-Intelligence Agency, Air Force Research Laboratory, and National Institutes of Health.
 </div>
 
-<h2>Current Grants</h2>
+<h3 class="sub">Current Grants</h3>
 <ul>
-<li><p>PARTNER: Neuro-Inspired AI for the Edge at UTSA (NAIAD) (#2332744). Sponsor: NSF. Total: $2,800,000. Own share: $420,000 (15%). Dates: 9/2023 –. Role: Co-PI.<br><a href="https://ai.utsa.edu/naiad/" target="_blank">Project page</a></p></li>
+<li><p>PARTNER: Neuro-Inspired AI for the Edge at UTSA (NAIAD) (#2332744). Sponsor: NSF. Total: $2,800,000. Own share: $420,000 (15%). Dates: 9/2023 – 8/2027. Role: Co-PI.<br><a href="https://ai.utsa.edu/naiad/" target="_blank" rel="noopener noreferrer">Project page</a></p></li>
 </ul>
 
-<h2>Past Grants</h2>
+<h3 class="sub">Past Grants</h3>
 <ul>
 <li><p>AI/ML Models for Quality of Life for Individuals with Disabilities. Sponsor: UNTHSC / AIM-AHEAD. Total: $100,000. Own share: $30,000 (30%). Dates: 5/2025 – 4/2026. Role: Co-PI.</p></li>
 <li><p>EXAIL: NSF ExpandAI Leadership Workshop (#2437262). Sponsor: NSF. Total: $137,071. Own share: $68,536 (50%). Dates: 8/2024 – 8/2025. Role: Co-PI.</p></li>
 <li><p>MATCH: MATRIX AI/ML Concierge for Healthcare. Sponsor: UNTHSC / MATRIX. Total: $500,000. Own share: $11,000. Dates: 9/2024 – 9/2025. Role: SP.</p></li>
 <li><p>M-POWER: AI/ML Open-Source Resource Center for Behavioral Health. Sponsor: UNTHSC / MATRIX. Total: $500,000. Own share: $50,000 (10%). Dates: 11/2023 – 8/2024. Role: SP.</p></li>
-<li><p>Dynamic and Robust L1-Norm Analysis of Tensor Data. Originally at RIT; $195,401 transferred to UTSA (12/2022 – 5/2024). Sponsor: AFOSR, Young Investigator Award. Total: $348,460. Own share: $348,460 (100%). Dates: 1/2020 – 5/2024. Role: Sole PI.<br><a href="https://www.afrl.af.mil/News/Article/2328824/afosr-awards-grants-to-42-scientists-engineers-through-young-investigator-resea/" target="_blank">Award announcement</a></p></li>
-<li><p>Target Detection/Tracking and Activity Recognition from Multimodal DataThree renewals; $10,000 transferred to UTSA (9/2023 – May 2024). Sponsor: NGA. Total: $858,534. Own share: $343,414 (40%). Dates: 9/2019 – 9/2024. Role: Co-PI.</p></li>
+<li><p>Dynamic and Robust L1-Norm Analysis of Tensor Data. Originally at RIT; $195,401 transferred to UTSA (12/2022 – 5/2024). Sponsor: AFOSR, Young Investigator Award. Total: $348,460. Own share: $348,460 (100%). Dates: 1/2020 – 5/2024. Role: Sole PI.<br><a href="https://www.afrl.af.mil/News/Article/2328824/afosr-awards-grants-to-42-scientists-engineers-through-young-investigator-resea/" target="_blank" rel="noopener noreferrer">Award announcement</a></p></li>
+<li><p>Target Detection/Tracking and Activity Recognition from Multimodal Data. Three renewals; $10,000 transferred to UTSA (9/2023 – May 2024). Sponsor: NGA. Total: $858,534. Own share: $343,414 (40%). Dates: 9/2019 – 9/2024. Role: Co-PI.</p></li>
 <li><p>CDS&E: L1-Norm-Based Reliable Multi-Modal Data Analysis (#1808582). Sponsor: NSF. Total: $323,973. Own share: $194,384 (60%). Dates: 9/2018 – 2023. Role: PI.</p></li>
 <li><p>Efficient Radar Imaging and Machine Learning for Concealed Object Detection. Sponsor: University of Rochester, College of Engineering. Total: $58,079. Own share: $58,079 (100%). Dates: 10/2021 – 6/2022. Role: Sole PI.</p></li>
 <li><p>Continual and Incremental Learning with Tensor-Factorized Neural Networks. Sponsor: AFRL. Total: $30,286. Own share: $30,286 (100%). Dates: 9/2021 – 12/2021. Role: Sole PI.</p></li>
@@ -1518,49 +1710,49 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <li><p>Practical L1-Norm Principal Component Analysis. Sponsor: RIT OVPR. Total: $5,000. Own share: $5,000 (100%). Dates: 4/2016 – 3/2017. Role: Sole PI.</p></li>
 </ul>
 
-<h1 id="sec:teaching">Teaching</h1>
+<h2 class="sec" id="sec:teaching">Teaching</h2>
 <div class="stat-box">
 <strong>4.34</strong>/5 course rating | <strong>4.40</strong>/5 instructor rating<br>
 <span style="color:var(--muted);">Enrollment-weighted averages, career-wide, as of June 2026.</span>
 </div>
 <p><em>Below, “YYYY-T (E)” denotes year ‘YYYY’, term ‘T’, and enrollment
 (over all sections) ‘E’</em><br />
-<h2>Courses at UT San Antonio (2022 – present)</h2>
+<h3 class="sub">Courses at UT San Antonio (2022 – present)</h3>
 <ul>
 <li><p>Machine Learning EE 4463 / EE 5573 / EE 6363 / CS 6243. Level: UG/G cross-listed. Terms: 2026-S (33), 2025-F (18), 2025-S (43), 2024-F (29), 2023-F (22), 2022-F (8). Rating: 4.54 / 4.63.</p></li>
 <li><p>Probability and Stochastic Processes EE 3533. Level: Undergraduate. Terms: 2023-S (35). Rating: 4.50 / 4.55.</p></li>
 <li><p>ECE Graduate Seminar EE 6991 / EE 7931. Level: Graduate (1 cr, invited speakers). Terms: 2024-S (12). Rating: —.</p></li>
 </ul>
 
-<h2>Courses at RIT (2015 – 2022)</h2>
+<h3 class="sub">Courses at RIT (2015 – 2022)</h3>
 <ul>
 <li><p>Artificial Intelligence Explorations EEEE-547 / EEEE-647. Level: UG/G. Terms: 2021-F (31). Rating: 4.08 / 4.11.</p></li>
 <li><p>Introduction to Communication Systems EEEE-484. Level: Undergraduate. Terms: 2019-F, 2020-S. Rating: 4.10.</p></li>
 <li><p>Digital Data Communications EEEE-593 / EEEE-693. Level: UG/G cross-listed. Terms: 2015-F, 2016-F, 2018-S, 2019-S. Rating: 4.23.</p></li>
 <li><p>Communication Networks EEEE-592 / EEEE-692. Level: UG/G cross-listed. Terms: 2016-S, 2017-S, 2017-F, 2018-F. Rating: 4.35.</p></li>
 <li><p>Sensor Array Processing for Wireless Communications EEEE-594 / EEEE-694. Level: UG/G; newly developed. Terms: 2018-S, 2019-S, 2020-S. Rating: 4.36.</p></li>
-<li><p>Optimization Methods for Engineers EEEE-595 / EEEE-695. Level: UG/G; newly developed. Terms: Developed; not offered. Rating: ..</p></li>
-<li><p>Freshman Practicum EEEE-105. Level: Undergraduate. Terms: 2017-F. Rating: ..</p></li>
-<li><p>Cooperative Education EEEE-499. Level: Co-op supervision. Terms: 2017-S – 2022-S. Rating: ..</p></li>
+<li><p>Optimization Methods for Engineers EEEE-595 / EEEE-695. Level: UG/G; newly developed. Terms: Developed; not offered. Rating: —.</p></li>
+<li><p>Freshman Practicum EEEE-105. Level: Undergraduate. Terms: 2017-F. Rating: —.</p></li>
+<li><p>Cooperative Education EEEE-499. Level: Co-op supervision. Terms: 2017-S – 2022-S. Rating: —.</p></li>
 </ul>
-<h1 id="sec:team">Student Mentoring</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:team" placeholder="Search mentoring…"></div>
+<h2 class="sec" id="sec:team">Student Mentoring</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:team" placeholder="Search mentoring…" aria-label="Search mentoring"></div>
 
 <p><u><strong>Doctoral Advisees</strong></u></p>
 <p><u><em>Current</em></u></p>
 <ul>
-<li><p>L. Davis, Ph.D. in Computer Science, UT San Antonio, Jan. 2026 – present. Research: Continual learning theory and methods</p></li>
-<li><p>R. U. Haque, Ph.D. in Electrical Engineering, UT San Antonio, Aug. 2023 – present. Research: Robust federated learning in heterogeneous environments. <span><strong>Received Distinguished Paper Award at IEEE ICCST</strong></span><br><a href="https://www.linkedin.com/in/rakib-ul-h-9415aa115/" target="_blank">LinkedIn</a></p></li>
-<li><p>V. T. Nguyen, Ph.D. in Electrical Engineering, UT San Antonio, Aug. 2023 – present. Research: Theory and methods for hybrid quantum-classical computing. <span><strong>Received Rising Star Award at 2026 Quantum Student Success Summit at Rice University</strong></span><br><a href="https://www.linkedin.com/in/vantnprof/" target="_blank">LinkedIn</a></p></li>
-<li><p>I. Tomeo, Ph.D. in Engineering, RIT, Aug. 2020 – present. Research: Quantum computing methods for machine learning. Co-advised with Dr. A. Savakis<br><a href="https://www.linkedin.com/in/iantomeo/" target="_blank">LinkedIn</a></p></li>
+<li data-fullname="Levreese Davis"><p>L. Davis, Ph.D. in Computer Science, UT San Antonio, Jan. 2026 – present. Research: Continual learning theory and methods</p></li>
+<li><p>R. U. Haque, Ph.D. in Computer Engineering, UT San Antonio, Aug. 2023 – present. Research: Robust federated learning in heterogeneous environments. <span><strong>Received Distinguished Paper Award at IEEE ICCST</strong></span><br><a href="https://www.linkedin.com/in/rakib-ul-h-9415aa115/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
+<li><p>V. T. Nguyen, Ph.D. in Electrical Engineering, UT San Antonio, Aug. 2023 – present. Research: Theory and methods for hybrid quantum-classical computing. <span><strong>Received Rising Star Award at 2026 Quantum Student Success Summit at Rice University</strong></span><br><a href="https://www.linkedin.com/in/vantnprof/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
+<li><p>I. Tomeo, Ph.D. in Engineering, RIT, Aug. 2020 – present. Research: Quantum computing methods for machine learning. Co-advised with Dr. A. Savakis<br><a href="https://www.linkedin.com/in/iantomeo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 </ul>
 <p><u><em>Graduated</em></u></p>
 <ul>
-<li><p>M. Sharma, Ph.D. in Imaging Science, RIT, 2024.. Dissertation: Incremental and continual learning with deep neural networks. Co-advised with Dr. E. Saber. First employment: R&amp;D Engineer, Digimarc Inc.<br><a href="https://www.linkedin.com/in/manukaushish/" target="_blank">LinkedIn</a></p></li>
+<li><p>M. Sharma, Ph.D. in Imaging Science, RIT, 2024. Dissertation: Incremental and continual learning with deep neural networks. Co-advised with Dr. E. Saber. First employment: R&amp;D Engineer, Digimarc Inc.<br><a href="https://www.linkedin.com/in/manukaushish/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 <li><p>M. Dhanaraj, Ph.D. in Engineering, RIT, 2022. Dissertation: Stochastic subspace optimization and tensors for deep learning. First employment: Applied Scientist II, Amazon.com Inc.</p></li>
-<li><p>D. Chachlakis, Ph.D. in Electrical and Computer Engineering, RIT, 2021. Dissertation: Theory and algorithms for reliable multimodal data analysis, machine learning, and signal processing. <span><strong>First graduate of Ph.D. in ECE program, RIT</strong></span>. <span><strong>Received Best Doctoral Dissertation Award (university-wide), RIT, Apr. 2023</strong></span>. First employment: Senior R&amp;D Engineer, Digimarc Inc.<br><a href="https://www.linkedin.com/in/dgchachlakis/" target="_blank">LinkedIn</a></p></li>
-<li><p>Y. Liang, Ph.D. in Imaging Science, RIT, 2019. Dissertation: Object detection in high-resolution aerial and hyperspectral imagery. Co-advised with Dr. E. Saber. First employment: Video Quality Engineer, Apple Inc.<br><a href="https://www.linkedin.com/in/yilongliang/" target="_blank">LinkedIn</a></p></li>
-<li><p>M. Mozaffari, Ph.D. in Electrical and Computer Engineering, RIT, 2026 (partial advising, 2020 – 2022). First employment: Applied Scientist II, Amazon.com Inc.<br><a href="https://www.linkedin.com/in/mmozaffari91/" target="_blank">LinkedIn</a></p></li>
+<li><p>D. Chachlakis, Ph.D. in Electrical and Computer Engineering, RIT, 2021. Dissertation: Theory and algorithms for reliable multimodal data analysis, machine learning, and signal processing. <span><strong>First graduate of Ph.D. in ECE program, RIT</strong></span>. <span><strong>Received Best Doctoral Dissertation Award (university-wide), RIT, Apr. 2023</strong></span>. First employment: Senior R&amp;D Engineer, Digimarc Inc.<br><a href="https://www.linkedin.com/in/dgchachlakis/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
+<li><p>Y. Liang, Ph.D. in Imaging Science, RIT, 2019. Dissertation: Object detection in high-resolution aerial and hyperspectral imagery. Co-advised with Dr. E. Saber. First employment: Video Quality Engineer, Apple Inc.<br><a href="https://www.linkedin.com/in/yilongliang/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
+<li><p>M. Mozaffari, Ph.D. in Electrical and Computer Engineering, RIT, 2026 (partial advising, 2020 – 2022). First employment: Applied Scientist II, Amazon.com Inc.<br><a href="https://www.linkedin.com/in/mmozaffari91/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 </ul>
 <p><u><strong>M.S. and B.S. Advisees</strong></u></p>
 <p><u><em>Current</em></u></p>
@@ -1569,14 +1761,42 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <li><p>S. M. Husain, B.S., Computer Engineering, UT San Antonio, 2025 – present</p></li>
 </ul>
 <p><u><em>Graduated</em></u></p>
+<details class="alumni-ms">
+<summary>Graduated M.S./B.S. advisees (<span data-count="msbs">23</span>)</summary>
+<ul>
+<li><p>I. Omer, M.S. in Electrical Engineering, UT San Antonio, 2023. Graduate Research Assistant (GRA). Research: Tensor method implementations in Python.</p></li>
+<li><p>B. Young, B.S. in Electrical Engineering, UT San Antonio, 2023. Klesse ML Undergraduate Research Scholar. Research: Multimodal data fusion.</p></li>
+<li><p>R. Adhikari, B.S. in Computer Science, UT San Antonio, 2023. Klesse ML Undergraduate Research Scholar. Research: Unsupervised machine learning.</p></li>
+<li><p>M. Krol, B.S./M.S. in Electrical Engineering, RIT, 2022. Graduate Research Assistant (GRA). M.S. thesis: “Low-Rank Clustering via LP1-PCA.”</p></li>
+<li><p>D. Le, B.S./M.S. in Electrical Engineering, RIT, 2022. Graduate Research Assistant (GRA). M.S. thesis: “Robust L1-norm Singular-Value Decomposition and Estimation.”</p></li>
+<li><p>K. Shivani, B.S. in Electrical Engineering, RIT, 2021. RIT Honors Scholar. Research: Combinatorics and clustering.</p></li>
+<li><p>T. Sarkar, M.S. in Electrical Engineering, RIT, 2020. M.S. paper: “An overview of tensor methods for data fusion.”</p></li>
+<li><p>A. Quirk, M.S. in Electrical Engineering, RIT, 2019. M.S. paper: “Joint frame synchronization and channel estimation with sparse signal recovery using Simulink.”</p></li>
+<li><p>I. Tomeo, M.S. in Electrical Engineering, RIT, 2019. M.S. thesis: “Covariance estimation from limited data: State-of-the-art, algorithm implementation, and application to wireless communications.”</p></li>
+<li><p>A. Ganapathi, M.S. in Electrical Engineering, RIT, 2019. M.S. paper: “Methods for topology estimation and localization based on RF signaling.”</p></li>
+<li><p>K. Bichave, M.S. in Electrical Engineering, RIT, 2019. M.S. paper: “CNN pruning using tensor decomposition.”</p></li>
+<li><p>C. Agbalessi, B.S. in Electrical Engineering, RIT, 2019. RIT Honors Scholar. Research: Machine learning for motion recognition from radar measurements.</p></li>
+<li><p>O. Brewer, B.S. in Electrical Engineering, RIT, 2018. RIT Honors. Research: Machine learning for gait recognition with IMUs.</p></li>
+<li><p>R. French, M.S. in Electrical Engineering, RIT, 2018. M.S. paper: “Studying spread-spectrum multiplexing with software defined radios.”</p></li>
+<li><p>M. Dhanaraj, M.S. in Electrical Engineering, RIT, 2018. M.S. thesis: “Incremental and adaptive L1-norm principal component analysis: Novel algorithms and applications in signal processing and computer vision.”</p></li>
+<li><p>C. Modak, M.S. in Electrical Engineering, RIT, 2018. M.S. paper: “Review and implementation of methods for spectrum sensing.”</p></li>
+<li><p>A. Adhikari, M.S. in Electrical Engineering, RIT, 2018. M.S. paper: “Software-defined-radio implementation of spread-spectrum user multiplexing.”</p></li>
+<li><p>E. Ljuca, B.S. in Electrical Engineering, RIT, 2017. Undergraduate researcher. Research: K-means clustering.</p></li>
+<li><p>D. Bowers, B.S./M.S. in Electrical Engineering, RIT, 2017. M.S. paper: “Distributed localization of RF-nodes with orchestrated signaling.”</p></li>
+<li><p>A. Desai, M.S. in Electrical Engineering, RIT, 2016. M.S. paper: “A guide to software defined radio: State-of-the-art platforms, important applications, and testbed development.”</p></li>
+<li><p>P. Kothawade, M.S. in Electrical Engineering, RIT, 2016. M.S. paper: “A survey of methods and algorithms for L1-norm principal component analysis.”</p></li>
+<li><p>S. Koliparthi, M.S. in Electrical Engineering, RIT, 2016. M.S. paper: “A review of online PCA.”</p></li>
+<li><p>K. Thu, M.S. in Electrical Engineering, RIT, 2016. M.S. paper: “On short-data beamforming.”</p></li>
+</ul>
+</details>
 <div class="stat-box">
 <strong>9</strong> doctoral advisees (5 graduated) | <strong>25+</strong> M.S./B.S. advisees | <strong>30+</strong> thesis committees
 </div>
-<p>Over 25 past M.S./B.S. advisees, working on theses, graduate papers, volunteering, funded research assistantships.</p>
+<p>Over 25 past M.S./B.S. advisees (<span data-count="msbs">23</span> listed above), working on theses, graduate papers, volunteering, funded research assistantships.</p>
 <p><u>Thesis/Dissertation Committees</u></p>
 <p>Over 30 graduate/doctoral thesis/dissertation committees.</p>
-<h1 id="sec:service">Service</h1>
-<div class="section-search"><input type="text" class="section-search-input" data-section="sec:service" placeholder="Search service…"></div>
+<h2 class="sec" id="sec:service">Service</h2>
+<div class="section-search"><input type="search" class="section-search-input" data-section="sec:service" placeholder="Search service…" aria-label="Search service"></div>
 
 <p><u><strong>Leadership and Service at UT San Antonio</strong></u></p>
 <p><u><em>University Level</em></u></p>
@@ -1584,7 +1804,7 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <li><p>Thrust Lead for Quantum Algorithms, Computing, and Machine
 Learning, QuICR university strategic proposal/initiative,
 2025 – present</p></li>
-<li><p>Faculty Mentor to Dr. Dharanidhar Dang, 2025 – present</p></li>
+<li><p>Faculty Mentor (university level), Assistant Professor Dharanidhar Dang, 2025 – present</p></li>
 <li><p><span>Lead, Trustworthy AI Thrust, MATRIX AI Consortium for Human
 Well-Being</span>, UT San Antonio, 2024 – present</p></li>
 <li><p>Founding Director, UT San Antonio Machine Learning Optimization
@@ -1600,14 +1820,14 @@ National AI R&amp;D Strategic Plan (RFI), May 2025</p></li>
 <li><p>Member (UTSA Representative), Quantum Computing Steering
 Committee (QCSC), ASU Quantum Collaborative, 2023 – present</p></li>
 <li><p><span>Member, CAICC Founding Dean Search Committee (interim and
-national searches; one of  25 faculty members across UTSA and UT Health
+national searches; one of 25 faculty members across UTSA and UT Health
 San Antonio)</span>, 2025 – Mar. 2026</p></li>
 <li><p>Member, Regents’ Professorships Committee, MATRIX AI Cluster,
 2025 – 2026</p></li>
 <li><p>Member, UT San Antonio five-member delegation to the inaugural Texas Quantum Summit, Texas A&amp;M University, Sept. 2025</p></li>
 <li><p>Member, Regents’ Professorships Cluster Hiring Committee (AI),
 2024 – 2025</p></li>
-<li><p><span>Member, CAICC Planning Advisory Task Force (one of  30
+<li><p><span>Member, CAICC Planning Advisory Task Force (one of 30
 faculty members across UTSA and UT Health San Antonio)</span>,
 2023 – 2024</p></li>
 <li><p>Member, Hiring/Search Committee for Host-Microbe Interactions,
@@ -1625,7 +1845,7 @@ RREP Cybersecurity Cluster, CAICC, 2026</p></li>
 <li><p>Reviewer, FY27 Connecting through Research Partnerships (CONNECT)
 Program. Artificial Intelligence / Data Science / Analytics area,
 UTSA – Southwest Research Institute, 2026</p></li>
-<li><p>Member, Faculty Research Immersive Program between UTSA and Tec
+<li data-news="skip"><p>Member, Faculty Research Immersive Program between UTSA and Tec
 de Monterrey, Jun. 2025</p></li>
 </ul>
 <p><u><em>College Level (CAICC and KCEID)</em></u></p>
@@ -1647,7 +1867,7 @@ Sept. 2025 – Mar. 2026</p></li>
 </ul>
 <p><u><em>Department Level (CE and ECE)</em></u></p>
 <ul>
-<li><p>Chair, Faculty Search Committe (4 positions), November 2026 – present.</p></li>
+<li><p>Chair, Faculty Search Committee (4 positions), November 2026 – present</p></li>
 <li><p>Mentor (departmental mentoring program), Assistant Professor Yingnan Zhao, Aug. 2026 – present</p></li>
 <li><p><span>Lead, AI Systems Research Thrust, Department of Computer
 Engineering</span>, UTSA, 2025 – present</p></li>
@@ -1658,7 +1878,7 @@ Engineering, Sept. 2025 – present</p></li>
 <li><p>Member, Graduate Program Committee, Department of Computer
 Engineering, Sept. 2025 – present</p></li>
 <li><p>Mentor (departmental mentoring program), Assistant Professor Dharanidhar Dang, Aug. 2024 – present</p></li>
-<li><p>Member, Hiring Committee for Sr. Administrative Manage, Department of Computer Engineering, UTSA, Dec. 2025 – Jan. 2026.</p></li>
+<li><p>Member, Hiring Committee for Sr. Administrative Manager, Department of Computer Engineering, UTSA, Dec. 2025 – Jan. 2026</p></li>
 <li><p>Chair, Signal Processing and Learning Concentration, Department
 of Electrical and Computer Engineering, 2023 – 2025</p></li>
 <li><p>Member, Department Annual Evaluation Policy Task Force,
@@ -1817,8 +2037,6 @@ RIT, 2019</p></li>
 in engineering for 5th – 6th graders)</p></li>
 <li><p>Collaborator, RIT Center “Engineers of Color Creating
 Opportunities (ECCO),” 2017 – 2020</p></li>
-<li><p>Mentor, High School Student Research Experience, UT San
-Antonio</p></li>
 </ul>
 
 
@@ -1836,6 +2054,17 @@ Antonio</p></li>
 
   
  </div>
+  <aside id="news" aria-labelledby="news-heading">
+    <div class="news-head">
+    <h2 id="news-heading" class="news-title">News</h2>
+    <button type="button" id="news-close" class="news-close" aria-label="Close news">×</button>
+    </div>
+    <div id="news-years"></div>
+    <!-- Manual news items (optional). Example:
+         <li data-date="2026-12" data-news="News">Gave a keynote at …</li> -->
+    <ul id="news-manual" hidden>
+    </ul>
+  </aside>
 
 
 
@@ -1847,11 +2076,13 @@ const themeBtn = document.getElementById('theme-toggle');
 if (localStorage.getItem('theme') === 'dark') {
   document.body.classList.add('dark');
   themeBtn.textContent = '☀️';
+  themeBtn.setAttribute('aria-pressed', 'true');
 }
 themeBtn.addEventListener('click', () => {
   document.body.classList.toggle('dark');
   const dark = document.body.classList.contains('dark');
   themeBtn.textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-pressed', dark);
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 });
 
@@ -1868,6 +2099,12 @@ document.querySelectorAll('.section-search-input').forEach(inp => {
           li.classList.toggle('hidden', q && !li.innerText.toLowerCase().includes(q));
         });
       }
+      if (n.tagName === 'DETAILS') {
+        n.querySelectorAll('li').forEach(li => {
+          li.classList.toggle('hidden', q && !li.textContent.toLowerCase().includes(q));
+        });
+        n.open = !!q && !!n.querySelector('li:not(.hidden)');
+      }
       if (n.tagName === 'TABLE') {
         n.querySelectorAll('tbody tr').forEach(tr => {
           tr.classList.toggle('hidden', q && !tr.innerText.toLowerCase().includes(q));
@@ -1883,9 +2120,10 @@ function exportCVTxt() {
   const content = document.getElementById('layout-content');
   let text = '';
   const walk = (el) => {
-    if (el.tagName === 'H1') text += '\n\n' + el.innerText.trim().toUpperCase() + '\n' + '='.repeat(el.innerText.trim().length) + '\n';
+    if (el.tagName === 'H1' || (el.tagName === 'H2' && el.classList.contains('sec'))) text += '\n\n' + el.innerText.trim().toUpperCase() + '\n' + '='.repeat(el.innerText.trim().length) + '\n';
     else if (el.tagName === 'H2' || el.tagName === 'H3') text += '\n' + el.innerText.trim() + '\n';
     else if (el.tagName === 'P' || el.classList.contains('stat-box')) text += el.innerText.trim().replace(/·/g, '|') + '\n';
+    else if (el.tagName === 'SUMMARY') return;
     else if (el.tagName === 'LI') text += '- ' + el.innerText.trim() + '\n';
     else if (el.tagName === 'TR') {
       const cells = el.querySelectorAll('td, th');
@@ -1893,7 +2131,10 @@ function exportCVTxt() {
     }
     else Array.from(el.children).forEach(walk);
   };
+  const closedDetails = Array.from(document.querySelectorAll('details.alumni-ms:not([open])'));
+  closedDetails.forEach(d => { d.open = true; });
   walk(content);
+  closedDetails.forEach(d => { d.open = false; });
   const blob = new Blob([text.trim()], {type: 'text/plain'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1906,9 +2147,20 @@ function exportCV() {
   window.print();
 }
 function exportPubs() {
+  // hide every block that is not in the Publications section (header with name stays)
+  let cur = null;
+  Array.from(document.getElementById('layout-content').children).forEach(el => {
+    if (el.matches('h2.sec')) cur = el.id;
+    if ((cur && cur !== 'sec:research') || el.tagName === 'FOOTER') el.classList.add('pp-hide');
+  });
   document.body.classList.add('print-pubs');
+  const done = () => {
+    document.body.classList.remove('print-pubs');
+    document.querySelectorAll('.pp-hide').forEach(e => e.classList.remove('pp-hide'));
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
   window.print();
-  setTimeout(() => document.body.classList.remove('print-pubs'), 500);
 }
 function downloadBiosketch() {
   // Pull bio paragraph
@@ -1916,7 +2168,7 @@ function downloadBiosketch() {
   let bioPara = '';
   if (bioHeading) {
     let n = bioHeading.nextElementSibling;
-    while (n && n.tagName !== 'H1') {
+    while (n && !n.matches('h2.sec')) {
       if (n.tagName === 'P') bioPara += n.innerText.trim() + ' ';
       n = n.nextElementSibling;
     }
@@ -1928,7 +2180,7 @@ function downloadBiosketch() {
   const awards = [];
   if (awardsHeading) {
     let n = awardsHeading.nextElementSibling;
-    while (n && n.tagName !== 'H1' && awards.length < 4) {
+    while (n && !n.matches('h2.sec') && awards.length < 4) {
       if (n.tagName === 'UL') {
         n.querySelectorAll('li').forEach(li => {
           if (awards.length < 4) {
@@ -1948,7 +2200,7 @@ function downloadBiosketch() {
   const citations = citeMatch ? citeMatch[1] : '1,886';
 
   // Build concise IEEE-style biosketch (third person, ~130 words)
-  const ieee = `Panagiotis (Panos) Markopoulos is an Associate Professor in the Departments of Computer Engineering and Computer Science at The University of Texas at San Antonio, where he is the Founding Director of the Machine Learning Optimization and Systems (MILOS) Laboratory and Thrust Lead for Trustworthy AI in the MATRIX AI Consortium. His research spans machine learning, signal processing, computer vision, and quantum-classical methods, with emphasis on robust, trustworthy, and resource-efficient solutions for defense, healthcare, and networked systems. He has authored 99 peer-reviewed papers cited ${citations} times and has received funding from the National Science Foundation, AFOSR, NGA, and NIH. He is a recipient of the AFOSR Young Investigator Program Award and an IEEE Senior Member.${awards.length ? ' Selected honors include: ' + awards.slice(0, 3).join('; ') + '.' : ''}`;
+  const ieee = `Panagiotis (Panos) Markopoulos is an Associate Professor in the Departments of Computer Engineering and Computer Science at The University of Texas at San Antonio, where he is the Founding Director of the Machine Learning Optimization and Systems (MILOS) Laboratory and Thrust Lead for Trustworthy AI in the MATRIX AI Consortium. His research spans machine learning, signal processing, computer vision, and quantum-classical methods, with emphasis on robust, trustworthy, and resource-efficient solutions for defense, healthcare, and networked systems. He has authored ${window.refereedCount ? window.refereedCount() : 91} peer-reviewed papers cited ${citations} times and has received funding from the National Science Foundation, AFOSR, NGA, and NIH. He is a recipient of the AFOSR Young Investigator Program Award and an IEEE Senior Member.${awards.length ? ' Selected honors include: ' + awards.slice(0, 3).join('; ') + '.' : ''}`;
 
   const txt = `PANAGIOTIS (PANOS) MARKOPOULOS, Ph.D.
 Associate Professor
@@ -1973,7 +2225,7 @@ https://scholar.google.com/citations?user=8NPXGZkAAAAJ
 }
 </script>
 
-<button id="back-top" title="Back to top">↑</button>
+<button id="back-top" title="Back to top" aria-label="Back to top">↑</button>
 <script>
 const backTop = document.getElementById('back-top');
 window.addEventListener('scroll', () => {
@@ -1982,19 +2234,232 @@ window.addEventListener('scroll', () => {
 backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
 // Highlight current section in menu
-const sections = document.querySelectorAll('h1[id^="sec:"]');
-const menuLinks = document.querySelectorAll('#layout-menu a');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      menuLinks.forEach(a => a.classList.remove('active'));
-      const id = e.target.id;
-      const link = document.querySelector(`#layout-menu a[href="#${id}"]`);
-      if (link) link.classList.add('active');
-    }
+const sections = document.querySelectorAll('h2.sec[id^="sec:"]');
+const menuLinks = document.querySelectorAll('#layout-menu a[href^="#"]');
+const setActive = (id) => {
+  menuLinks.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
   });
+};
+const obs = new IntersectionObserver(entries => {
+  const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+  if (visible[0]) setActive(visible[0].target.id);
 }, {rootMargin: '-20% 0px -70% 0px'});
 sections.forEach(s => obs.observe(s));
+menuLinks.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
+if (location.hash) setActive(location.hash.slice(1));
+else if (sections[0]) setActive(sections[0].id);
 </script>
+<script>
+/* ===== Auto counts + News column (generated from CV entries at page load) ===== */
+(function () {
+  'use strict';
+  // ---------- publication counts ----------
+  function pubCount(kind) { return document.querySelectorAll('ol[data-pubs="' + kind + '"] > li').length; }
+  window.refereedCount = function () { return pubCount('journal') + pubCount('conference'); };
+  var counts = { journal: pubCount('journal'), conference: pubCount('conference'), chapter: pubCount('chapter') };
+  counts.refereed = counts.journal + counts.conference;
+  counts.msbs = document.querySelectorAll('details.alumni-ms li').length;
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var v = counts[el.getAttribute('data-count')];
+    if (v) el.textContent = v;
+  });
+
+  // ---------- helpers ----------
+  var MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+  var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DATE_RE = /\b(?:(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(?:\d{1,2},\s*)?((?:19|20)\d{2})|(\d{1,2})\/((?:19|20)\d{2})|((?:19|20)\d{2}))\b/g;
+  function findDates(s) {
+    var out = [], m; DATE_RE.lastIndex = 0;
+    while ((m = DATE_RE.exec(s))) {
+      if (m[1]) out.push({ y: +m[2], m: MONTHS[m[1].toLowerCase()] });
+      else if (m[3]) out.push({ y: +m[4], m: +m[3] });
+      else out.push({ y: +m[5], m: 0 });
+    }
+    return out;
+  }
+  function parseDataDate(v) { var m = /^(\d{4})(?:-(\d{1,2}))?/.exec(v || ''); return m ? { y: +m[1], m: m[2] ? +m[2] : 0 } : null; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
+  // text of an entry without helper links (LinkedIn, Project page, ...) but keeping everything else
+  function entryText(li) {
+    var c = li.cloneNode(true);
+    c.querySelectorAll('ul,ol').forEach(function (x) { x.remove(); });
+    c.querySelectorAll('a').forEach(function (a) {
+      if (/^(LinkedIn|Project page|Event page|Award announcement)$/i.test(clean(a.textContent))) a.remove();
+    });
+    c.querySelectorAll('br').forEach(function (b) { b.replaceWith(' '); });
+    return clean(c.textContent);
+  }
+  // split "Body, <date…>" -> {body, tail}
+  function tailSplit(s) {
+    s = clean(s).replace(/\.$/, '');
+    var i = s.lastIndexOf(', ');
+    if (i > 0) { var t = s.slice(i + 2); if (findDates(t).length) return { body: s.slice(0, i), tail: t }; }
+    return { body: s, tail: '' };
+  }
+  function title(s) { var m = /“([^”]+)”/.exec(s); return m ? m[1].replace(/[,.]\s*$/, '') : ''; }
+  function joinNames(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function venueShort(em, y) {
+    var v = clean(em).replace(/^(in\s+)?Proc\.\s*/i, '');
+    var re = /\(([A-Z][A-Za-z0-9&\-]*[A-Z0-9](?: \d{4})?)\)/g, m, last = 0, parts = [];
+    while ((m = re.exec(v))) {
+      var seg = v.slice(last, m.index);
+      parts.push((/\bIEEE\b/.test(seg) && !/^IEEE/.test(m[1]) ? 'IEEE ' : '') + (/\bSPIE\b/.test(seg) && !/^SPIE/.test(m[1]) ? 'SPIE ' : '') + m[1]);
+      last = m.index + m[0].length;
+    }
+    if (!parts.length) return v;
+    var s = parts.join(' @ ');
+    return /\d{4}/.test(s) ? s : s + ' ' + y;
+  }
+
+  // ---------- walk the CV ----------
+  var posts = [], content = document.getElementById('layout-content');
+  var sec = '', group = '', label = '';
+  function push(li, cat, d, html) {
+    if (!d || !html) return;
+    var nt = li && li.getAttribute('data-news-text');
+    posts.push({ y: d.y, m: d.m, cat: cat, html: nt || html, order: posts.length });
+  }
+  function handle(li) {
+    var dn = li.getAttribute('data-news');
+    if (dn === 'skip') return;
+    var override = parseDataDate(li.getAttribute('data-date'));
+    var s = entryText(li), ctx = group + ' | ' + label, d, t;
+
+    if (sec === 'sec:research') {
+      var kind = li.parentElement.getAttribute('data-pubs');
+      var noDoi = s.replace(/\bDOI:.*$/, '').replace(/\bISBN:.*$/, '').replace(/pp?\.\s*\d+(\s*[–-]\s*\d+)?/g, '').replace(/⋆.*$/, '');
+      var ds = findDates(noDoi); d = override || ds[ds.length - 1];
+      var a = li.querySelector('a[href*="doi.org"]'), em = li.querySelector('em');
+      var ttl = title(s), acc = /accepted to appear/i.test(s);
+      var adv = s.split('“')[0].split(/\s+and\s+|,\s*/).filter(function (x) { return x.indexOf('†') >= 0 && /[A-Za-z]/.test(x); })
+        .map(function (x) { return clean(x.replace(/[†‡]/g, '')); });
+      var award = (/⋆\s*(.+)$/.exec(s) || [])[1];
+      var tHtml = a ? '<a href="' + esc(a.href) + '" target="_blank" rel="noopener noreferrer">“' + esc(ttl) + '”</a>' : '“' + esc(ttl) + '”';
+      var lead = kind === 'journal' ? 'Journal paper' + (acc ? ' accepted' : '') + ' in <em>' + esc(em ? clean(em.textContent) : '') + '</em>'
+        : kind === 'chapter' ? 'Book chapter in <em>' + esc(em ? clean(em.textContent) : '') + '</em>'
+        : 'Conference paper' + (acc ? ' accepted' : '') + ' at ' + esc(em ? venueShort(em.textContent, d ? d.y : '') : '');
+      push(li, dn || 'Paper', d, lead + ': ' + tHtml + (adv.length ? ' with advisee' + (adv.length > 1 ? 's ' : ' ') + esc(joinNames(adv)) : '') + (award ? ' — ⋆ ' + esc(award) : ''));
+    } else if (sec === 'sec:awards') {
+      if (/Paper Awards/i.test(label)) dn = dn || 'Award';
+      t = tailSplit(s); d = override || findDates(t.tail || s)[0];
+      push(li, dn || 'Award', d, esc(t.body));
+    } else if (sec === 'sec:presentations') {
+      if (!/Invited|Tutorial/i.test(ctx)) return;
+      var cut = s.replace(/\.\s+Panelists:.*$/, '');
+      t = tailSplit(cut); d = override || findDates(t.tail)[0] || findDates(s)[0];
+      var ttl2 = title(s), rest = t.body.split('”').slice(1).join('”').replace(/^[,\s]+/, '');
+      var html;
+      if (/Panelist/i.test(s)) html = 'Panelist at ' + esc(rest) + ': “' + esc(ttl2) + '”';
+      else if (/tutorial presented at/i.test(s)) html = 'Tutorial at ' + esc(rest.replace(/^tutorial presented at\s*/i, '')) + ': “' + esc(ttl2) + '”';
+      else html = 'Invited talk at ' + esc(rest.replace(/^presented at\s*/i, '')) + ': “' + esc(ttl2) + '”';
+      push(li, dn || 'Talk', d, html);
+    } else if (sec === 'sec:ip') {
+      d = override || findDates(s)[0];
+      var ptitle = s.split(/\.\s+/)[0];
+      var inv = ((/Inventors:\s*(.+?)\.?$/.exec(s) || [])[1] || '').split(/,\s*|\s+and\s+/).map(clean).filter(function (x) { return x && !/Markopoulos/.test(x); });
+      push(li, dn || 'Patent', d, (/provisional/i.test(s) ? 'Provisional patent application filed' : 'Patent') + ': “' + esc(ptitle) + '”' + (inv.length ? ' with ' + esc(joinNames(inv)) : ''));
+    } else if (sec === 'sec:grants') {
+      d = override || findDates((s.split('Dates:')[1] || ''))[0];
+      var gt = s.split(/\.\s+Sponsor:/)[0];
+      var sp = (/Sponsor:\s*(.*?)\.\s+Total:/.exec(s) || [])[1], tot = (/Total:\s*(\$[\d,]+)/.exec(s) || [])[1], role = (/Role:\s*([^.]+)/.exec(s) || [])[1];
+      push(li, dn || 'Grant', d, 'New grant' + (role ? ' (' + esc(role) + ')' : '') + ': ' + esc(gt) + (sp ? ' — ' + esc(sp) : '') + (tot ? ', ' + esc(tot) : ''));
+    } else if (sec === 'sec:team') {
+      d = override || findDates(s)[0];
+      var p = s.split(', '), name = p[0], prog = p[1] || '', inst = (p[2] || '').replace(/\s*\(.*$/, '');
+      if (/Graduated/i.test(label)) {
+        var emp = (/First employment:\s*(.+)$/.exec(s) || [])[1];
+        push(li, dn || 'Students', d, esc(name) + ' earned the ' + esc(prog) + ' (' + esc(inst) + (/partial advising/i.test(s) ? '; partially advised' : '') + ')' + (emp ? '; first position: ' + esc(emp.replace(/\.$/, '')) : ''));
+      } else if (/Current/i.test(label)) {
+        var rest = p.slice(1).filter(function (x) { return !findDates(x).length && !/present/i.test(x); });
+        push(li, dn || 'Students', d, 'New advisee: ' + esc(name) + (rest.length ? ', ' + esc(rest.join(', ')) : ''));
+      }
+    } else if (sec === 'sec:service') {
+      if (/Paper Reviews/i.test(ctx)) return;
+      t = tailSplit(s); d = override || findDates(t.tail)[0];
+      var ongoing = /[–-]\s*(present|\S)/i.test(t.tail);
+      var cat = /Editorial/i.test(group + label) ? 'Editorial' : /Conference Organization/i.test(group + label) ? 'Event' : /Outreach/i.test(group + label) ? 'Outreach' : 'Service';
+      var pre = /Program Committees/i.test(group + label) ? 'Technical program committee: ' : (ongoing ? 'New role: ' : '');
+      push(li, dn || cat, d, pre + esc(t.body));
+    } else if (sec === 'sec:employment') {
+      if (li.parentElement.parentElement !== content) return; // top-level positions only
+      var pEl = li.querySelector('p'); if (!pEl) return;
+      var lines = pEl.innerHTML.split(/<br\s*\/?>/i).map(function (x) { var dv = document.createElement('div'); dv.innerHTML = x; return clean(dv.textContent); }).filter(Boolean);
+      d = override || findDates(lines[0])[0];
+      var r = tailSplit(lines[0]).body.replace(/\s+(19|20)\d{2}.*$/, '');
+      push(li, dn || 'Position', d, 'Started as ' + esc(r) + (lines[1] ? ', ' + esc(lines[1]) : '') + (lines[2] && !/Concurrent/i.test(lines[2]) ? ', ' + esc(lines[2]) : ''));
+    } else if (sec === 'sec:teaching') {
+      var yrs = (s.match(/\b(19|20)\d{2}-[SFU]/g) || []).map(function (x) { return +x.slice(0, 4); });
+      if (!yrs.length) return;
+      d = override || { y: Math.min.apply(null, yrs), m: 0 };
+      push(li, dn || 'Teaching', d, 'Taught new course: ' + esc(s.split(/\s+Level:/)[0]));
+    }
+  }
+  if (content) {
+    Array.prototype.forEach.call(content.children, function (el) {
+      if (el.matches('h2.sec')) { sec = el.id; group = ''; label = ''; return; }
+      if (el.matches('h3')) { group = clean(el.textContent); label = ''; return; }
+      if (el.tagName === 'P' && el.querySelector('u')) {
+        var txt = clean(el.querySelector('u').textContent);
+        if (el.querySelector('u strong') && !el.querySelector('u em')) { group = txt; label = ''; } else label = txt;
+        return;
+      }
+      if (el.tagName === 'UL' || el.tagName === 'OL') Array.prototype.forEach.call(el.children, function (li) { if (li.tagName === 'LI') handle(li); });
+      if (el.tagName === 'DETAILS') Array.prototype.forEach.call(el.children, function (u) { if (u.tagName === 'UL' || u.tagName === 'OL') Array.prototype.forEach.call(u.children, function (li) { if (li.tagName === 'LI') handle(li); }); });
+    });
+  }
+  // manual items
+  document.querySelectorAll('#news-manual > li').forEach(function (li) {
+    push(null, li.getAttribute('data-news') || 'News', parseDataDate(li.getAttribute('data-date')), li.innerHTML.trim());
+  });
+
+  // ---------- render (all years, newest first; no “show more” cap) ----------
+  var box = document.getElementById('news-years'); if (!box) return;
+  var years = Array.from(new Set(posts.map(function (p) { return p.y; }))).sort(function (a, b) { return b - a; });
+  years.forEach(function (yr) {
+    var list = posts.filter(function (p) { return p.y === yr; })
+      .sort(function (a, b) { return (b.m - a.m) || (a.order - b.order); });
+    var sct = document.createElement('section');
+    sct.innerHTML = '<h3>' + yr + ' <span class="news-count">(' + list.length + ')</span></h3>';
+    var ul = document.createElement('ul'); ul.className = 'news-list';
+    list.forEach(function (p) {
+      var li = document.createElement('li'); li.className = 'news-item';
+      li.innerHTML = '<div class="news-meta"><time>' + (p.m ? MN[p.m - 1] + ' ' : '') + p.y + '</time><span class="news-tag" data-cat="' + esc(p.cat) + '">' + esc(p.cat) + '</span></div><div class="news-text">' + p.html + '</div>';
+      ul.appendChild(li);
+    });
+    if (!list.length) ul.innerHTML = '<li class="news-item news-empty">No items yet.</li>';
+    sct.appendChild(ul);
+    box.appendChild(sct);
+  });
+  window.__newsPosts = posts; // for debugging
+})();
+
+/* Print = complete CV: expand collapsed alumni lists for printing, restore afterwards */
+(function () {
+  var reopened = [];
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details.alumni-ms').forEach(function (d) { if (!d.open) { d.open = true; reopened.push(d); } });
+  });
+  window.addEventListener('afterprint', function () { reopened.forEach(function (d) { d.open = false; }); reopened = []; });
+})();
+
+/* News panel toggle (narrow screens) and mobile-menu auto-close */
+(function () {
+  var btn = document.getElementById('news-toggle'), close = document.getElementById('news-close');
+  function set(open) { document.body.classList.toggle('news-open', open); if (btn) btn.setAttribute('aria-expanded', open); }
+  if (btn) btn.addEventListener('click', function () { set(!document.body.classList.contains('news-open')); });
+  if (close) close.addEventListener('click', function () { set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  var mt = document.getElementById('menu-toggle');
+  document.querySelectorAll('#layout-menu a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { if (mt) mt.checked = false; }); });
+  // close the Export menu after choosing an item
+  document.querySelectorAll('.export-menu button').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('details'); if (d) d.open = false; }); });
+})();
+</script>
+<script>(function(){var c=document.getElementById("scholar-cites");if(!c)return;document.querySelectorAll("[data-cites]").forEach(function(e){e.textContent=c.textContent.trim();});})();</script>
 </body>
 </html>
