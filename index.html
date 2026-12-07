@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Panagiotis Markopoulos, Ph.D. | UT San Antonio" />
   <meta name="twitter:description" content="Associate Professor, Computer Engineering and Computer Science, UT San Antonio. Director, MILOS Lab." />
   <meta name="twitter:image" content="https://markopoulos.us/markopoulos-400.jpg" />
+  <script>try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Panagiotis (Panos) Markopoulos","jobTitle":"Associate Professor","affiliation":{"@type":"CollegeOrUniversity","name":"The University of Texas at San Antonio"},"url":"https://markopoulos.us/","image":"https://markopoulos.us/markopoulos-400.jpg","email":"mailto:panagiotis.markopoulos@utsa.edu","sameAs":["https://scholar.google.com/citations?user=8NPXGZkAAAAJ","https://orcid.org/0000-0001-9686-779X","https://www.linkedin.com/in/panagiotis-panos-markopoulos-phd-750b5842/"]}
   </script>
@@ -31,7 +32,7 @@
   --accent: #022b6d;
   --card: #fafafa;
 }
-body.dark {
+html.dark, html.dark body, body.dark {
   --bg: #0f1115;
   --text: #e8eaed;
   --heading: #b4c9f0;
@@ -42,8 +43,9 @@ body.dark {
   --accent: #b4c9f0;
   --card: #161920;
 }
-body.dark h1, body.dark h2, body.dark h3, body.dark strong { color: var(--heading); }
-body.dark a { color: var(--link); }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark strong,
+html.dark h1, body.dark h1, html.dark h2, body.dark h2, html.dark h3, body.dark h3, html.dark h4, body.dark h4, html.dark strong , body.dark strong { color: var(--heading); }
+html.dark a, html.dark a , body.dark a { color: var(--link); }
 * { box-sizing: border-box; }
 body { padding-top: 48px;
   margin: 0;
@@ -63,7 +65,16 @@ h2.sec {
   padding-bottom: 0.2em;
   margin-top: 1.6em;
 }
-h3.sub { scroll-margin-top: 60px; font-size: 1.1em; color: var(--heading); margin-top: 1.2em; }
+/* Heading hierarchy:
+     h2.sec      — section (1.35em, heading color)
+     h3.sub      — subsection (1.1em, underlined, not bold)
+     h4.subsub   — subsubsection (slightly smaller, underlined italic)
+     .subsubsub  — subsubsubsection (italic, not underlined)
+   Use these classes for new entries so screen, dark mode, print and TXT export stay consistent. */
+h3.sub { scroll-margin-top: 60px; font-size: 1.1em; font-weight: 400; font-style: normal; color: var(--heading); margin: 1.2em 0 0.5em; text-decoration: underline; text-underline-offset: 0.18em; }
+h4.subsub { scroll-margin-top: 60px; font-size: 1.05em; font-weight: 400; font-style: italic; color: var(--heading); margin: 1em 0 0.4em; text-decoration: underline; text-underline-offset: 0.18em; }
+.subsubsub { font-style: italic; font-weight: 400; color: var(--heading); }
+.sec-lead { color: var(--muted, #555); margin: 0 0 0.6em; font-size: 0.97em; }
 img { max-width: 100%; height: auto; }
 
 /* Top bar */
@@ -124,7 +135,7 @@ img { max-width: 100%; height: auto; }
 }
 #toptitle { font-size: 1.6em; margin-bottom: 0.4em; }
 #toptitle strong { color: var(--heading); }
-body.dark #toptitle strong { color: #e0ecff; }
+html.dark #toptitle strong , body.dark #toptitle strong { color: #e0ecff; }
 
 /* Search */
 #pub-search-container { margin: 0.8em 0 1em; }
@@ -168,11 +179,17 @@ body.dark #toptitle strong { color: #e0ecff; }
 /* Print / PDF styles aiming for clean academic CV look */
 @media print {
   .topbar, #layout-menu, .mobile-nav { display: none !important; }
-  body { padding-top: 0; background: white; color: black; font-size: 10.5pt; }
+  html, html.dark, html.dark body, body, body.dark {
+    padding-top: 0; background: #fff !important; color: #000 !important;
+    --bg:#fff; --text:#000; --heading:#000; --link:#0044aa; --nav-bg:#fff; --nav-text:#000; --border:#333; --accent:#000; --card:#fff;
+  }
+  body { font-size: 10.5pt; }
   .layout { display: block; }
   #layout-content { margin: 0; padding: 0; max-width: none; }
-  a { color: black; text-decoration: none; }
+  a, a:link, a:visited { color: #0044aa !important; text-decoration: underline !important; }
+  h2.sec, h3.sub, h4.subsub, .subsubsub { color: #000 !important; }
   h2.sec { page-break-after: avoid; border-bottom: 1px solid #333; }
+  footer { display: none !important; }
   @page { margin: 0.7in; }
 }
   
@@ -191,8 +208,10 @@ body.dark #toptitle strong { color: #e0ecff; }
 @media print {
   .section-search, .topbar, #layout-menu, .mobile-nav, #back-top { display: none !important; }
   img { display: none !important; }
-  body { padding-top: 0; font-family: "Times New Roman", Times, serif !important; color: black !important; }
-  a, h1, h2, h3, strong { color: black !important; }
+  html, html.dark, html.dark body, body, body.dark { padding-top: 0; font-family: "Times New Roman", Times, serif !important; background:#fff !important; color:#000 !important; }
+  h1, h2, h3, h4, strong, h2.sec, h3.sub, h4.subsub, .subsubsub { color: #000 !important; }
+  a, a:link, a:visited { color: #0044aa !important; text-decoration: underline !important; }
+  footer { display: none !important; }
   @page {
   margin: 0.7in;
   size: letter;
@@ -204,7 +223,7 @@ body.dark #toptitle strong { color: #e0ecff; }
 .cv-table th, .cv-table td { border:1px solid var(--border); padding:5px 8px; text-align:left; vertical-align:top; }
 .cv-table th { background:var(--nav-bg); font-weight:600; }
 .cv-table small { color:#555; }
-body.dark .cv-table small { color:#aaa; }
+html.dark .cv-table small , body.dark .cv-table small { color:#aaa; }
 @media print {
   .cv-table th, .cv-table td { border-color:#000; }
   .cv-table th { background:#eee !important; }
@@ -238,7 +257,7 @@ body.dark .cv-table small { color:#aaa; }
     border-color: var(--accent);
     box-shadow: 0 0 0 2px rgba(2,43,109,0.12);
   }
-  body.dark .section-search input:focus {
+  html.dark .section-search input:focus , body.dark .section-search input:focus {
     box-shadow: 0 0 0 2px rgba(180,201,240,0.2);
   }
   .topbar {
@@ -253,7 +272,7 @@ body.dark .cv-table small { color:#aaa; }
     overflow: hidden;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   }
-  body.dark .cv-table {
+  html.dark .cv-table , body.dark .cv-table {
     box-shadow: 0 1px 3px rgba(0,0,0,0.3);
   }
   li p { margin: 0.35em 0; }
@@ -323,7 +342,7 @@ body.dark .cv-table small { color:#aaa; }
     border-radius: 4px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.12);
   }
-  body.dark #layout-content img {
+  html.dark #layout-content img , body.dark #layout-content img {
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
   }
   /* Search box placeholder style */
@@ -331,7 +350,7 @@ body.dark .cv-table small { color:#aaa; }
     color: #888;
     font-style: italic;
   }
-  body.dark .section-search input::placeholder {
+  html.dark .section-search input::placeholder , body.dark .section-search input::placeholder {
     color: #777;
   }
 }
@@ -360,7 +379,7 @@ body.dark .cv-table small { color:#aaa; }
 
 /* ===== Added Dec 2026: a11y, mobile top bar, heading classes, News column ===== */
 :root { --muted: #666; }
-body.dark { --muted: #9aa0a6; }
+html.dark body, body.dark { --muted: #9aa0a6; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .skip-link { position:absolute; left:-9999px; top:0; z-index:300; background:var(--accent); color:#fff !important; padding:8px 14px; border-radius:0 0 6px 0; font-family:system-ui,sans-serif; }
 .skip-link:focus { left:0; }
@@ -403,18 +422,18 @@ h3.sub { margin-bottom:0.83em; }
 .news-tag[data-cat="Editorial"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
 .news-tag[data-cat="Service"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
 .news-tag[data-cat="News"] { color:#5b6b7a; border-color:#5b6b7a; background:#5b6b7a14; }
-body.dark .news-tag[data-cat="Paper"] { color:#7fb0ff; border-color:#7fb0ff; background:#7fb0ff26; }
-body.dark .news-tag[data-cat="Patent"] { color:#b99cf0; border-color:#b99cf0; background:#b99cf026; }
-body.dark .news-tag[data-cat="Award"] { color:#f2b84b; border-color:#f2b84b; background:#f2b84b26; }
-body.dark .news-tag[data-cat="Grant"] { color:#5fd08f; border-color:#5fd08f; background:#5fd08f26; }
-body.dark .news-tag[data-cat="Position"] { color:#9fb8de; border-color:#9fb8de; background:#9fb8de26; }
-body.dark .news-tag[data-cat="Students"] { color:#5fd3d3; border-color:#5fd3d3; background:#5fd3d326; }
-body.dark .news-tag[data-cat="Talk"] { color:#ff9a5c; border-color:#ff9a5c; background:#ff9a5c26; }
-body.dark .news-tag[data-cat="Event"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
-body.dark .news-tag[data-cat="Outreach"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
-body.dark .news-tag[data-cat="Editorial"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
-body.dark .news-tag[data-cat="Service"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
-body.dark .news-tag[data-cat="News"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+html.dark .news-tag[data-cat="Paper"] , body.dark .news-tag[data-cat="Paper"] { color:#7fb0ff; border-color:#7fb0ff; background:#7fb0ff26; }
+html.dark .news-tag[data-cat="Patent"] , body.dark .news-tag[data-cat="Patent"] { color:#b99cf0; border-color:#b99cf0; background:#b99cf026; }
+html.dark .news-tag[data-cat="Award"] , body.dark .news-tag[data-cat="Award"] { color:#f2b84b; border-color:#f2b84b; background:#f2b84b26; }
+html.dark .news-tag[data-cat="Grant"] , body.dark .news-tag[data-cat="Grant"] { color:#5fd08f; border-color:#5fd08f; background:#5fd08f26; }
+html.dark .news-tag[data-cat="Position"] , body.dark .news-tag[data-cat="Position"] { color:#9fb8de; border-color:#9fb8de; background:#9fb8de26; }
+html.dark .news-tag[data-cat="Students"] , body.dark .news-tag[data-cat="Students"] { color:#5fd3d3; border-color:#5fd3d3; background:#5fd3d326; }
+html.dark .news-tag[data-cat="Talk"] , body.dark .news-tag[data-cat="Talk"] { color:#ff9a5c; border-color:#ff9a5c; background:#ff9a5c26; }
+html.dark .news-tag[data-cat="Event"] , body.dark .news-tag[data-cat="Event"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
+html.dark .news-tag[data-cat="Outreach"] , body.dark .news-tag[data-cat="Outreach"] { color:#f08cbb; border-color:#f08cbb; background:#f08cbb26; }
+html.dark .news-tag[data-cat="Editorial"] , body.dark .news-tag[data-cat="Editorial"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+html.dark .news-tag[data-cat="Service"] , body.dark .news-tag[data-cat="Service"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
+html.dark .news-tag[data-cat="News"] , body.dark .news-tag[data-cat="News"] { color:#a9b6c2; border-color:#a9b6c2; background:#a9b6c226; }
 /* Soft category cards — no left bars; ~8% tint in light, slightly stronger in dark */
 .news-item:has(.news-tag[data-cat="Paper"]) { background:#1f5fbf14; }
 .news-item:has(.news-tag[data-cat="Patent"]) { background:#6a3fb514; }
@@ -428,18 +447,18 @@ body.dark .news-tag[data-cat="News"] { color:#a9b6c2; border-color:#a9b6c2; back
 .news-item:has(.news-tag[data-cat="Editorial"]) { background:#5b6b7a14; }
 .news-item:has(.news-tag[data-cat="Service"]) { background:#5b6b7a14; }
 .news-item:has(.news-tag[data-cat="News"]) { background:#5b6b7a14; }
-body.dark .news-item:has(.news-tag[data-cat="Paper"]) { background:#7fb0ff26; }
-body.dark .news-item:has(.news-tag[data-cat="Patent"]) { background:#b99cf026; }
-body.dark .news-item:has(.news-tag[data-cat="Award"]) { background:#f2b84b26; }
-body.dark .news-item:has(.news-tag[data-cat="Grant"]) { background:#5fd08f26; }
-body.dark .news-item:has(.news-tag[data-cat="Position"]) { background:#9fb8de26; }
-body.dark .news-item:has(.news-tag[data-cat="Students"]) { background:#5fd3d326; }
-body.dark .news-item:has(.news-tag[data-cat="Talk"]) { background:#ff9a5c26; }
-body.dark .news-item:has(.news-tag[data-cat="Event"]) { background:#f08cbb26; }
-body.dark .news-item:has(.news-tag[data-cat="Outreach"]) { background:#f08cbb26; }
-body.dark .news-item:has(.news-tag[data-cat="Editorial"]) { background:#a9b6c226; }
-body.dark .news-item:has(.news-tag[data-cat="Service"]) { background:#a9b6c226; }
-body.dark .news-item:has(.news-tag[data-cat="News"]) { background:#a9b6c226; }
+html.dark .news-item:has(.news-tag[data-cat="Paper"]) , body.dark .news-item:has(.news-tag[data-cat="Paper"]) { background:#7fb0ff26; }
+html.dark .news-item:has(.news-tag[data-cat="Patent"]) , body.dark .news-item:has(.news-tag[data-cat="Patent"]) { background:#b99cf026; }
+html.dark .news-item:has(.news-tag[data-cat="Award"]) , body.dark .news-item:has(.news-tag[data-cat="Award"]) { background:#f2b84b26; }
+html.dark .news-item:has(.news-tag[data-cat="Grant"]) , body.dark .news-item:has(.news-tag[data-cat="Grant"]) { background:#5fd08f26; }
+html.dark .news-item:has(.news-tag[data-cat="Position"]) , body.dark .news-item:has(.news-tag[data-cat="Position"]) { background:#9fb8de26; }
+html.dark .news-item:has(.news-tag[data-cat="Students"]) , body.dark .news-item:has(.news-tag[data-cat="Students"]) { background:#5fd3d326; }
+html.dark .news-item:has(.news-tag[data-cat="Talk"]) , body.dark .news-item:has(.news-tag[data-cat="Talk"]) { background:#ff9a5c26; }
+html.dark .news-item:has(.news-tag[data-cat="Event"]) , body.dark .news-item:has(.news-tag[data-cat="Event"]) { background:#f08cbb26; }
+html.dark .news-item:has(.news-tag[data-cat="Outreach"]) , body.dark .news-item:has(.news-tag[data-cat="Outreach"]) { background:#f08cbb26; }
+html.dark .news-item:has(.news-tag[data-cat="Editorial"]) , body.dark .news-item:has(.news-tag[data-cat="Editorial"]) { background:#a9b6c226; }
+html.dark .news-item:has(.news-tag[data-cat="Service"]) , body.dark .news-item:has(.news-tag[data-cat="Service"]) { background:#a9b6c226; }
+html.dark .news-item:has(.news-tag[data-cat="News"]) , body.dark .news-item:has(.news-tag[data-cat="News"]) { background:#a9b6c226; }
 .news-close { display:none; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:4px; cursor:pointer; font-size:16px; line-height:1; padding:3px 8px; flex-shrink:0; }
 .news-empty { color:var(--muted); }
 @media (max-width: 1199px) {
@@ -478,13 +497,13 @@ body.dark .news-item:has(.news-tag[data-cat="News"]) { background:#a9b6c226; }
   font-weight: 600;
   box-shadow: inset 3px 0 0 var(--accent);
 }
-body.dark #layout-menu a:hover,
-body.dark #layout-menu a:focus-visible {
+html.dark #layout-menu a:hover, body.dark #layout-menu a:hover,
+html.dark #layout-menu a:focus-visible , body.dark #layout-menu a:focus-visible {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--heading);
 }
-body.dark #layout-menu a.active,
-body.dark #layout-menu a[aria-current="true"] {
+html.dark #layout-menu a.active, body.dark #layout-menu a.active,
+html.dark #layout-menu a[aria-current="true"] , body.dark #layout-menu a[aria-current="true"] {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: #d5e4ff;
   box-shadow: inset 3px 0 0 var(--accent);
@@ -512,7 +531,7 @@ body.dark #layout-menu a[aria-current="true"] {
   body { padding-top:0 !important; }
   #news, .skip-link, .topbar { display:none !important; }
   h2.sec { page-break-after:avoid; border-bottom:1px solid #333; }
-  h3.sub { page-break-after:avoid; }
+  h3.sub, h4.subsub { page-break-after:avoid; }
   body.print-pubs .pp-hide { display:none !important; }
 }
 
@@ -630,6 +649,14 @@ details.alumni-ms > ul { margin-top: 0.7em; }
   M.S./B.S. alumni sit in a collapsed <details class="alumni-ms"> (count auto-filled, prints expanded); add new alumni as <li> entries inside it.
   MILOS lab page (milos-lab.org) reads this page too: optional data-lab="skip" hides an entry there, data-lab="news" forces it into the lab News,
   data-fullname="First Last" on a student <li> gives the lab page the full name.
+
+  HEADING HIERARCHY (use the class, not ad-hoc <u>/<strong>/<em>, so screen, dark mode, print and TXT export stay consistent):
+    Section:          <h2 class="sec" id="sec:...">...</h2>
+    Subsection:       <h3 class="sub">...</h3>          (underlined, not bold)
+    Subsubsection:    <h4 class="subsub">...</h4>       (underlined italic)
+    Subsubsubsection: <span class="subsubsub">...</span> (italic)
+  Mentoring news: only Graduated lists generate News posts (Current advisees do not). Graduation
+  date is the degree year after the institution (not a parenthetical advising range).
 -->
 
 
@@ -645,7 +672,7 @@ processing, computer vision, remote sensing, wireless communications,
 quantum computing, numerical/stochastic optimization, and multilinear
 algebra, all with emphasis on solutions for high-stakes and
 resource-constrained applications in defense, healthcare, cybersecurity,
-and networked autonomous systems. He has authored <span data-count="refereed">91</span> peer-reviewed journal and conference papers, cited <span data-cites>1,886</span> times, and has received research funding from the National Science Foundation, the Air Force Office of Scientific Research, the National Geospatial-Intelligence Agency, the National Institutes of Health, and other agencies. Dr. Markopoulos is a recipient of the Air Force Office of Scientific Research Young
+and networked autonomous systems. He has authored <span data-count="refereed">91</span> peer-reviewed journal and conference papers, cited <span data-cites>1,913</span> times, and has received research funding from the National Science Foundation, the Air Force Office of Scientific Research, the National Geospatial-Intelligence Agency, the National Institutes of Health, and other agencies. Dr. Markopoulos is a recipient of the Air Force Office of Scientific Research Young
 Investigator Program Award. He is an IEEE Senior Member (Societies: Signal Processing, Computer, Education) and a member of
 SPIE and ASEE. He has been elected a member of IEEE-Eta Kappa Nu
 (IEEE-HKN), the Honor Society of IEEE, and Sigma Xi, The Scientific
@@ -655,7 +682,7 @@ M.Sc. degrees, both in Electronic and Computer Engineering, from the
 Technical University of Crete, Greece, in 2010 and 2012,
 respectively.</p>
 <h2 class="sec" id="sec:areas">Research Areas</h2>
-<p>Technical Domains</p>
+<h3 class="sub">Technical Domains</h3>
 <ul>
 <li><p><strong>Machine Learning</strong> (statistical learning
 and deep learning). Topics include: Robust and trustworthy learning from
@@ -688,7 +715,7 @@ distribution between quantum and classical resources; quantum annealing
 for combinatorial optimization in machine learning and signal
 processing.</p></li>
 </ul>
-<p>Selected Application Domains</p>
+<h3 class="sub">Selected Application Domains</h3>
 <ul>
 <li><p><strong>Defense and National Security</strong>: Radar and
 RF systems; remote sensing and geospatial intelligence; computer vision
@@ -706,32 +733,30 @@ research environments.</p></li>
 </ul>
 <h2 class="sec" id="sec:education">Education</h2>
 <ul>
-<li><p>Ph.D., Electrical Engineering, 2015<br />
+<li><p><strong>Ph.D., Electrical Engineering, 2015</strong><br />
 University at Buffalo (UB), The State University of New York, Buffalo,
 NY, USA<br />
 <em>Dissertation title:</em> “Optimal Algorithms for L1-norm Principal
 Component Analysis: New Tools for Signal Processing and Machine Learning
 with Few and Faulty Training Data”</p></li>
-<li><p>M.S., Electronic &amp; Computer Engineering, 
-2012<br />
+<li><p><strong>M.S., Electronic &amp; Computer Engineering, 2012</strong><br />
 Technical University of Crete (TUC), Chania, Crete, Greece<br />
 <em>Thesis title:</em> “Full-rate Differential M-PSK Alamouti Modulation
 with Polynomial-complexity Maximum-likelihood Noncoherent
 Detection”</p></li>
-<li><p>Engineering Diploma (5-years), Electronic &amp; Computer
-Engineering, 2010<br />
+<li><p><strong>Engineering Diploma (5-years), Electronic &amp; Computer Engineering, 2010</strong><br />
 Technical University of Crete (TUC), Chania, Crete, Greece<br />
 <em>Thesis title:</em> “Maximum-Likelihood Noncoherent M-PSK OSTBC
 Detection with Polynomial Complexity”</p></li>
 </ul>
 <h2 class="sec" id="sec:employment">Employment</h2>
 <ul>
-<li><p>Associate Professor, Sept. 2025 - Present.<br />
+<li><p><strong>Associate Professor, Sept. 2025 – Present</strong>.<br />
 Depts. of Computer Engineering (CE) and Computer Science (CS)<br />
 College of AI, Cyber and Computing (CAICC)<br />
 The University of Texas at San Antonio<br />
 San Antonio, TX<br />
-<u>Concurrent Roles:</u></p>
+<span class="subsubsub">Concurrent Roles:</span></p>
 <ul>
 <li><p>Thrust Lead, Trustworthy AI, MATRIX AI Consortium for Human Well-Being</p></li>
 <li><p>Founding Director, Machine Learning Optimization and Systems Laboratory (MILOS)</p></li>
@@ -742,46 +767,43 @@ Engineering</p></li>
 <li><p>Faculty Member, PhD Program in Biomedical Engineering (joint
 program, UT San Antonio Main Campus and Health Science Center)</p></li>
 </ul></li>
-<li data-news="skip"><p>Cloud Technology Endowed Fellow, Office of the Provost, The University of Texas at San Antonio, Sept. 2025 – Sept. 2026</p></li>
-<li><p>Associate Professor and Margie and Bill Klesse Endowed
-Professor 2022 – 2025<br />
+<li data-news="skip"><p><strong>Cloud Technology Endowed Fellow, Sept. 2025 – Sept. 2026</strong>.<br />
+Office of the Provost, The University of Texas at San Antonio</p></li>
+<li><p><strong>Associate Professor and Margie and Bill Klesse Endowed Professor, 2022 – 2025</strong><br />
 Depts. of Electrical &amp; Computer Engineering (CE) and Computer
 Science (CS)<br />
 Klesse College of Engineering and Integrated Design (KCEID)<br />
 The University of Texas at San Antonio<br />
 San Antonio, TX</p></li>
-<li><p>Associate Professor (with Tenure)
-2021 – 2022<br />
+<li><p><strong>Associate Professor (with Tenure), 2021 – 2022</strong><br />
 Dept. of Electrical and Microelectronic Engineering (EME)<br />
 Kate Gleason College of Engineering (KGCOE)<br />
 Rochester Institute of Technology (RIT)<br />
 Rochester, NY</p></li>
-<li><p>Assistant Professor (Tenure Track)
-2015 – 2021<br />
+<li><p><strong>Assistant Professor (Tenure Track), 2015 – 2021</strong><br />
 Dept. of Electrical and Microelectronic Engineering (EME)<br />
 Kate Gleason College of Engineering (KGCOE)<br />
 Rochester Institute of Technology (RIT)<br />
 Rochester, NY</p></li>
-<li><p>Visiting Summer Faculty (Independent Contractor)
-2018, 2020, 2021<br />
+<li><p><strong>Visiting Summer Faculty (Independent Contractor), 2018, 2020, 2021</strong><br />
 Information Directorate (contract with Griffiss Institute Inc.)<br />
 U.S. Air Force Research Laboratory (Air Force Research Laboratory)<br />
 Rome, NY</p></li>
-<li><p>Graduate Research Assistant 2011 – 2015<br />
+<li><p><strong>Graduate Research Assistant, 2011 – 2015</strong><br />
 Dept. of Electrical Engineering<br />
 School of Engineering and Applied Sciences<br />
 University at Buffalo (UB), The State University of New York<br />
 Buffalo, NY</p></li>
 </ul>
 <h2 class="sec" id="sec:member">Memberships</h2>
-<p><u>Professional Society Memberships</u></p>
+<h3 class="sub">Professional Society Memberships</h3>
 <ul>
 <li><p>Senior Member, IEEE (Societies: Signal Processing, Computer,
 Education)</p></li>
 <li><p>Member, SPIE</p></li>
 <li><p>Member, ASEE</p></li>
 </ul>
-<p><u><strong>Honor Society Memberships (Elected)</strong></u></p>
+<h3 class="sub">Honor Society Memberships (Elected)</h3>
 <ul>
 <li><p>Member, IEEE-Eta Kappa Nu (IEEE-HKN), the Honor Society of
 IEEE</p></li>
@@ -791,7 +813,7 @@ Society</p></li>
 <h2 class="sec" id="sec:awards">Awards &amp; Honors</h2>
 <div class="section-search"><input type="search" class="section-search-input" data-section="sec:awards" placeholder="Search awards…" aria-label="Search awards"></div>
 
-<p><u>Professional Honors and Major Awards</u></p>
+<h3 class="sub">Professional Honors and Major Awards</h3>
 <ul>
 <li><p>Elected Full Member, Sigma Xi, The Scientific
 Research Honor Society, 2026</p></li>
@@ -830,7 +852,7 @@ Communications Society, 2017</p></li>
 Eurobank EFG (high-school top-scoring graduate in the Greek Panhellenic
 university admission examinations), Oct. 2004</p></li>
 </ul>
-<p><u>Paper Awards</u></p>
+<h3 class="sub">Paper Awards</h3>
 <ul>
 <li data-news="skip"><p>Awarded the Distinguished Conference Paper Award
 for “Robust Federated Learning via Stable Cosine Similarity,” IEEE
@@ -851,7 +873,7 @@ Communications and Signal Processing for “Some Options for L1-Subspace
 Signal Processing,” IEEE International Symposium on Wireless
 Communication Systems (ISWCS), 2013</p></li>
 </ul>
-<p><u>Selected Advisee Distinctions</u></p>
+<h3 class="sub">Selected Advisee Distinctions</h3>
 <ul>
 <li data-news="skip"><p>Ph.D. advisee Rakib Ul Haque received the <strong>Distinguished Conference Paper Award </strong>
 for our paper “Robust Federated Learning via Stable Cosine Similarity,” IEEE
@@ -869,11 +891,11 @@ Institute of Technology, Apr. 2023</p></li>
 
 <div class="stat-box">
 <strong data-count="journal">25</strong> journal articles | <strong data-count="conference">66</strong> refereed conference papers | <strong data-count="chapter">3</strong> invited book chapters<br>
-<strong id="scholar-cites">1,886</strong> citations (1,156 since 2021) | h-index <strong>21</strong> | i10-index <strong>43</strong><br>
-<span style="color:var(--muted);">As of November 2026. Multiple papers under review not listed.</span>
+<strong id="scholar-cites">1,913</strong> citations (1,171 since 2021) | h-index <strong id="scholar-h">22</strong> (16 since 2021) | i10-index <strong id="scholar-i10">43</strong> (27 since 2021)<br>
+<span style="color:var(--muted);">As of December 2026. Multiple papers under review not listed.</span>
 </div>
-<p><u><strong>Journal Articles (Refereed)</strong></u><br />
-<em>Advisees are marked with
+<h3 class="sub">Journal Articles (Refereed)</h3>
+<p class="sec-lead"><em>Advisees are marked with
 (<sup>†</sup>).</em></p>
 <ol data-pubs="journal">
 <li><p>I. Tomeo<sup>†</sup>,
@@ -1041,9 +1063,8 @@ Computing</em>, vol. 12, no. 1, pp. 48 – 57, Jan. 2013.<br />
 DOI: <a
 href="https://doi.org/10.1109/MPRV.2011.83" target="_blank" rel="noopener noreferrer">10.1109/MPRV.2011.83</a></p></li>
 </ol>
-<p><u><strong>Conference Proceeding Articles
-(Refereed)</strong></u><br />
-<em>Advisees are marked with
+<h3 class="sub">Conference Proceeding Articles (Refereed)</h3>
+<p class="sec-lead"><em>Advisees are marked with
 (<sup>†</sup>).
 Presenter is marked with
 (<sup>‡</sup>).</em></p>
@@ -1538,7 +1559,7 @@ Principles,” in <em>Proc. Int. Workshop Sensing Technol. Architecture,
 Forestry Environ. (ECOSENSE)</em>, Belgrade, Serbia, Apr. 2011, pp. 1 – 4.
 7)</p></li>
 </ol>
-<p><u><strong>Book Chapters (Invited, Non-Refereed)</strong></u></p>
+<h3 class="sub">Book Chapters (Invited, Non-Refereed)</h3>
 <ol data-pubs="chapter">
 <li><p>D. G. Chachlakis<sup>†</sup>,
 M. Dhanaraj<sup>†</sup>,
@@ -1566,12 +1587,12 @@ href="https://doi.org/10.1007/978-981-10-6704-4_6" target="_blank" rel="noopener
 <h2 class="sec" id="sec:presentations">Talks &amp; Tutorials</h2>
 <div class="section-search"><input type="search" class="section-search-input" data-section="sec:presentations" placeholder="Search invited talks, panels, and tutorials…" aria-label="Search invited talks, panels, and tutorials"></div>
 
-<p><u>Refereed Conference Presentations</u><br />
-<em>All presentations associated with refereed conference papers are
+<h3 class="sub">Refereed Conference Presentations</h3>
+<p class="sec-lead"><em>All presentations associated with refereed conference papers are
 listed in detail above, under subsection “Conference Proceeding Articles
 (Refereed)”, where the presenter is marked with
 (<sup>‡</sup>).</em></p>
-<p><u><strong>Invited Talks and Panels</strong></u></p>
+<h3 class="sub">Invited Talks and Panels</h3>
 <ol>
 <li><p>P. Markopoulos, Panelist, “Distinguished Panel: Quantum in Academia,” Quantum Student Success Summit (QS3) 2026, Rice University, Houston, TX, 2026. Panelists: V. Bulchandani (Rice), L. Fan (University of Houston), P. Markopoulos (UT San Antonio). <a href="https://sites.google.com/view/qs3-2026/home" target="_blank" rel="noopener noreferrer">Event page</a>.</p></li>
 <li><p>P. Markopoulos, “Tensor Methods for Efficient,
@@ -1647,7 +1668,7 @@ Communications and Signal Processing,” presented at Dept. of Electrical
 and Computer Engineering, Northeastern Univ., Boston, MA,
 Oct. 2014.</p></li>
 </ol>
-<p><u>Tutorials and Short Courses</u></p>
+<h3 class="sub">Tutorials and Short Courses</h3>
 <ol>
 <li><p>P. Markopoulos, “Federated Learning for
 Decentralized and Privacy-Preserving Machine Learning,” tutorial
@@ -1668,7 +1689,7 @@ Aug. 2020.</p></li>
 Analysis of Multi-Modal Data,” tutorial presented at Summer School,
 Technical Univ. of Crete, Chania, Greece, Jul.  2018.</p></li>
 </ol>
-<p><u><strong>Other Presentations</strong></u></p>
+<h3 class="sub">Other Presentations</h3>
 <ol>
 <li><p>P. Markopoulos, “L1-norm Methods for
 Communications and Signal Processing,” poster presented at IEEE North
@@ -1738,15 +1759,15 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <h2 class="sec" id="sec:team">Student Mentoring</h2>
 <div class="section-search"><input type="search" class="section-search-input" data-section="sec:team" placeholder="Search mentoring…" aria-label="Search mentoring"></div>
 
-<p><u><strong>Doctoral Advisees</strong></u></p>
-<p><u><em>Current</em></u></p>
+<h3 class="sub">Doctoral Advisees</h3>
+<h4 class="subsub">Current</h4>
 <ul>
-<li data-fullname="Levreese Davis"><p>L. Davis, Ph.D. in Computer Science, UT San Antonio, Jan. 2026 – present. Research: Continual learning theory and methods</p></li>
+<li data-fullname="LeVreese Davis"><p>L. Davis, Ph.D. in Computer Science, UT San Antonio, Jan. 2026 – present. Research: Continual learning theory and methods</p></li>
 <li><p>R. U. Haque, Ph.D. in Computer Engineering, UT San Antonio, Aug. 2023 – present. Research: Robust federated learning in heterogeneous environments. <span><strong>Received Distinguished Paper Award at IEEE ICCST</strong></span><br><a href="https://www.linkedin.com/in/rakib-ul-h-9415aa115/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 <li><p>V. T. Nguyen, Ph.D. in Electrical Engineering, UT San Antonio, Aug. 2023 – present. Research: Theory and methods for hybrid quantum-classical computing. <span><strong>Received Rising Star Award at 2026 Quantum Student Success Summit at Rice University</strong></span><br><a href="https://www.linkedin.com/in/vantnprof/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 <li><p>I. Tomeo, Ph.D. in Engineering, RIT, Aug. 2020 – present. Research: Quantum computing methods for machine learning. Co-advised with Dr. A. Savakis<br><a href="https://www.linkedin.com/in/iantomeo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 </ul>
-<p><u><em>Graduated</em></u></p>
+<h4 class="subsub">Graduated</h4>
 <ul>
 <li><p>M. Sharma, Ph.D. in Imaging Science, RIT, 2024. Dissertation: Incremental and continual learning with deep neural networks. Co-advised with Dr. E. Saber. First employment: R&amp;D Engineer, Digimarc Inc.<br><a href="https://www.linkedin.com/in/manukaushish/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 <li><p>M. Dhanaraj, Ph.D. in Engineering, RIT, 2022. Dissertation: Stochastic subspace optimization and tensors for deep learning. First employment: Applied Scientist II, Amazon.com Inc.</p></li>
@@ -1754,13 +1775,13 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <li><p>Y. Liang, Ph.D. in Imaging Science, RIT, 2019. Dissertation: Object detection in high-resolution aerial and hyperspectral imagery. Co-advised with Dr. E. Saber. First employment: Video Quality Engineer, Apple Inc.<br><a href="https://www.linkedin.com/in/yilongliang/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 <li><p>M. Mozaffari, Ph.D. in Electrical and Computer Engineering, RIT, 2026 (partial advising, 2020 – 2022). First employment: Applied Scientist II, Amazon.com Inc.<br><a href="https://www.linkedin.com/in/mmozaffari91/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></li>
 </ul>
-<p><u><strong>M.S. and B.S. Advisees</strong></u></p>
-<p><u><em>Current</em></u></p>
+<h3 class="sub">M.S. and B.S. Advisees</h3>
+<h4 class="subsub">Current</h4>
 <ul>
 <li><p>B. Mills, BBA-Cybersecurity, UT San Antonio, 2026 – present</p></li>
 <li><p>S. M. Husain, B.S., Computer Engineering, UT San Antonio, 2025 – present</p></li>
 </ul>
-<p><u><em>Graduated</em></u></p>
+<h4 class="subsub">Graduated</h4>
 <details class="alumni-ms">
 <summary>Graduated M.S./B.S. advisees (<span data-count="msbs">23</span>)</summary>
 <ul>
@@ -1793,13 +1814,13 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <strong>9</strong> doctoral advisees (5 graduated) | <strong>25+</strong> M.S./B.S. advisees | <strong>30+</strong> thesis committees
 </div>
 <p>Over 25 past M.S./B.S. advisees (<span data-count="msbs">23</span> listed above), working on theses, graduate papers, volunteering, funded research assistantships.</p>
-<p><u>Thesis/Dissertation Committees</u></p>
+<h3 class="sub">Thesis/Dissertation Committees</h3>
 <p>Over 30 graduate/doctoral thesis/dissertation committees.</p>
 <h2 class="sec" id="sec:service">Service</h2>
 <div class="section-search"><input type="search" class="section-search-input" data-section="sec:service" placeholder="Search service…" aria-label="Search service"></div>
 
-<p><u><strong>Leadership and Service at UT San Antonio</strong></u></p>
-<p><u><em>University Level</em></u></p>
+<h3 class="sub">Leadership and Service at UT San Antonio</h3>
+<h4 class="subsub">University Level</h4>
 <ul>
 <li><p>Thrust Lead for Quantum Algorithms, Computing, and Machine
 Learning, QuICR university strategic proposal/initiative,
@@ -1848,7 +1869,7 @@ UTSA – Southwest Research Institute, 2026</p></li>
 <li data-news="skip"><p>Member, Faculty Research Immersive Program between UTSA and Tec
 de Monterrey, Jun. 2025</p></li>
 </ul>
-<p><u><em>College Level (CAICC and KCEID)</em></u></p>
+<h4 class="subsub">College Level (CAICC and KCEID)</h4>
 <ul>
 <li><p><span>Member, CAICC Faculty Forum Steering
 Committee</span> (inaugural), Aug. 2026 – present</p></li>
@@ -1865,7 +1886,7 @@ Sept. 2025 – Mar. 2026</p></li>
 <li><p><span>Member, CAICC BS-AI Program Planning Committee</span>
 (inaugural), Sept. 2025 – May 2026</p></li>
 </ul>
-<p><u><em>Department Level (CE and ECE)</em></u></p>
+<h4 class="subsub">Department Level (CE and ECE)</h4>
 <ul>
 <li><p>Chair, Faculty Search Committee (4 positions), November 2026 – present</p></li>
 <li><p>Mentor (departmental mentoring program), Assistant Professor Yingnan Zhao, Aug. 2026 – present</p></li>
@@ -1892,9 +1913,8 @@ reviews)</p></li>
 Faculty Search (initial search and rerun), Department of Electrical and
 Computer Engineering / KCEID, 2022 – 2023</p></li>
 </ul>
-<p><u><strong>Academic Service at Rochester Institute of
-Technology</strong></u></p>
-<p><u><em>University Level</em></u></p>
+<h3 class="sub">Academic Service at Rochester Institute of Technology</h3>
+<h4 class="subsub">University Level</h4>
 <ul>
 <li><p><span>Academic Senator, RIT Faculty Senate</span>,
 2021 – 2022</p></li>
@@ -1904,17 +1924,17 @@ Nov. 2019 – 2022 (Director: A. Savakis)</p></li>
 Spring 2017</p></li>
 <li><p>Session Chair, Graduate Research Symposium, 2016</p></li>
 </ul>
-<p><u><em>College Level</em></u></p>
+<h4 class="subsub">College Level</h4>
 <ul>
 <li><p>Member, Ph.D. Qualification Exam Committee, KGCOE, 2017 – 2022
 (Director: A. Kwasinski)</p></li>
 </ul>
-<p><u><em>Department Level</em></u></p>
+<h4 class="subsub">Department Level</h4>
 <ul>
 <li><p>Chair, Branding Committee, Dept. of Electrical and
 Microelectronic Engineering, 2021 – 2022 (Chair: S. Dianat)</p></li>
 </ul>
-<p><u>Service at Federal Agencies</u></p>
+<h3 class="sub">Service at Federal Agencies</h3>
 <ul>
 <li><p>Proposal Evaluation Panelist, National Science Foundation Directorate for CISE,
 2021</p></li>
@@ -1927,7 +1947,7 @@ Program, 2018</p></li>
 <li><p>Proposal Evaluation Panelist, National Science Foundation Directorate for CISE,
 2016</p></li>
 </ul>
-<p><u><strong>Leadership and Editorial Roles</strong></u></p>
+<h3 class="sub">Leadership and Editorial Roles</h3>
 <ul>
 <li><p>Associate Editor, <em>IEEE Trans. Signal Process.</em>,
 Sept. 2026 – present</p></li>
@@ -1941,7 +1961,7 @@ Society, 2023 – 2024</p></li>
 (e-newsletter), 2022 – 2024</p></li>
 <li><p>Editor, <em>IEEE Wireless Commun. Lett.</em>, 2017 – 2019</p></li>
 </ul>
-<p><u><strong>Conference Organization</strong></u></p>
+<h3 class="sub">Conference Organization</h3>
 <ul>
 <li><p>Conference Co-Organizer and Multiple Session Chair, Machine
 Learning from Challenging Data 2026, SPIE Defense and Security (DS),
@@ -1995,7 +2015,7 @@ Atlanta, GA, May 2017</p></li>
 <li><p>Special Session Co-Organizer and Chair, Data/Signal Processing
 with Faulty Measurements, SPIE DCS, Anaheim, CA, Apr. 2017</p></li>
 </ul>
-<p><u><strong>Conference Technical Program Committees</strong></u></p>
+<h3 class="sub">Conference Technical Program Committees</h3>
 <ul>
 <li><p>IEEE International Symposium on Wireless Communication Systems
 (ISWCS), Rio de Janeiro, Brazil, Jul. 2024.</p></li>
@@ -2009,7 +2029,7 @@ Aug. 2020</p></li>
 <li><p>IEEE MLSP 2017, Tokyo, Japan, Sept. 2017</p></li>
 <li><p>EUSIPCO 2017, Kos, Greece, Sept. 2017</p></li>
 </ul>
-<p><u>Paper Reviews</u></p>
+<h3 class="sub">Paper Reviews</h3>
 <ul>
 <li><p>Regular reviews for journals: <em>IEEE Trans. Signal
 Process.</em>; <em>IEEE J. Sel. Topics Signal Process.</em>; <em>IEEE
@@ -2023,7 +2043,7 @@ Inst.</em></p></li>
 <li><p>Additional reviews for IEEE, SPIE, and EURASIP
 conferences.</p></li>
 </ul>
-<p><u><strong>Outreach</strong></u></p>
+<h3 class="sub">Outreach</h3>
 <ul>
 <li><p>Co-Organizer and Host, National Science Foundation AI Spring School, San Antonio, TX,
 Feb. 2025</p></li>
@@ -2073,16 +2093,16 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
 </div>
 <script>
 const themeBtn = document.getElementById('theme-toggle');
-if (localStorage.getItem('theme') === 'dark') {
-  document.body.classList.add('dark');
-  themeBtn.textContent = '☀️';
-  themeBtn.setAttribute('aria-pressed', 'true');
-}
-themeBtn.addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  const dark = document.body.classList.contains('dark');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', dark);
   themeBtn.textContent = dark ? '☀️' : '🌙';
   themeBtn.setAttribute('aria-pressed', dark);
+}
+applyTheme(localStorage.getItem('theme') !== 'light'); // default dark; persist only an explicit choice
+themeBtn.addEventListener('click', () => {
+  const dark = !document.body.classList.contains('dark');
+  applyTheme(dark);
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 });
 
@@ -2121,7 +2141,7 @@ function exportCVTxt() {
   let text = '';
   const walk = (el) => {
     if (el.tagName === 'H1' || (el.tagName === 'H2' && el.classList.contains('sec'))) text += '\n\n' + el.innerText.trim().toUpperCase() + '\n' + '='.repeat(el.innerText.trim().length) + '\n';
-    else if (el.tagName === 'H2' || el.tagName === 'H3') text += '\n' + el.innerText.trim() + '\n';
+    else if (el.tagName === 'H2' || el.tagName === 'H3' || el.tagName === 'H4') text += '\n' + el.innerText.trim() + '\n';
     else if (el.tagName === 'P' || el.classList.contains('stat-box')) text += el.innerText.trim().replace(/·/g, '|') + '\n';
     else if (el.tagName === 'SUMMARY') return;
     else if (el.tagName === 'LI') text += '- ' + el.innerText.trim() + '\n';
@@ -2197,7 +2217,7 @@ function downloadBiosketch() {
 
   // Extract citation count if present in bio
   const citeMatch = bioPara.match(/cited\s+([\d,]+)\s+times/i);
-  const citations = citeMatch ? citeMatch[1] : '1,886';
+  const citations = citeMatch ? citeMatch[1] : '1,913';
 
   // Build concise IEEE-style biosketch (third person, ~130 words)
   const ieee = `Panagiotis (Panos) Markopoulos is an Associate Professor in the Departments of Computer Engineering and Computer Science at The University of Texas at San Antonio, where he is the Founding Director of the Machine Learning Optimization and Systems (MILOS) Laboratory and Thrust Lead for Trustworthy AI in the MATRIX AI Consortium. His research spans machine learning, signal processing, computer vision, and quantum-classical methods, with emphasis on robust, trustworthy, and resource-efficient solutions for defense, healthcare, and networked systems. He has authored ${window.refereedCount ? window.refereedCount() : 91} peer-reviewed papers cited ${citations} times and has received funding from the National Science Foundation, AFOSR, NGA, and NIH. He is a recipient of the AFOSR Young Investigator Program Award and an IEEE Senior Member.${awards.length ? ' Selected honors include: ' + awards.slice(0, 3).join('; ') + '.' : ''}`;
@@ -2282,6 +2302,19 @@ else if (sections[0]) setActive(sections[0].id);
     return out;
   }
   function parseDataDate(v) { var m = /^(\d{4})(?:-(\d{1,2}))?/.exec(v || ''); return m ? { y: +m[1], m: m[2] ? +m[2] : 0 } : null; }
+  // Degree year for mentoring News: the year in the "Degree, Institution, YEAR" segment.
+  // Parenthetical asides (e.g. "partial advising, 2020 – 2022") are ignored. A range
+  // "2026 – 2027" uses the last year. "RIT, 2026 (partial advising, 2020 – 2022)" dates as 2026.
+  function degreeDate(s) {
+    var core = String(s || '').replace(/\([^)]*\)/g, ' ');
+    var head = core.split(/\.\s+(?:Dissertation|First employment|Research|Graduate|Undergraduate|Klesse|RIT Honors|M\.S\.|B\.S\.)/i)[0];
+    var range = /,\s*((?:19|20)\d{2})\s*[–-]\s*((?:19|20)\d{2})\b/.exec(head);
+    if (range) return { y: +range[2], m: 0 };
+    var one = /,\s*((?:19|20)\d{2})\b/.exec(head);
+    if (one) return { y: +one[1], m: 0 };
+    var ds = findDates(head);
+    return ds.length ? ds[ds.length - 1] : findDates(s)[0] || null;
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
   // text of an entry without helper links (LinkedIn, Project page, ...) but keeping everything else
@@ -2345,7 +2378,7 @@ else if (sections[0]) setActive(sections[0].id);
         : 'Conference paper' + (acc ? ' accepted' : '') + ' at ' + esc(em ? venueShort(em.textContent, d ? d.y : '') : '');
       push(li, dn || 'Paper', d, lead + ': ' + tHtml + (adv.length ? ' with advisee' + (adv.length > 1 ? 's ' : ' ') + esc(joinNames(adv)) : '') + (award ? ' — ⋆ ' + esc(award) : ''));
     } else if (sec === 'sec:awards') {
-      if (/Paper Awards/i.test(label)) dn = dn || 'Award';
+      if (/Paper Awards/i.test(ctx)) dn = dn || 'Award';
       t = tailSplit(s); d = override || findDates(t.tail || s)[0];
       push(li, dn || 'Award', d, esc(t.body));
     } else if (sec === 'sec:presentations') {
@@ -2369,15 +2402,13 @@ else if (sections[0]) setActive(sections[0].id);
       var sp = (/Sponsor:\s*(.*?)\.\s+Total:/.exec(s) || [])[1], tot = (/Total:\s*(\$[\d,]+)/.exec(s) || [])[1], role = (/Role:\s*([^.]+)/.exec(s) || [])[1];
       push(li, dn || 'Grant', d, 'New grant' + (role ? ' (' + esc(role) + ')' : '') + ': ' + esc(gt) + (sp ? ' — ' + esc(sp) : '') + (tot ? ', ' + esc(tot) : ''));
     } else if (sec === 'sec:team') {
-      d = override || findDates(s)[0];
       var p = s.split(', '), name = p[0], prog = p[1] || '', inst = (p[2] || '').replace(/\s*\(.*$/, '');
       if (/Graduated/i.test(label)) {
+        d = override || degreeDate(s);
         var emp = (/First employment:\s*(.+)$/.exec(s) || [])[1];
         push(li, dn || 'Students', d, esc(name) + ' earned the ' + esc(prog) + ' (' + esc(inst) + (/partial advising/i.test(s) ? '; partially advised' : '') + ')' + (emp ? '; first position: ' + esc(emp.replace(/\.$/, '')) : ''));
-      } else if (/Current/i.test(label)) {
-        var rest = p.slice(1).filter(function (x) { return !findDates(x).length && !/present/i.test(x); });
-        push(li, dn || 'Students', d, 'New advisee: ' + esc(name) + (rest.length ? ', ' + esc(rest.join(', ')) : ''));
       }
+      // Current advisees are listed on the page but do not generate News posts
     } else if (sec === 'sec:service') {
       if (/Paper Reviews/i.test(ctx)) return;
       t = tailSplit(s); d = override || findDates(t.tail)[0];
@@ -2402,8 +2433,9 @@ else if (sections[0]) setActive(sections[0].id);
   if (content) {
     Array.prototype.forEach.call(content.children, function (el) {
       if (el.matches('h2.sec')) { sec = el.id; group = ''; label = ''; return; }
-      if (el.matches('h3')) { group = clean(el.textContent); label = ''; return; }
-      if (el.tagName === 'P' && el.querySelector('u')) {
+      if (el.matches('h3.sub, h3')) { group = clean(el.textContent); label = ''; return; }
+      if (el.matches('h4.subsub, h4')) { label = clean(el.textContent); return; }
+      if (el.tagName === 'P' && el.querySelector('u')) { // legacy underline headings
         var txt = clean(el.querySelector('u').textContent);
         if (el.querySelector('u strong') && !el.querySelector('u em')) { group = txt; label = ''; } else label = txt;
         return;
