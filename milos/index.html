@@ -347,19 +347,20 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
 
 
 @media screen {
-  .hero { background: linear-gradient(120deg, #011a44, #022b6d); }
-  .hero::after { background: none; }
-  .hero .wrap { padding-block: 56px; gap: 28px; }
-  .hero-top { gap: 40px; }
-  .hero-logo { width: 168px; height: 168px; padding: 18px; box-shadow: 0 4px 16px #0003; }
-  .hero .cta .btn { border-radius: 8px; }
-  .news-item { background: var(--card); border-color: var(--border); }
-  #news-scroll.news-scroll { max-height: var(--news-preview-height, 440px) !important; overflow-y: auto !important; }
+ .hero { background: linear-gradient(120deg, #011a44, #022b6d); }
+ .hero::after { background: none; }
+ .hero .wrap { padding-block: 56px; gap: 28px; }
+ .hero-top { gap: 40px; }
+ .hero-logo { width: 168px; height: 168px; padding: 18px; box-shadow: 0 4px 16px #0003; }
+ .hero .cta .btn { border-radius: 8px; }
+ .news-item { background: var(--card); border-color: var(--border); }
+ #news-scroll.news-scroll { max-height: var(--news-preview-height, 440px) !important; overflow-y: auto !important; }
+ #pub-list { max-height: var(--pub-preview-height, 560px); overflow-y: auto; scrollbar-gutter: stable; padding-inline-end: 8px; }
 }
 @media screen and (max-width: 640px) {
-  .hero .wrap { padding-block: 40px 44px; gap: 24px; }
-  .hero-top { gap: 22px; }
-  .hero-logo { width: 132px; height: 132px; padding: 14px; }
+ .hero .wrap { padding-block: 40px 44px; gap: 24px; }
+ .hero-top { gap: 22px; }
+ .hero-logo { width: 132px; height: 132px; padding: 14px; }
 }
 </style>
 </head>
@@ -501,7 +502,7 @@ Investigator Program Award.</p>
       <input type="search" id="pub-q" placeholder="Search title, author, venue…" aria-label="Search publications">
     </div>
     <p class="pub-legend"><mark class="adv" style="background:color-mix(in srgb,var(--c-students) 14%,transparent);border-radius:4px;padding:0 3px">Highlighted</mark> authors are lab advisees (†); ‡ marks the presenter.</p>
-    <div id="pub-list"><div class="pub-year">2026 <span class="n">7</span></div><ol class="pubs"><li class="pub"><span class="kind" data-k="patent">Patent</span><li class="body"><p>Method for Classical Deployment of a Quantum-Trained Machine Learning Model (QCAR). Provisional application filed with the U.S. Patent Office on Nov. 2, 2026, application number 64/189,452. Inventors: P. Markopoulos and V. T. Nguyen.</p></li></li><li class="pub"><span class="kind" data-k="conference">Conference</span><li class="body"><p><mark class="adv">V.&nbsp;T.&nbsp;Nguyen<sup>†,‡</sup></mark>
+    <div id="pub-list" tabindex="0" role="region" aria-label="Publications by year, newest first; scroll for earlier years"><div class="pub-year">2026 <span class="n">7</span></div><ol class="pubs"><li class="pub"><span class="kind" data-k="patent">Patent</span><li class="body"><p>Method for Classical Deployment of a Quantum-Trained Machine Learning Model (QCAR). Provisional application filed with the U.S. Patent Office on Nov. 2, 2026, application number 64/189,452. Inventors: P. Markopoulos and V. T. Nguyen.</p></li></li><li class="pub"><span class="kind" data-k="conference">Conference</span><li class="body"><p><mark class="adv">V.&nbsp;T.&nbsp;Nguyen<sup>†,‡</sup></mark>
 and <strong>P.&nbsp;Markopoulos</strong>, “Parameter-Efficient Multilinear
 Readout for Quantum Reservoir Computing,” accepted to appear in <em>Proc. 4th Int. Workshop on
 Quantum Machine Learning (QML), held at IEEE Int. Conf. Quantum Comput.
@@ -997,7 +998,7 @@ from Few Severely Corrupted Copies,” in <em>Proc.&nbsp;IEEE Int.&nbsp;Conf.&nb
 Process.&nbsp;(ICIP)</em>, Quebec City, QC, Canada, Sep.&nbsp;2015,
 pp.&nbsp;1225 – 1229.<br>
 DOI: <a href="https://doi.org/10.1109/ICIP.2015.7350995" target="_blank" rel="noopener noreferrer">10.1109/ICIP.2015.7350995</a></p></li></li></ol></div>
-    <div class="center"><button type="button" class="btn btn-outline" id="pub-more" hidden="">Show earlier years (0 more)</button></div>
+    <div class="center"></div>
   </div>
 </section>
 
@@ -2777,7 +2778,6 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
     var cutoff = years.length ? years[0] - 3 : 0, hidden = 0, frag = document.createDocumentFragment();
     years.forEach(function (y) {
       var items = list.filter(function (p) { return (p.d ? p.d.y : 0) === y; });
-      if (!filtered && !state.all && y < cutoff) { hidden += items.length; return; }
       items.sort(function (a, b) { return ((b.d && b.d.m) || 0) - ((a.d && a.d.m) || 0); });
       var h = document.createElement('div'); h.className = 'pub-year'; h.innerHTML = (y || 'Undated') + ' <span class="n">' + items.length + '</span>';
       var ul = document.createElement('ol'); ul.className = 'pubs';
@@ -2792,7 +2792,9 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
     var box = $('pub-list'); box.innerHTML = '';
     if (!list.length) box.innerHTML = '<p class="empty">No publications match these filters.</p>';
     box.appendChild(frag);
-    var more = $('pub-more'); more.hidden = !hidden; more.textContent = 'Show earlier years (' + hidden + ' more)'; fixLinks();
+    box.scrollTop = 0;
+    sizePublications();
+    fixLinks();
   }
   function renderPubControls(D) {
     var c = D.counts;
@@ -2818,6 +2820,15 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
     sizeNews();
   }
   /* Fixed-height news box: exactly the first 6 posts are visible, the rest scroll inside the box */
+  function sizePublications() {
+    var box = $('pub-list'), first = box.querySelector('.pubs');
+    if (!first) { box.style.removeProperty('--pub-preview-height'); return; }
+    var height = first.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop;
+    if (height > 0) box.style.setProperty('--pub-preview-height', Math.ceil(height) + 'px');
+  }
+  window.addEventListener('resize', sizePublications);
+  window.addEventListener('load', sizePublications);
+  if (document.fonts) document.fonts.ready.then(sizePublications);
   function sizeNews() {
     var sc = $('news-scroll'), items = sc.querySelectorAll('.news-item');
     if (!items.length) return;
@@ -2896,7 +2907,6 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
     });
     $('pub-student').addEventListener('change', function () { state.student = this.checked; renderPubs(); });
     $('pub-q').addEventListener('input', function () { state.q = this.value.trim(); renderPubs(); });
-    $('pub-more').addEventListener('click', function () { state.all = true; renderPubs(); });
     $('news-scroll').addEventListener('scroll', updateFade, { passive: true });
     window.addEventListener('resize', sizeNews);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeNews);
