@@ -305,6 +305,11 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
 @media print{
   .news-scroll{max-height:none!important;overflow:visible} .news-wrap::after{display:none}
   .nav,.cta,.toolbar,.center,footer.site .sync{display:none!important}
-  .hero{background:none;color:#000} .hero h1,.hero p.lead{color:#000}
+  html,html.dark,html.pre-dark,html.dark body,body,body.dark{
+    background:#fff!important;color:#000!important;
+    --bg:#fff;--text:#000;--heading:#000;--link:#0044aa;--muted:#333;--card:#fff;--border:#333;--accent:#000;--bg2:#fff;
+  }
+  .hero{background:none!important;color:#000} .hero h1,.hero p.lead,.hero-title h1,.hero-title .acronym,.hero-below .lead{color:#000!important}
+  a,a:link,a:visited{color:#0044aa!important;text-decoration:underline!important}
   body{font-size:11pt}
 }

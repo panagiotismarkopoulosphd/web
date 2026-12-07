@@ -6,7 +6,7 @@
   /* ---------- lab-side enrichment (photos / full names only; membership comes from markopoulos.us) ----------
      Key = family name as written on markopoulos.us. Add a photo file to assets/people/ and an entry here. */
   var PEOPLE = {
-    'Davis':      { name: 'Levreese Davis' },   // no photo yet -> initials avatar (add photo: 'assets/people/davis.jpg')
+    'Davis':      { name: 'LeVreese Davis' },   // no photo yet -> initials avatar (add photo: 'assets/people/davis.jpg')
     'Mozaffari':  { name: 'Mahsa Mozaffari' },
     'Haque':      { name: 'Rakib Ul Haque', photo: 'assets/people/haque.jpg' },
     'Nguyen':     { name: 'Van Tien Nguyen', photo: 'assets/people/nguyen.jpg' },
@@ -32,6 +32,16 @@
     return out;
   }
   function parseDataDate(v) { var m = /^(\d{4})(?:-(\d{1,2}))?/.exec(v || ''); return m ? { y: +m[1], m: m[2] ? +m[2] : 0 } : null; }
+  function degreeDate(s) {
+    var core = String(s || '').replace(/\([^)]*\)/g, ' ');
+    var head = core.split(/\.\s+(?:Dissertation|First employment|Research|Graduate|Undergraduate|Klesse|RIT Honors|M\.S\.|B\.S\.)/i)[0];
+    var range = /,\s*((?:19|20)\d{2})\s*[–-]\s*((?:19|20)\d{2})\b/.exec(head);
+    if (range) return { y: +range[2], m: 0 };
+    var one = /,\s*((?:19|20)\d{2})\b/.exec(head);
+    if (one) return { y: +one[1], m: 0 };
+    var ds = findDates(head);
+    return ds.length ? ds[ds.length - 1] : findDates(s)[0] || null;
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function $(id) { return document.getElementById(id); }
@@ -162,8 +172,9 @@
         (/Current/i.test(group) ? D.grants.current : D.grants.past).push(g);
         if (!skipNews) news(li, dn || 'Grant', d, 'New project' + (g.role ? ' (' + esc(g.role) + ')' : '') + ': ' + esc(g.title) + (g.sponsor ? ' — ' + esc(g.sponsor) : ''));
       } else if (sec === 'sec:team') {
-        d = override || findDates(s)[0];
         var p = s.split(', '), name = p[0];
+        var grad = /Graduated/i.test(label);
+        d = override || (grad ? degreeDate(s) : findDates(s)[0]);
         var person = {
           name: name, prog: p[1] || '', inst: (p[2] || '').replace(/\s*\(.*$/, ''), start: d,
           research: ((/Research:\s*(.+?)(?:\.\s|\.$|$)/.exec(s) || [])[1] || '').replace(/\s*Received .*$/, ''),
@@ -174,19 +185,16 @@
           distinctions: Array.prototype.map.call(li.querySelectorAll('strong'), function (x) { return clean(x.textContent); }).filter(Boolean),
           linkedin: (Array.prototype.find.call(li.querySelectorAll('a'), function (x) { return /linkedin\.com/.test(x.href); }) || {}).href || ''
         };
-        var phd = /Doctoral/i.test(group), grad = /Graduated/i.test(label);
+        var phd = /Doctoral/i.test(group);
         if (phd && grad) D.people.phdAlumni.push(person);
         else if (phd) D.people.phd.push(person);
         else if (grad) D.people.msAlumni.push(clean(s));
         else D.people.ms.push(person);
         if (skipNews) return;
         if (grad) news(li, dn || 'Students', d, esc(name) + ' earned the ' + esc(person.prog) + ' (' + esc(person.inst) + (person.partial ? '; partially advised' : '') + ')' + (person.emp ? '; first position: ' + esc(person.emp) : ''));
-        else {
-          var rest = p.slice(1).filter(function (x) { return !findDates(x).length && !/present/i.test(x); });
-          news(li, dn || 'Students', d, esc(name) + ' joined MILOS' + (rest.length ? ' (' + esc(rest.join(', ').replace(/\.\s*Research:.*$/, '')) + ')' : ''));
-        }
+        // Current advisees are listed on the page but do not generate News posts
       } else if (sec === 'sec:awards') {
-        var adv = /Advisee/i.test(label), paper = /Paper Awards/i.test(label);
+        var adv = /Advisee/i.test(ctx), paper = /Paper Awards/i.test(ctx);
         if (adv) D.distinctions.push(clean(s));
         if (skipNews || !(adv || paper || lab === 'news')) return;
         t = tailSplit(s); d = override || findDates(t.tail || s)[0];
@@ -213,7 +221,8 @@
     }
     Array.prototype.forEach.call(content.children, function (el) {
       if (el.matches('h2.sec')) { sec = el.id; group = ''; label = ''; return; }
-      if (el.matches('h3')) { group = clean(el.textContent); label = ''; return; }
+      if (el.matches('h3.sub, h3')) { group = clean(el.textContent); label = ''; return; }
+      if (el.matches('h4.subsub, h4')) { label = clean(el.textContent); return; }
       if (el.tagName === 'P' && el.querySelector('u')) {
         var txt = clean(el.querySelector('u').textContent);
         if (el.querySelector('u strong') && !el.querySelector('u em')) { group = txt; label = ''; } else label = txt;
@@ -440,9 +449,9 @@
     window.addEventListener('load', sizeNews);
     // theme (same key as markopoulos.us)
     var tb = $('theme-toggle');
-    function applyTheme(dark) { document.body.classList.toggle('dark', dark); document.documentElement.classList.remove('pre-dark'); tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-pressed', dark); }
+    function applyTheme(dark) { document.body.classList.toggle('dark', dark); document.documentElement.classList.toggle('dark', dark); document.documentElement.classList.remove('pre-dark'); tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-pressed', dark); }
     var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-    applyTheme(saved === 'dark');
+    applyTheme(saved !== 'light'); // default dark; only an explicit "light" choice overrides
     tb.addEventListener('click', function () { var d = !document.body.classList.contains('dark'); applyTheme(d); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {} });
     // mobile nav
     var nt = $('nav-toggle');
