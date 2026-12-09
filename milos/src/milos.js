@@ -162,9 +162,16 @@
         d = override || findDates(dates)[0];
         var head = s.split(/\.\s+Sponsor:/)[0];
         var num = (/\(#(\d+)\)/.exec(head) || [])[1];
+        var gtitle = clean(head.replace(/\s*\(#\d+\)/, ''));
+        var note = '';
+        var nm = /^(.*?)\.\s+((?:Originally|Three renewals)\b.*)$/i.exec(gtitle);
+        if (nm) { gtitle = clean(nm[1]); note = clean(nm[2]).replace(/\.$/, ''); }
         var g = {
-          title: clean(head.replace(/\s*\(#\d+\)/, '').replace(/\.\s+(Originally|Three renewals).*$/, '')), num: num,
-          sponsor: (/Sponsor:\s*(.*?)\.\s+Total:/.exec(s) || [])[1] || '', dates: dates.replace(/\s*[–-]\s*/, ' – '),
+          title: gtitle, num: num, note: note,
+          sponsor: (/Sponsor:\s*(.*?)\.\s+Total:/.exec(s) || [])[1] || '',
+          total: (/Total:\s*([^.]+)/.exec(s) || [])[1] || '',
+          share: (/Own share:\s*([^.]+)/.exec(s) || [])[1] || '',
+          dates: dates.replace(/\s*[–-]\s*/, ' – '),
           role: (/Role:\s*([^.]+)/.exec(s) || [])[1] || '', link: null, y: d ? d.y : 0
         };
         var la = Array.prototype.find.call(li.querySelectorAll('a'), function (x) { return /Project page|Award announcement/i.test(x.textContent); });
@@ -258,7 +265,7 @@
     var cur = function (p) {
       var a = avatar(p);
       var since = p.start ? 'since ' + fmtDate(p.start) : '';
-      return '<article class="card person">' + a.html + '<h4>' + esc(a.full) + '</h4>' +
+      return '<article class="card person">' + a.html + '<h3>' + esc(a.full) + '</h3>' +
         '<div class="deg">' + esc(p.prog) + (p.inst ? ', ' + esc(p.inst) : '') + (since ? ' · ' + since : '') + '</div>' +
         (p.research ? '<div class="res">' + esc(p.research) + '</div>' : '') +
         (p.coadv ? '<div class="deg">Co-advised with ' + esc(p.coadv) + '</div>' : '') +
@@ -269,7 +276,7 @@
     $('people-ms').innerHTML = D.people.ms.map(cur).join('') || '<p class="empty">—</p>';
     $('alumni-phd').innerHTML = D.people.phdAlumni.map(function (p) {
       var a = avatar(p), yr = p.start ? p.start.y : '';
-      return '<div class="card alum">' + a.html.replace('class="avatar"', 'class="avatar" width="56" height="56"') + '<div><h4>' + esc(a.full) + '</h4>' +
+      return '<div class="card alum">' + a.html.replace('class="avatar"', 'class="avatar" width="56" height="56"') + '<div><h3>' + esc(a.full) + '</h3>' +
         '<p class="muted small">' + esc(p.prog) + ', ' + esc(p.inst) + (yr ? ', ' + yr : '') + (p.advised ? ' · advised ' + esc(p.advised) + (p.partial ? ' (partial)' : '') : p.partial ? ' (partial advising)' : '') + (p.coadv ? ' · co-advised with ' + esc(p.coadv) : '') + '</p>' +
         (p.diss ? '<p class="small"><em>' + esc(p.diss) + '</em></p>' : '') +
         p.distinctions.map(function (x) { return '<div class="distinction">★ ' + esc(x.replace(/^Received\s+/i, '')) + '</div>'; }).join('') +
@@ -280,22 +287,32 @@
     $('alumni-ms').innerHTML = ms.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     box.querySelector('summary').textContent = 'M.S. and B.S. alumni (' + ms.length + ')';
   }
+  function startKey(g) {
+    var m = /(\d{1,2})\/((?:19|20)\d{2})/.exec(g.dates || '');
+    if (m) return (+m[2]) * 12 + (+m[1]);
+    return (g.y || 0) * 12;
+  }
+  function projectCard(g, status) {
+    var badge = status + (g.sponsor ? ' · ' + g.sponsor : '');
+    var meta = [];
+    if (g.dates) meta.push('<span>' + esc(fmtRange(g.dates)) + '</span>');
+    if (g.role) meta.push('<span>Role: ' + esc(g.role) + '</span>');
+    if (g.num) meta.push('<span>Award #' + esc(g.num) + '</span>');
+    if (g.total) meta.push('<span>Total: ' + esc(g.total) + '</span>');
+    if (g.share) meta.push('<span>Own share: ' + esc(g.share) + '</span>');
+    return '<article class="card proj"><div class="proj-head">' + sponsorMark(g.sponsor) +
+      '<div class="proj-body"><span class="badge">' + esc(badge) + '</span>' +
+      '<h3>' + esc(g.title) + '</h3>' +
+      (meta.length ? '<div class="meta">' + meta.join('') + '</div>' : '') +
+      (g.note ? '<p class="proj-note">' + esc(g.note) + '</p>' : '') +
+      (g.link ? '<p class="proj-link"><a href="' + esc(g.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(g.link.text) + ' ↗</a></p>' : '') +
+      '</div></div></article>';
+  }
   function renderProjects(D) {
-    $('projects-current').innerHTML = D.grants.current.map(function (g) {
-      return '<article class="card proj"><span class="badge">Active · ' + esc(g.sponsor) + '</span><h3>' + esc(g.title) + '</h3>' +
-        '<div class="meta"><span>' + esc(fmtRange(g.dates)) + '</span><span>Role: ' + esc(g.role) + '</span>' + (g.num ? '<span>Award #' + esc(g.num) + '</span>' : '') + '</div>' +
-        (g.link ? '<p class="small" style="margin:10px 0 0"><a href="' + esc(g.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(g.link.text) + ' ↗</a></p>' : '') + '</article>';
-    }).join('') || '<p class="empty">No active projects listed.</p>';
-    var byYear = {}, yrs = [];
-    D.grants.past.forEach(function (g) { var y = g.y || 0; if (!byYear[y]) { byYear[y] = []; yrs.push(y); } byYear[y].push(g); });
-    yrs.sort(function (a, b) { return b - a; });
-    $('projects-past').innerHTML = yrs.map(function (y) {
-      return '<div class="tl-year"><div class="tl-label">' + (y || '') + '</div><div class="tl-items">' + byYear[y].map(function (g) {
-        return '<article class="tl-item">' + sponsorMark(g.sponsor) + '<div><h4>' + esc(g.title) +
-          (g.link ? ' <a href="' + esc(g.link.href) + '" target="_blank" rel="noopener noreferrer" class="small" aria-label="Project page">↗</a>' : '') + '</h4>' +
-          '<div class="meta"><span class="sp">' + esc(g.sponsor) + '</span><span>' + esc(fmtRange(g.dates)) + '</span>' + (g.role ? '<span>' + esc(g.role) + '</span>' : '') + '</div></div></article>';
-      }).join('') + '</div></div>';
-    }).join('');
+    $('projects-current').innerHTML = D.grants.current.map(function (g) { return projectCard(g, 'Active'); }).join('') || '<p class="empty">No active projects listed.</p>';
+    var past = D.grants.past.slice().sort(function (a, b) { return startKey(b) - startKey(a); });
+    $('projects-past').classList.add('grid', 'g2');
+    $('projects-past').innerHTML = past.map(function (g) { return projectCard(g, 'Past'); }).join('');
     $('sponsor-text').textContent = D.sponsorText;
   }
   function highlightAdvisees(node) {
@@ -349,7 +366,7 @@
     });
   }
   function newsCard(p) {
-    return '<article class="news-item" data-cat="' + esc(p.cat) + '"><div class="news-meta"><time>' + fmtDate(p) + '</time><span class="news-tag">' + esc(p.cat) + '</span></div><div class="news-text">' + p.html + '</div></article>';
+    return '<article class="rec-row news-item" data-cat="' + esc(p.cat) + '"><time class="rec-date">' + fmtDate(p) + '</time><span class="news-tag">' + esc(p.cat) + '</span><div class="news-text">' + p.html + '</div></article>';
   }
   function renderNews(D) {
     var posts = D.news.slice().sort(function (a, b) { return (b.y - a.y) || (b.m - a.m) || (a.order - b.order); });

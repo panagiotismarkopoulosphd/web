@@ -66,11 +66,7 @@
     </div>
     <div class="hero-below">
       <p class="lead">MILOS is a research lab at UT San Antonio, directed by Professor Panagiotis (Panos) Markopoulos, conducting research in artificial intelligence, machine learning, data science, and signal processing, with emphasis on trustworthy intelligence.</p>
-      <ul class="chips" aria-label="Affiliations">
-        <li><a href="https://www.utsa.edu/" target="_blank" rel="noopener">The University of Texas at San Antonio</a></li>
-        <li><a href="https://caicc.utsa.edu/" target="_blank" rel="noopener">College of AI, Cyber and Computing</a></li>
-        <li><a href="https://ai.utsa.edu/" target="_blank" rel="noopener">MATRIX AI Consortium</a></li>
-      </ul>
+      <p class="affiliations" aria-label="Affiliations"><a href="https://www.utsa.edu/" target="_blank" rel="noopener">The University of Texas at San Antonio</a> · <a href="https://caicc.utsa.edu/" target="_blank" rel="noopener">College of AI, Cyber and Computing</a> · <a href="https://ai.utsa.edu/" target="_blank" rel="noopener">MATRIX AI Consortium</a></p>
       <div class="cta">
         <a class="btn btn-primary" href="#publications">Publications</a>
         <a class="btn btn-ghost" href="#join">Join the lab</a>
@@ -80,13 +76,13 @@
 </section>
 <section class="block" id="research">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Research</p><h2>Research areas</h2></div></div>
+    <div class="sec-head"><div><h2>Research areas</h2></div></div>
     <div class="grid g3 areas" id="thrusts">
-      <article class="card thrust lead-area"><span class="num">01</span><h3>Trustworthy AI</h3><p>Reliable and explainable artificial intelligence, with a core focus on learning from limited, high-dimensional, corrupted or imbalanced data. Our methods, including outlier-resistant L1-norm and Lp-norm subspace and tensor analysis, keep models dependable in high-stakes and resource-constrained applications.</p></article>
-      <article class="card thrust"><span class="num">02</span><h3>Federated learning</h3><p>Federated learning with privacy constraints.</p></article>
-      <article class="card thrust"><span class="num">03</span><h3>Adaptive &amp; continual learning</h3><p>Adaptive and continual learning in dynamic environments.</p></article>
-      <article class="card thrust"><span class="num">04</span><h3>Multimodal learning &amp; data fusion</h3><p>Learning across modalities and fusing heterogeneous data.</p></article>
-      <article class="card thrust"><span class="num">05</span><h3>Quantum machine learning</h3><p>Quantum and hybrid quantum-classical methods for machine learning.</p></article>
+      <article class="card thrust lead-area"><h3>Trustworthy AI</h3><p>Reliable and explainable artificial intelligence, with a core focus on learning from limited, high-dimensional, corrupted or imbalanced data. Our methods, including outlier-resistant L1-norm and Lp-norm subspace and tensor analysis, keep models dependable in high-stakes and resource-constrained applications.</p></article>
+      <article class="card thrust"><h3>Federated learning</h3><p>Federated learning with privacy constraints.</p></article>
+      <article class="card thrust"><h3>Adaptive &amp; continual learning</h3><p>Adaptive and continual learning in dynamic environments.</p></article>
+      <article class="card thrust"><h3>Multimodal learning &amp; data fusion</h3><p>Learning across modalities and fusing heterogeneous data.</p></article>
+      <article class="card thrust"><h3>Quantum machine learning</h3><p>Quantum and hybrid quantum-classical methods for machine learning.</p></article>
     </div>
     <h3>Application areas</h3>
     <ul class="apps">
@@ -100,10 +96,10 @@
 
 <section class="block alt" id="projects">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Funding</p><h2>Projects &amp; sponsors</h2></div></div>
+    <div class="sec-head"><div><h2>Projects &amp; sponsors</h2></div></div>
     <div class="grid g2" id="projects-current"></div>
     <h3>Past projects</h3>
-    <div class="timeline" id="projects-past"></div>
+    <div class="grid g2" id="projects-past"></div>
     <h3>Research sponsors</h3>
     <p class="muted small" id="sponsor-text"></p>
     <div class="sponsors" aria-label="Sponsor logos">
@@ -119,11 +115,11 @@
 
 <section class="block" id="people">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Team</p><h2>People</h2></div></div>
+    <div class="sec-head"><div><h2>People</h2></div></div>
     <article class="card pi">
       <img src="assets/people/markopoulos.jpg" alt="Prof. Panagiotis (Panos) Markopoulos" width="400" height="559" loading="lazy">
       <div>
-        <p class="kicker" style="margin-bottom:6px">Lab Director</p>
+        <p class="role-label">Lab Director</p>
         <h3>Panagiotis (Panos) Markopoulos, Ph.D.</h3>
         <p class="role">Associate Professor, Departments of Computer Engineering and Computer Science, College of AI, Cyber and Computing · Thrust Lead for Trustworthy AI, MATRIX AI Consortium</p>
         <p class="bio clamp" id="pi-bio"></p>
@@ -152,7 +148,7 @@
 
 <section class="block alt" id="publications">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Output</p><h2>Publications</h2></div>
+    <div class="sec-head"><div><h2>Publications</h2></div>
       <p class="sec-note" id="pub-summary"></p></div>
     <div class="toolbar" role="group" aria-label="Filter publications">
       <div class="seg" id="pub-type">
@@ -165,7 +161,7 @@
       <label class="chk"><input type="checkbox" id="pub-student"> Student-led only</label>
       <input type="search" id="pub-q" placeholder="Search title, author, venue…" aria-label="Search publications">
     </div>
-    <p class="pub-legend"><mark class="adv" style="background:color-mix(in srgb,var(--c-students) 14%,transparent);border-radius:4px;padding:0 3px">Highlighted</mark> authors are lab advisees (†); ‡ marks the presenter.</p>
+    <p class="pub-legend"><mark class="adv">Highlighted</mark> authors are lab advisees (†); ‡ marks the presenter.</p>
     <div id="pub-list"></div>
     <div class="center"><button type="button" class="btn btn-outline" id="pub-more" hidden>Show all years</button></div>
   </div>
@@ -173,7 +169,7 @@
 
 <section class="block" id="news">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Updates</p><h2>News</h2></div>
+    <div class="sec-head"><div><h2>News</h2></div>
       <p class="sec-note" id="news-note">Papers, grants, student milestones, awards, talks and events.</p></div>
     <div class="news-wrap" id="news-wrap">
       <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Lab news, newest first (scrollable)">
@@ -185,7 +181,7 @@
 
 <section class="block alt" id="teaching">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Courses</p><h2>Teaching</h2></div>
+    <div class="sec-head"><div><h2>Teaching</h2></div>
       <p class="sec-note">Courses taught by Prof. Markopoulos at UT San Antonio.</p></div>
     <div class="grid g3 courses" id="courses"></div>
     <details class="more-list" id="rit-box">
@@ -197,7 +193,7 @@
 
 <section class="block" id="join">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Opportunities</p><h2>Join MILOS</h2></div></div>
+    <div class="sec-head"><div><h2>Join MILOS</h2></div></div>
     <div class="join">
       <div class="card">
         <h3>Prospective students and researchers</h3>
@@ -211,7 +207,7 @@
 
 <section class="block alt" id="facilities">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Workspace</p><h2>Facilities</h2></div></div>
+    <div class="sec-head"><div><h2>Facilities</h2></div></div>
     <div class="facility-lead">
       <figure class="facility-photo">
         <img src="assets/san-pedro-i.jpg" alt="UT San Antonio San Pedro I building along San Pedro Creek, downtown San Antonio" width="1200" height="555">
@@ -225,15 +221,15 @@
       </div>
     </div>
     <div class="facility">
-      <div class="card"><h4>MILOS computing</h4><p>A dedicated NVIDIA DGX A100 (8× A100 40 GB GPUs, 5 petaFLOPS of AI performance; dual AMD Rome 7742, 128 cores), four Lambda Vector workstations (Threadripper Pro 5955WX, dual RTX A6000 48 GB), and six Dell OptiPlex 7000 workstations.</p></div>
-      <div class="card"><h4>MATRIX &amp; UTSA computing</h4><p>As a member of the MATRIX AI Consortium, MILOS has access to MATRIX DGX and Lambda GPU servers, and to UTSA's ARC HPC cluster (169 compute/GPU nodes, 100 Gbps InfiniBand, three DGX A100 systems).</p></div>
+      <div class="card"><h3>MILOS computing</h3><p>A dedicated NVIDIA DGX A100 (8× A100 40 GB GPUs, 5 petaFLOPS of AI performance; dual AMD Rome 7742, 128 cores), four Lambda Vector workstations (Threadripper Pro 5955WX, dual RTX A6000 48 GB), and six Dell OptiPlex 7000 workstations.</p></div>
+      <div class="card"><h3>MATRIX &amp; UTSA computing</h3><p>As a member of the MATRIX AI Consortium, MILOS has access to MATRIX DGX and Lambda GPU servers, and to UTSA's ARC HPC cluster (169 compute/GPU nodes, 100 Gbps InfiniBand, three DGX A100 systems).</p></div>
     </div>
   </div>
 </section>
 
 <section class="block" id="contact">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Find us</p><h2>Contact</h2></div></div>
+    <div class="sec-head"><div><h2>Contact</h2></div></div>
     <div class="contact-grid">
       <div><h4>Lab</h4><p>MILOS Lab, Room 340H<br>San Pedro I (SPI)<br>506 Dolorosa St.<br>San Antonio, TX 78204<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UTSA+San+Pedro+I%2C+506+Dolorosa+St%2C+San+Antonio%2C+TX+78204" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div>
       <div><h4>Director</h4><p>Prof. Panagiotis (Panos) Markopoulos<br>Office: 440B San Pedro II<br><a href="mailto:panagiotis.markopoulos@utsa.edu">panagiotis.markopoulos@utsa.edu</a><br><a href="https://markopoulos.us/" target="_blank" rel="noopener">markopoulos.us</a></p></div>
