@@ -112,12 +112,38 @@
   }
   var MON = function (m) { return MN[+m - 1]; };
   function fmtRange(r) { return clean(r).replace(/(\d{1,2})\/(\d{4})/g, function (_, m, y) { return MON(m) + ' ' + y; }); }
-  var SPONSOR_LOGO = [[/\bNSF\b/, 'nsf'], [/AFOSR/, 'afosr'], [/\bNGA\b/, 'nga'], [/AFRL/, 'afrl'], [/\bNIH\b/, 'nih'], [/\bDoD\b|Department of Defense/, 'dod']];
-  function sponsorMark(sp) {
-    for (var i = 0; i < SPONSOR_LOGO.length; i++) if (SPONSOR_LOGO[i][0].test(sp)) return '<span class="smark"><img src="assets/sponsors/' + SPONSOR_LOGO[i][1] + '.png" alt="" loading="lazy"></span>';
-    var w = clean(sp).split(/\s*[\/,]\s*/)[0], t = w.length > 8 ? w.split(/\s+/).filter(function (x) { return /^[A-Z]/.test(x); }).map(function (x) { return x[0]; }).join('').slice(0, 4) : w;
-    return '<span class="smark txt" aria-hidden="true">' + esc(t) + '</span>';
+  /* Sponsor / partner registry: official names, logo files (assets/sponsors/), group on the Sponsors section */
+  var SPONSORS = [
+    { key: 'nsf', re: /\bNSF\b/, logo: 'nsf.png', name: 'National Science Foundation (NSF)', group: 'fed' },
+    { key: 'afosr', re: /AFOSR/, logo: 'afosr.png', name: 'Air Force Office of Scientific Research (AFOSR)', group: 'fed', detail: function (s) { return s.replace(/^AFOSR,?\s*/, ''); } },
+    { key: 'nga', re: /\bNGA\b/, logo: 'nga.png', name: 'National Geospatial-Intelligence Agency (NGA)', group: 'fed' },
+    { key: 'afrl', re: /AFRL/, logo: 'afrl.png', name: 'Air Force Research Laboratory (AFRL)', group: 'fed' },
+    { key: 'nih', re: /\bNIH\b/, logo: 'nih.png', name: 'National Institutes of Health (NIH)', group: 'fed' },
+    { key: 'dod', re: /\bDoD\b|Department of Defense/, logo: 'dod.png', name: 'U.S. Department of Defense (DoD)', group: 'fed' },
+    { key: 'nystar', re: /NYSTAR|University of Rochester/, logo: 'nystar.svg', name: 'NYSTAR Center of Excellence in Data Science and Artificial Intelligence, University of Rochester', group: 'partner' },
+    { key: 'unthsc', re: /UNTHSC|UNT Health/, logo: 'unthsc.svg', name: 'UNT Health Science Center (UNTHSC)', group: 'partner',
+      detail: function (s) { return s.replace(/^UNTHSC\s*\/?\s*/, '').replace(/^MATRIX$/, 'MATRIX AI Consortium'); } },
+    { key: 'rit', re: /\bRIT\b/, logo: 'rit.svg', name: 'Rochester Institute of Technology (RIT)', group: 'partner',
+      detail: function (s) { return s.replace(/^RIT\s*\/?\s*/, '').replace(/^KGCOE$/, 'Kate Gleason College of Engineering (KGCOE)').replace(/^OVPR$/, 'Office of the Vice President for Research (OVPR)'); } },
+    { key: 'harris', re: /Harris/, logo: 'harris.svg', name: 'Harris Corporation', group: 'partner' }
+  ];
+  function sponsorInfo(sp) { for (var i = 0; i < SPONSORS.length; i++) if (SPONSORS[i].re.test(sp)) return SPONSORS[i]; return null; }
+  function sponsorKey(sp) { var e = sponsorInfo(sp); return e ? e.key : clean(sp); }
+  function sponsorName(sp) {
+    var e = sponsorInfo(sp); if (!e) return clean(sp);
+    var d = e.detail ? clean(e.detail(clean(sp))) : '';
+    return e.name + (d ? ', ' + d : '');
   }
+  function logoCell(file, label, fallback) {
+    if (file) return '<span class="logo-cell" title="' + esc(label) + '"><img src="' + esc(file) + '" alt="" loading="lazy"></span>';
+    var w = clean(fallback || label).split(/\s*[\/,]\s*/)[0], t = w.length > 8 ? w.split(/\s+/).filter(function (x) { return /^[A-Z]/.test(x); }).map(function (x) { return x[0]; }).join('').slice(0, 4) : w;
+    return '<span class="logo-cell txt" title="' + esc(label) + '" aria-hidden="true">' + esc(t) + '</span>';
+  }
+  function sponsorMark(sp) { var e = sponsorInfo(sp); return logoCell(e ? 'assets/sponsors/' + e.logo : '', sponsorName(sp), sp); }
+  var INSTITUTIONS = {
+    utsa: { name: 'UT San Antonio', logo: 'assets/institutions/utsa-crest.svg', full: 'The University of Texas at San Antonio' },
+    rit: { name: 'Rochester Institute of Technology (RIT)', logo: 'assets/institutions/rit-seal.svg', full: 'Rochester Institute of Technology' }
+  };
 
   /* ---------- parse the personal page ---------- */
   function parseCV(doc, base) {
@@ -292,27 +318,71 @@
     if (m) return (+m[2]) * 12 + (+m[1]);
     return (g.y || 0) * 12;
   }
-  function projectCard(g, status) {
-    var badge = status + (g.sponsor ? ' · ' + g.sponsor : '');
-    var meta = [];
+  function startYear(g) { var m = /(?:19|20)\d{2}/.exec(g.dates || ''); return m ? +m[0] : (g.y || 0); }
+  var ps = { status: 'all', sponsor: '', role: '', q: '' }, cs = { inst: 'all', q: '' };
+  function allProjects(D) {
+    D.grants.current.forEach(function (g) { g.status = 'active'; });
+    D.grants.past.forEach(function (g) { g.status = 'past'; });
+    return D.grants.current.concat(D.grants.past);
+  }
+  function projRow(g) {
+    var active = g.status === 'active', meta = [];
     if (g.dates) meta.push('<span>' + esc(fmtRange(g.dates)) + '</span>');
     if (g.role) meta.push('<span>Role: ' + esc(g.role) + '</span>');
     if (g.num) meta.push('<span>Award #' + esc(g.num) + '</span>');
     if (g.total) meta.push('<span>Total: ' + esc(g.total) + '</span>');
     if (g.share) meta.push('<span>Own share: ' + esc(g.share) + '</span>');
-    return '<article class="card proj"><div class="proj-head">' + sponsorMark(g.sponsor) +
-      '<div class="proj-body"><span class="badge">' + esc(badge) + '</span>' +
-      '<h3>' + esc(g.title) + '</h3>' +
-      (meta.length ? '<div class="meta">' + meta.join('') + '</div>' : '') +
-      (g.note ? '<p class="proj-note">' + esc(g.note) + '</p>' : '') +
-      (g.link ? '<p class="proj-link"><a href="' + esc(g.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(g.link.text) + ' ↗</a></p>' : '') +
-      '</div></div></article>';
+    return '<li class="pub logo-row proj-row" data-status="' + g.status + '">' + sponsorMark(g.sponsor) + '<div class="body">' +
+      '<p class="row-title">' + esc(g.title) + ' <span class="status' + (active ? ' on' : '') + '">' + (active ? 'Active' : 'Past') + '</span></p>' +
+      '<p class="row-sub">' + esc(sponsorName(g.sponsor)) + '</p>' +
+      (meta.length ? '<p class="row-meta">' + meta.join('') + '</p>' : '') +
+      (g.note ? '<p class="row-note">' + esc(g.note) + '</p>' : '') +
+      (g.link ? '<p class="row-link"><a href="' + esc(g.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(g.link.text) + ' ↗</a></p>' : '') +
+      '</div></li>';
+  }
+  function fillSelect(sel, items, label) {
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">' + label + '</option>' + items.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>'; }).join('');
+    sel.value = items.some(function (x) { return x[0] === cur; }) ? cur : '';
   }
   function renderProjects(D) {
-    $('projects-current').innerHTML = D.grants.current.map(function (g) { return projectCard(g, 'Active'); }).join('') || '<p class="empty">No active projects listed.</p>';
-    var past = D.grants.past.slice().sort(function (a, b) { return startKey(b) - startKey(a); });
-    $('projects-past').classList.add('grid', 'g2');
-    $('projects-past').innerHTML = past.map(function (g) { return projectCard(g, 'Past'); }).join('');
+    var all = allProjects(D), sp = {}, roles = {};
+    all.forEach(function (g) { var k = sponsorKey(g.sponsor), e = sponsorInfo(g.sponsor); sp[k] = e ? e.name.replace(/\s*\(.*$/, '').replace(/^NYSTAR .*/, 'NYSTAR CoE, Univ. of Rochester') : clean(g.sponsor); if (g.role) roles[g.role] = 1; });
+    fillSelect($('proj-sponsor'), Object.keys(sp).map(function (k) { return [k, sp[k]]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); }), 'All sponsors');
+    fillSelect($('proj-role'), Object.keys(roles).sort().map(function (r) { return [r, r]; }), 'All roles');
+    ps.sponsor = $('proj-sponsor').value; ps.role = $('proj-role').value;
+    var na = D.grants.current.length;
+    $('proj-summary').textContent = all.length + ' projects · ' + na + ' active · ' + (all.length - na) + ' past · past projects grouped by start year';
+    renderProjectList(); renderSponsors(D);
+  }
+  function renderProjectList() {
+    var D = DATA, q = ps.q.toLowerCase();
+    var list = allProjects(D).filter(function (g) {
+      if (ps.status !== 'all' && g.status !== ps.status) return false;
+      if (ps.sponsor && sponsorKey(g.sponsor) !== ps.sponsor) return false;
+      if (ps.role && g.role !== ps.role) return false;
+      return !q || [g.title, sponsorName(g.sponsor), g.role, g.num, g.total, g.note, g.dates].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    list.sort(function (a, b) { return startKey(b) - startKey(a); });
+    var html = '', act = list.filter(function (g) { return g.status === 'active'; }), past = list.filter(function (g) { return g.status !== 'active'; });
+    function group(label, items) { return '<div class="pub-year">' + label + ' <span class="n">' + items.length + '</span></div><ol class="pubs">' + items.map(projRow).join('') + '</ol>'; }
+    if (act.length) html += group('Active', act);
+    var yrs = Array.from(new Set(past.map(startYear))).sort(function (a, b) { return b - a; });
+    yrs.forEach(function (y) { html += group(y || 'Undated', past.filter(function (g) { return startYear(g) === y; })); });
+    $('proj-list').innerHTML = html || '<p class="empty">No projects match these filters.</p>';
+    fixLinks();
+  }
+  function renderSponsors(D) {
+    var counts = {}, extra = {};
+    allProjects(D).forEach(function (g) { var k = sponsorKey(g.sponsor); counts[k] = (counts[k] || 0) + 1; if (!sponsorInfo(g.sponsor)) extra[k] = { key: k, name: clean(g.sponsor), group: 'partner' }; });
+    function tile(e) {
+      var n = counts[e.key];
+      return '<div class="card sp-tile">' + logoCell(e.logo ? 'assets/sponsors/' + e.logo : '', e.name, e.name) + '<div><p class="sp-name">' + esc(e.name) + '</p>' +
+        (n ? '<p class="sp-count">' + n + ' project' + (n === 1 ? '' : 's') + '</p>' : '') + '</div></div>';
+    }
+    var reg = SPONSORS.concat(Object.keys(extra).map(function (k) { return extra[k]; }));
+    $('sponsors-federal').innerHTML = reg.filter(function (e) { return e.group === 'fed'; }).map(tile).join('');
+    $('sponsors-partners').innerHTML = reg.filter(function (e) { return e.group === 'partner'; }).map(tile).join('');
     $('sponsor-text').textContent = D.sponsorText;
   }
   function highlightAdvisees(node) {
@@ -401,21 +471,35 @@
     var i = html.search(/\s*He is an? IEEE Senior Member/);
     return i > 0 ? html.slice(0, i) : html;
   }
-  function renderTeaching(D) {
-    var us = D.courses.filter(function (c) { return c.group === 'utsa'; }), rit = D.courses.filter(function (c) { return c.group === 'rit'; });
-    $('courses').innerHTML = us.map(function (c) {
-      var info = COURSE_INFO.filter(function (x) { return x[0].test(c.title); })[0] || [];
-      var terms = c.terms ? '<p class="c-terms"><b>Taught</b> ' + esc(c.terms) + '</p>' : '';
-      return '<article class="card course"><div class="c-codes">' + esc(c.codes) + '</div><h3>' + esc(c.title) + '</h3>' +
-        (c.level ? '<div class="c-level">' + esc(c.level) + '</div>' : '') +
-        (info[1] ? '<p class="c-desc">' + esc(info[1]) + '</p>' : '') +
-        '<div class="c-foot">' + terms + (c.rating ? '<p class="c-terms"><b>Student rating</b> ' + esc(c.rating) + ' (course / instructor, out of 5)</p>' : '') + '</div></article>';
-    }).join('');
-    $('rit-box').hidden = !rit.length;
-    $('courses-rit').innerHTML = rit.map(function (c) {
-      return '<li><span class="r-title">' + esc(c.title) + '</span> <span class="muted">' + esc(c.codes) + (c.level ? ' · ' + esc(c.level) : '') + (c.terms ? ' · ' + esc(c.terms) : '') + '</span></li>';
-    }).join('');
+  function courseInfo(c) { return (COURSE_INFO.filter(function (x) { return x[0].test(c.title); })[0] || [])[1] || ''; }
+  function courseRow(c) {
+    var inst = INSTITUTIONS[c.group] || INSTITUTIONS.utsa, desc = courseInfo(c), foot = [];
+    if (c.terms) foot.push('<span><b>Taught</b> ' + esc(c.terms) + '</span>');
+    if (c.rating) foot.push('<span><b>Student rating</b> ' + esc(c.rating) + (/\//.test(c.rating) ? ' (course / instructor, out of 5)' : ' (out of 5)') + '</span>');
+    return '<li class="pub logo-row course-row">' + logoCell(inst.logo, inst.full, inst.name) + '<div class="body">' +
+      (c.codes ? '<p class="c-codes">' + esc(c.codes) + '</p>' : '') +
+      '<p class="row-title">' + esc(c.title) + '</p>' +
+      (c.level ? '<p class="row-sub">' + esc(c.level) + '</p>' : '') +
+      (desc ? '<p class="c-desc">' + esc(desc) + '</p>' : '') +
+      (foot.length ? '<p class="row-meta">' + foot.join('') + '</p>' : '') + '</div></li>';
   }
+  function renderCourses() {
+    var D = DATA, q = cs.q.toLowerCase(), html = '';
+    var list = D.courses.filter(function (c) {
+      return (cs.inst === 'all' || c.group === cs.inst) && (!q || [c.title, c.codes, c.level, courseInfo(c)].join(' ').toLowerCase().indexOf(q) >= 0);
+    });
+    ['utsa', 'rit'].forEach(function (g) {
+      var items = list.filter(function (c) { return c.group === g; });
+      if (items.length) html += '<div class="pub-year">' + esc(INSTITUTIONS[g].name) + ' <span class="n">' + items.length + '</span></div><ol class="pubs">' + items.map(courseRow).join('') + '</ol>';
+    });
+    $('course-list').innerHTML = html || '<p class="empty">No courses match this search.</p>';
+    var counts = { all: D.courses.length, utsa: 0, rit: 0 };
+    D.courses.forEach(function (c) { counts[c.group] = (counts[c.group] || 0) + 1; });
+    $('course-inst').querySelectorAll('button').forEach(function (b) {
+      var k = b.getAttribute('data-inst'); b.innerHTML = b.textContent.replace(/\s*\d+$/, '') + '<span class="n">' + (counts[k] || 0) + '</span>';
+    });
+  }
+  function renderTeaching(D) { renderCourses(); }
   function renderStats(D) {
     if (D.bio) $('pi-bio').innerHTML = shortBio(D.bio);
     renderTeaching(D);
@@ -460,6 +544,22 @@
     $('pub-student').addEventListener('change', function () { state.student = this.checked; renderPubs(); });
     $('pub-q').addEventListener('input', function () { state.q = this.value.trim(); renderPubs(); });
     $('pub-more').addEventListener('click', function () { state.all = true; renderPubs(); });
+    $('proj-status').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      ps.status = b.getAttribute('data-status');
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      renderProjectList();
+    });
+    $('proj-sponsor').addEventListener('change', function () { ps.sponsor = this.value; renderProjectList(); });
+    $('proj-role').addEventListener('change', function () { ps.role = this.value; renderProjectList(); });
+    $('proj-q').addEventListener('input', function () { ps.q = this.value.trim(); renderProjectList(); });
+    $('course-inst').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      cs.inst = b.getAttribute('data-inst');
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      renderCourses();
+    });
+    $('course-q').addEventListener('input', function () { cs.q = this.value.trim(); renderCourses(); });
     $('news-scroll').addEventListener('scroll', updateFade, { passive: true });
     window.addEventListener('resize', sizeNews);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeNews);
@@ -475,7 +575,7 @@
     nt.addEventListener('click', function () { var o = document.body.classList.toggle('nav-open'); nt.setAttribute('aria-expanded', o); });
     document.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('nav-open'); nt.setAttribute('aria-expanded', false); }); });
     // scrollspy
-    var links = {}; document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var links = {}; document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) {

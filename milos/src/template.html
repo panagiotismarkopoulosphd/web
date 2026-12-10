@@ -39,14 +39,15 @@
     <a class="brand" href="#top" aria-label="MILOS Lab home"><img src="assets/milos-logo.png" alt="" width="36" height="36"><span>MILOS<small>UT San Antonio</small></span></a>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#people">People</a>
-      <a href="#publications">Publications</a>
       <a href="#news">News</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#join">Join us</a>
+      <a href="#people">People</a>
+      <a href="#projects">Projects</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Courses</a>
       <a href="#facilities">Facilities</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#contact">Join us</a>
     </nav>
     <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">🌙</button>
     <button type="button" class="icon-btn" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
@@ -69,7 +70,7 @@
       <p class="affiliations" aria-label="Affiliations"><a href="https://www.utsa.edu/" target="_blank" rel="noopener">The University of Texas at San Antonio</a> · <a href="https://caicc.utsa.edu/" target="_blank" rel="noopener">College of AI, Cyber and Computing</a> · <a href="https://ai.utsa.edu/" target="_blank" rel="noopener">MATRIX AI Consortium</a></p>
       <div class="cta">
         <a class="btn btn-primary" href="#publications">Publications</a>
-        <a class="btn btn-ghost" href="#join">Join the lab</a>
+        <a class="btn btn-ghost" href="#contact">Join the lab</a>
       </div>
     </div>
   </div>
@@ -94,21 +95,14 @@
   </div>
 </section>
 
-<section class="block alt" id="projects">
+<section class="block alt" id="news">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Projects &amp; sponsors</h2></div></div>
-    <div class="grid g2" id="projects-current"></div>
-    <h3>Past projects</h3>
-    <div class="grid g2" id="projects-past"></div>
-    <h3>Research sponsors</h3>
-    <p class="muted small" id="sponsor-text"></p>
-    <div class="sponsors" aria-label="Sponsor logos">
-      <img src="assets/sponsors/nsf.png" alt="National Science Foundation (NSF)" title="National Science Foundation" loading="lazy">
-      <img src="assets/sponsors/afosr.png" alt="Air Force Office of Scientific Research (AFOSR)" title="Air Force Office of Scientific Research" loading="lazy">
-      <img src="assets/sponsors/nga.png" alt="National Geospatial-Intelligence Agency (NGA)" title="National Geospatial-Intelligence Agency" loading="lazy">
-      <img src="assets/sponsors/afrl.png" alt="Air Force Research Laboratory (AFRL)" title="Air Force Research Laboratory" loading="lazy">
-      <img src="assets/sponsors/dod.png" alt="U.S. Department of Defense" title="U.S. Department of Defense" loading="lazy">
-      <img src="assets/sponsors/nih.png" alt="National Institutes of Health (NIH)" title="National Institutes of Health" loading="lazy">
+    <div class="sec-head"><div><h2>News</h2></div>
+      <p class="sec-note" id="news-note">Papers, grants, student milestones, awards, talks and events.</p></div>
+    <div class="news-wrap" id="news-wrap">
+      <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Lab news, newest first (scrollable)">
+        <div class="news-grid" id="news-grid"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -146,6 +140,35 @@
   </div>
 </section>
 
+<section class="block alt" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Projects</h2></div>
+      <p class="sec-note" id="proj-summary"></p></div>
+    <div class="toolbar" role="group" aria-label="Filter projects">
+      <div class="seg" id="proj-status">
+        <button type="button" data-status="all" aria-pressed="true">All</button>
+        <button type="button" data-status="active" aria-pressed="false">Active</button>
+        <button type="button" data-status="past" aria-pressed="false">Past</button>
+      </div>
+      <select id="proj-sponsor" aria-label="Filter by sponsor"><option value="">All sponsors</option></select>
+      <select id="proj-role" aria-label="Filter by role"><option value="">All roles</option></select>
+      <input type="search" id="proj-q" placeholder="Search title, sponsor, award #…" aria-label="Search projects">
+    </div>
+    <div id="proj-list"></div>
+  </div>
+</section>
+
+<section class="block" id="sponsors">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Sponsors &amp; collaborators</h2></div></div>
+    <p class="muted small" id="sponsor-text"></p>
+    <h3>Research sponsors</h3>
+    <div class="sponsor-grid" id="sponsors-federal"></div>
+    <h3>State, industry and university partners</h3>
+    <div class="sponsor-grid" id="sponsors-partners"></div>
+  </div>
+</section>
+
 <section class="block alt" id="publications">
   <div class="wrap">
     <div class="sec-head"><div><h2>Publications</h2></div>
@@ -167,41 +190,19 @@
   </div>
 </section>
 
-<section class="block" id="news">
+<section class="block" id="teaching">
   <div class="wrap">
-    <div class="sec-head"><div><h2>News</h2></div>
-      <p class="sec-note" id="news-note">Papers, grants, student milestones, awards, talks and events.</p></div>
-    <div class="news-wrap" id="news-wrap">
-      <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Lab news, newest first (scrollable)">
-        <div class="news-grid" id="news-grid"></div>
+    <div class="sec-head"><div><h2>Courses</h2></div>
+      <p class="sec-note">Teaching: courses taught by Prof. Markopoulos at UT San Antonio and, earlier, at Rochester Institute of Technology.</p></div>
+    <div class="toolbar" role="group" aria-label="Filter courses">
+      <div class="seg" id="course-inst">
+        <button type="button" data-inst="all" aria-pressed="true">All</button>
+        <button type="button" data-inst="utsa" aria-pressed="false">UT San Antonio</button>
+        <button type="button" data-inst="rit" aria-pressed="false">RIT</button>
       </div>
+      <input type="search" id="course-q" placeholder="Search course title or code…" aria-label="Search courses">
     </div>
-  </div>
-</section>
-
-<section class="block alt" id="teaching">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>Teaching</h2></div>
-      <p class="sec-note">Courses taught by Prof. Markopoulos at UT San Antonio.</p></div>
-    <div class="grid g3 courses" id="courses"></div>
-    <details class="more-list" id="rit-box">
-      <summary>Earlier courses at Rochester Institute of Technology</summary>
-      <ul class="rit-list" id="courses-rit"></ul>
-    </details>
-  </div>
-</section>
-
-<section class="block" id="join">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>Join MILOS</h2></div></div>
-    <div class="join">
-      <div class="card">
-        <h3>Prospective students and researchers</h3>
-        <p>Our lab is always looking for talented and motivated researchers. If you are passionate about machine learning research, please contact Professor Panagiotis Markopoulos at <a href="mailto:panagiotis.markopoulos@utsa.edu">panagiotis.markopoulos@utsa.edu</a>.</p>
-        <p class="muted small">Graduate research assistant (GRA) appointments will be considered subject to funding availability.</p>
-        <p><a class="btn btn-primary" href="mailto:panagiotis.markopoulos@utsa.edu?subject=Joining%20MILOS">Email Prof. Markopoulos</a></p>
-      </div>
-    </div>
+    <div id="course-list"></div>
   </div>
 </section>
 
@@ -230,6 +231,7 @@
 <section class="block" id="contact">
   <div class="wrap">
     <div class="sec-head"><div><h2>Contact</h2></div></div>
+    <p class="join-note"><strong>Prospective students and researchers:</strong> MILOS is always looking for talented, motivated researchers who are passionate about machine learning. Please email Prof. Markopoulos at <a href="mailto:panagiotis.markopoulos@utsa.edu?subject=Joining%20MILOS">panagiotis.markopoulos@utsa.edu</a>; graduate research assistant (GRA) appointments are subject to funding availability.</p>
     <div class="contact-grid">
       <div><h4>Lab</h4><p>MILOS Lab, Room 340H<br>San Pedro I (SPI)<br>506 Dolorosa St.<br>San Antonio, TX 78204<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UTSA+San+Pedro+I%2C+506+Dolorosa+St%2C+San+Antonio%2C+TX+78204" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div>
       <div><h4>Director</h4><p>Prof. Panagiotis (Panos) Markopoulos<br>Office: 440B San Pedro II<br><a href="mailto:panagiotis.markopoulos@utsa.edu">panagiotis.markopoulos@utsa.edu</a><br><a href="https://markopoulos.us/" target="_blank" rel="noopener">markopoulos.us</a></p></div>

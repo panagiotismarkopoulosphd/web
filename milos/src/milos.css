@@ -80,19 +80,8 @@ h3{font-family:var(--serif);color:var(--heading);font-size:21px;line-height:1.35
 .apps li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
 .apps b{color:var(--heading)}
 
-/* projects */
-.proj h3{margin:8px 0 10px;font-size:21px;line-height:1.35}
-.proj-head{display:grid;grid-template-columns:66px 1fr;gap:16px;align-items:start}
-.proj-body{min-width:0}
-.proj-note{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--text)}
-.proj-link{margin:10px 0 0}
 
-.badge{display:inline-block;font:600 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--muted)}
-.meta{font:13.5px/1.55 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
-.sponsors{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;margin:8px 0 0}
-.sponsors img{height:80px;width:auto;filter:saturate(.95)}
 body.dark .brand img,html.pre-dark .brand img{background:#fff;border-radius:50%;padding:2px}
-body.dark .sponsors img{background:#fff;border-radius:10px;padding:6px}
 
 /* people */
 .pi{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
@@ -170,9 +159,6 @@ body.dark mark.adv,html.pre-dark mark.adv{background:color-mix(in srgb,#b4c9f0 1
 .news-year .n{font-weight:500;color:var(--muted);font-size:12.5px}
 
 /* join + contact */
-.join{display:grid;grid-template-columns:1fr;gap:24px}
-.join .card{max-width:760px}
-.join .card h3{margin-top:0}
 
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .contact-grid h4{font:700 13px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
@@ -207,27 +193,37 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
 .areas .lead-area{grid-column:span 2}
 .areas .lead-area p{font-size:16px;color:var(--text)}
 
-.smark{width:66px;height:66px;border-radius:12px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;flex:none}
-.smark img{max-width:50px;max-height:50px;width:auto;height:auto;object-fit:contain}
-.smark.txt{background:var(--chip);font:700 10.5px/1.2 var(--sans);color:var(--heading);letter-spacing:0;text-align:center;padding:4px}
 
 /* teaching */
-.courses{align-items:stretch}
-.course{display:flex;flex-direction:column;gap:8px;height:100%}
-.course h3{margin:0;font-size:21px;line-height:1.35}
-.course .c-desc{margin:0;font-size:15px;line-height:1.6;min-height:4.8em}
-.c-codes{font:700 12.5px/1.5 var(--sans);letter-spacing:.05em;color:var(--muted)}
-.c-level{font:13.5px/1.5 var(--sans);color:var(--muted)}
-.c-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);min-height:7.1em}
-.c-foot .c-terms{font:13px/1.6 var(--sans);color:var(--muted);margin:2px 0}
-.c-foot b{color:var(--heading);font-weight:600;margin-right:4px}
-.rit-list{list-style:none;padding:0;margin:12px 0 0;font-size:15px;line-height:1.6}
-.rit-list li{padding:8px 0;border-bottom:1px dashed var(--border)}
-.rit-list .r-title{font-weight:600;color:var(--heading)}
-.rit-list .muted{font:13.5px/1.6 var(--sans)}
+
+/* ---------- list rows with a logo on the left (projects, courses): same system as publications ---------- */
+.logo-row{grid-template-columns:116px 1fr;align-items:start}
+.logo-cell{display:grid;place-items:center;width:108px;height:62px;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.logo-cell img{max-width:92px;max-height:48px;width:auto;height:auto;object-fit:contain}
+.logo-cell.txt{background:var(--chip);font:700 11px/1.2 var(--sans);color:var(--heading);text-align:center}
+.logo-row .row-title{font:600 17px/1.4 var(--serif);color:var(--heading);margin:0}
+.logo-row .row-sub{font:14px/1.5 var(--sans);color:var(--text);margin:2px 0 0}
+.logo-row .row-meta{font:13.5px/1.6 var(--sans);color:var(--muted);margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px}
+.logo-row .row-meta b{color:var(--heading);font-weight:600}
+.logo-row .row-note{font:14px/1.55 var(--sans);color:var(--text);margin:6px 0 0}
+.logo-row .row-link{font:14px/1.5 var(--sans);margin:6px 0 0}
+.status{display:inline-block;vertical-align:2px;margin-left:6px;font:600 10.5px/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:0 7px;border-radius:4px;border:1px solid var(--border);color:var(--muted)}
+.status.on{color:var(--heading);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.c-codes{font:700 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--muted);margin:0 0 1px}
+.logo-row .c-desc{font-size:15px;line-height:1.6;margin:6px 0 0;max-width:29em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.toolbar select{max-width:100%}
+/* sponsors & collaborators */
+.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px}
+.sp-tile{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;padding:14px 16px}
+.sp-tile .sp-name{font:600 15px/1.4 var(--sans);color:var(--heading);margin:0}
+.sp-tile .sp-count{font:13px/1.5 var(--sans);color:var(--muted);margin:2px 0 0}
+.nav-links a.nav-cta{background:var(--accent);color:var(--bg);font-weight:600;margin-left:6px}
+.nav-links a.nav-cta:hover{background:var(--accent);filter:brightness(1.12);text-decoration:none}
+.join-note{max-width:760px;margin:0 0 22px;font-size:16.5px;line-height:1.65}
 
 /* ---------- responsive ---------- */
 @media (max-width:1040px){
+  .sponsor-grid{grid-template-columns:repeat(2,1fr)}
   .areas .lead-area{grid-column:1/-1}
   .g3{grid-template-columns:repeat(2,1fr)}
   .facility{grid-template-columns:1fr 1fr}
@@ -236,6 +232,7 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   #nav-toggle{display:inline-block}
   .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 16px 14px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.12)}
   body.nav-open .nav-links{display:flex}
+  .nav-links a.nav-cta{margin:8px 0 0;text-align:center}
   .nav-links a{padding:11px 12px;font-size:16px}
 }
 @media (max-width:900px){
@@ -247,7 +244,7 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   .facility-photo img{grid-column:1;grid-row:1;max-height:320px}
   .facility-photo figcaption{grid-column:1;grid-row:2}
   .facility-loc{grid-column:1;grid-row:3}
-  .join,.contact-grid,.alumni{grid-template-columns:1fr}
+  .contact-grid,.alumni{grid-template-columns:1fr}
   .pi{grid-template-columns:1fr}
   .pi img{width:160px}
 }
@@ -262,7 +259,6 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   .facility-photo img{grid-column:1;grid-row:1}
   .facility-photo figcaption{grid-column:1;grid-row:2}
   .facility-loc{grid-column:1;grid-row:3}
-  .smark{width:56px;height:56px}
   .news-item{grid-template-columns:5.6rem 1fr}
   .news-item .news-tag{grid-column:2;justify-self:start}
   .news-item .news-text{grid-column:1 / -1}
@@ -275,6 +271,10 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   .news-scroll{overscroll-behavior:auto}
   .pub{grid-template-columns:1fr;gap:6px}
   .pub .kind{justify-self:start}
+  .logo-row{grid-template-columns:1fr}
+  .sponsor-grid{grid-template-columns:1fr}
+  .sp-tile{grid-template-columns:96px 1fr}
+  .logo-cell{width:96px;height:56px}
       .ms-list{columns:1}
   .people-grid{grid-template-columns:1fr !important}
   .person{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:start}
