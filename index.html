@@ -282,27 +282,37 @@ html.dark .cv-table small , body.dark .cv-table small { color:#aaa; }
 @media screen {
   /* Smooth scroll */
   html { scroll-behavior: smooth; }
-  /* Back-to-top button */
+  /* Back-to-top button: floating pill, centered at the bottom of the viewport */
   #back-top {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--accent);
-    color: white;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 12px);
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 22px;
+    border: 2px solid #fff;
+    background: #022b6d;
+    color: #fff;
     cursor: pointer;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    gap: 8px;
+    font: 600 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
     z-index: 90;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s, visibility .18s;
   }
-  #back-top.visible { display: flex; }
-  #back-top:hover { background: var(--link); }
+  #back-top .arrow { font-size: 18px; line-height: 1; }
+  #back-top.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+  html.dark #back-top, body.dark #back-top { background: #dbe7ff; color: #0a1f44; border-color: #0a1f44; }
+  #back-top:hover { filter: brightness(1.12); }
+  #back-top:focus-visible, #news-top:focus-visible { outline: 3px solid #f2b84b; outline-offset: 2px; }
+  body.news-open #back-top { display: none; }
   /* Slightly better list readability */
   ol, ul { padding-left: 1.4em; }
   /* Active menu styles live in the modern-nav block below */
@@ -459,6 +469,22 @@ html.dark .news-item:has(.news-tag[data-cat="Outreach"]) , body.dark .news-item:
 html.dark .news-item:has(.news-tag[data-cat="Editorial"]) , body.dark .news-item:has(.news-tag[data-cat="Editorial"]) { background:#a9b6c226; }
 html.dark .news-item:has(.news-tag[data-cat="Service"]) , body.dark .news-item:has(.news-tag[data-cat="Service"]) { background:#a9b6c226; }
 html.dark .news-item:has(.news-tag[data-cat="News"]) , body.dark .news-item:has(.news-tag[data-cat="News"]) { background:#a9b6c226; }
+/* Header block (photo + name/title); stacks and centers on phones */
+.cv-head { display:flex; align-items:flex-start; gap:24px; margin-bottom:1.5em; }
+.cv-photo { width:130px; height:auto; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,0.12); flex-shrink:0; }
+.cv-head-text { min-width:0; }
+@media screen and (max-width: 680px) {
+  .cv-head { flex-direction:column; align-items:center; text-align:center; gap:14px; }
+  .cv-photo { width:min(160px, 46vw); }
+  h1#toptitle { margin-bottom:0.3em; }
+  #toptitle::after { margin-left:auto; margin-right:auto; }
+}
+/* News panel: its own back-to-top, inside the panel */
+.news-top { position:absolute; right:18px; bottom:14px; z-index:3; border:2px solid #fff; background:#022b6d; color:#fff; border-radius:16px; padding:6px 12px; font:600 13px/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.25); }
+.news-top[hidden] { display:none; }
+.news-top:hover { filter:brightness(1.12); }
+html.dark .news-top, body.dark .news-top { background:#dbe7ff; color:#0a1f44; border-color:#0a1f44; }
+@media print { .news-top, #back-top { display:none !important; } }
 .news-close { display:none; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:4px; cursor:pointer; font-size:16px; line-height:1; padding:3px 8px; flex-shrink:0; }
 .news-empty { color:var(--muted); }
 @media (max-width: 1199px) {
@@ -592,9 +618,9 @@ details.alumni-ms > ul { margin-top: 0.7em; }
   </div>
 </nav>
   <div id="layout-content" role="main" tabindex="-1">
-<div style="display:flex; align-items:flex-start; gap:24px; margin-bottom:1.5em;">
-<img src="./markopoulos-400.jpg" alt="Dr. Panagiotis Markopoulos" width="130" height="182" style="width:130px; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,0.12); flex-shrink:0;">
-<div>
+<div class="cv-head">
+<img class="cv-photo" src="./markopoulos-400.jpg" alt="Dr. Panagiotis Markopoulos" width="130" height="182">
+<div class="cv-head-text">
 <h1 id="toptitle">
   <span><strong>Panagiotis Markopoulos, Ph.D.</strong></span>
 </h1>
@@ -1721,7 +1747,7 @@ Approximately <strong>$6.1M</strong> in total external funding as PI/Co-PI/SP. P
 <li><p>Dynamic and Robust L1-Norm Analysis of Tensor Data. Originally at RIT; $195,401 transferred to UTSA (12/2022 – 5/2024). Sponsor: AFOSR, Young Investigator Award. Total: $348,460. Own share: $348,460 (100%). Dates: 1/2020 – 5/2024. Role: Sole PI.<br><a href="https://www.afrl.af.mil/News/Article/2328824/afosr-awards-grants-to-42-scientists-engineers-through-young-investigator-resea/" target="_blank" rel="noopener noreferrer">Award announcement</a></p></li>
 <li><p>Target Detection/Tracking and Activity Recognition from Multimodal Data. Three renewals; $10,000 transferred to UTSA (9/2023 – May 2024). Sponsor: NGA. Total: $858,534. Own share: $343,414 (40%). Dates: 9/2019 – 9/2024. Role: Co-PI.</p></li>
 <li><p>CDS&E: L1-Norm-Based Reliable Multi-Modal Data Analysis (#1808582). Sponsor: NSF. Total: $323,973. Own share: $194,384 (60%). Dates: 9/2018 – 2023. Role: PI.</p></li>
-<li><p>Efficient Radar Imaging and Machine Learning for Concealed Object Detection. Sponsor: University of Rochester, College of Engineering. Total: $58,079. Own share: $58,079 (100%). Dates: 10/2021 – 6/2022. Role: Sole PI.</p></li>
+<li><p>Efficient Radar Imaging and Machine Learning for Concealed Object Detection. Sponsor: NYSTAR Center of Excellence in Data Science and Artificial Intelligence, University of Rochester. Total: $58,079. Own share: $58,079 (100%). Dates: 10/2021 – 6/2022. Role: Sole PI.</p></li>
 <li><p>Continual and Incremental Learning with Tensor-Factorized Neural Networks. Sponsor: AFRL. Total: $30,286. Own share: $30,286 (100%). Dates: 9/2021 – 12/2021. Role: Sole PI.</p></li>
 <li><p>Data-Driven Adaptive Learning for Video Analytics. Sponsor: AFRL. Total: $352,152. Own share: $142,000 (40%). Dates: 2/2018 – 2/2021. Role: Co-PI.</p></li>
 <li><p>Efficient Methods for Dynamic and Robust Analysis of Tensors. Sponsor: AFRL. Total: $9,999. Own share: $9,999 (100%). Dates: 11/2020 – 12/2020. Role: Sole PI.</p></li>
@@ -2080,6 +2106,7 @@ Opportunities (ECCO),” 2017 – 2020</p></li>
     <button type="button" id="news-close" class="news-close" aria-label="Close news">×</button>
     </div>
     <div id="news-years"></div>
+    <button type="button" id="news-top" class="news-top" aria-label="Back to top of News" hidden><span aria-hidden="true">↑</span> Top</button>
     <!-- Manual news items (optional). Example:
          <li data-date="2026-12" data-news="News">Gave a keynote at …</li> -->
     <ul id="news-manual" hidden>
@@ -2245,13 +2272,20 @@ https://scholar.google.com/citations?user=8NPXGZkAAAAJ
 }
 </script>
 
-<button id="back-top" title="Back to top" aria-label="Back to top">↑</button>
+<button id="back-top" type="button" title="Back to top" aria-label="Back to top"><span class="arrow" aria-hidden="true">↑</span><span>Back to top</span></button>
 <script>
 const backTop = document.getElementById('back-top');
 window.addEventListener('scroll', () => {
   backTop.classList.toggle('visible', window.scrollY > 400);
 });
 backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+const newsTop = document.getElementById('news-top'), newsScroll = document.getElementById('news-years');
+if (newsTop && newsScroll) {
+  const syncNewsTop = () => { newsTop.hidden = newsScroll.scrollTop < 240; };
+  newsScroll.addEventListener('scroll', syncNewsTop, {passive:true});
+  newsTop.addEventListener('click', () => newsScroll.scrollTo({top:0, behavior:'smooth'}));
+  syncNewsTop();
+}
 
 // Highlight current section in menu
 const sections = document.querySelectorAll('h2.sec[id^="sec:"]');
