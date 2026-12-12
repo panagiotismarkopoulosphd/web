@@ -42,7 +42,6 @@
       <a href="#news">News</a>
       <a href="#people">People</a>
       <a href="#projects">Projects</a>
-      <a href="#sponsors">Sponsors</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Courses</a>
       <a href="#facilities">Facilities</a>
@@ -154,22 +153,13 @@
       <select id="proj-role" aria-label="Filter by role"><option value="">All roles</option></select>
       <input type="search" id="proj-q" placeholder="Search title, sponsor, award #…" aria-label="Search projects">
     </div>
-    <div id="proj-list"></div>
+    <div class="scroll-wrap" id="proj-list-wrap">
+      <div class="scroll-box" id="proj-list" tabindex="0" role="region" aria-label="Projects, newest first (scrollable)"></div>
+    </div>
   </div>
 </section>
 
-<section class="block" id="sponsors">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>Sponsors &amp; collaborators</h2></div></div>
-    <p class="muted small" id="sponsor-text"></p>
-    <h3>Research sponsors</h3>
-    <div class="sponsor-grid" id="sponsors-federal"></div>
-    <h3>State, industry and university partners</h3>
-    <div class="sponsor-grid" id="sponsors-partners"></div>
-  </div>
-</section>
-
-<section class="block alt" id="publications">
+<section class="block" id="publications">
   <div class="wrap">
     <div class="sec-head"><div><h2>Publications</h2></div>
       <p class="sec-note" id="pub-summary"></p></div>
@@ -185,12 +175,13 @@
       <input type="search" id="pub-q" placeholder="Search title, author, venue…" aria-label="Search publications">
     </div>
     <p class="pub-legend"><mark class="adv">Highlighted</mark> authors are lab advisees (†); ‡ marks the presenter.</p>
-    <div id="pub-list"></div>
-    <div class="center"><button type="button" class="btn btn-outline" id="pub-more" hidden>Show all years</button></div>
+    <div class="scroll-wrap" id="pub-wrap">
+      <div class="scroll-box" id="pub-list" tabindex="0" role="region" aria-label="Publications, newest first (scrollable)"></div>
+    </div>
   </div>
 </section>
 
-<section class="block" id="teaching">
+<section class="block alt" id="teaching">
   <div class="wrap">
     <div class="sec-head"><div><h2>Courses</h2></div>
       <p class="sec-note">Teaching: courses taught by Prof. Markopoulos at UT San Antonio and, earlier, at Rochester Institute of Technology.</p></div>
@@ -202,11 +193,13 @@
       </div>
       <input type="search" id="course-q" placeholder="Search course title or code…" aria-label="Search courses">
     </div>
-    <div id="course-list"></div>
+    <div class="scroll-wrap" id="course-list-wrap">
+      <div class="scroll-box" id="course-list" tabindex="0" role="region" aria-label="Courses, newest first (scrollable)"></div>
+    </div>
   </div>
 </section>
 
-<section class="block alt" id="facilities">
+<section class="block" id="facilities">
   <div class="wrap">
     <div class="sec-head"><div><h2>Facilities</h2></div></div>
     <div class="facility-lead">
@@ -228,7 +221,7 @@
   </div>
 </section>
 
-<section class="block" id="contact">
+<section class="block alt" id="contact">
   <div class="wrap">
     <div class="sec-head"><div><h2>Contact</h2></div></div>
     <p class="join-note"><strong>Prospective students and researchers:</strong> MILOS is always looking for talented, motivated researchers who are passionate about machine learning. Please email Prof. Markopoulos at <a href="mailto:panagiotis.markopoulos@utsa.edu?subject=Joining%20MILOS">panagiotis.markopoulos@utsa.edu</a>; graduate research assistant (GRA) appointments are subject to funding availability.</p>

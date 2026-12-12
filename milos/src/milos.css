@@ -207,23 +207,37 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
 .logo-row .row-meta b{color:var(--heading);font-weight:600}
 .logo-row .row-note{font:14px/1.55 var(--sans);color:var(--text);margin:6px 0 0}
 .logo-row .row-link{font:14px/1.5 var(--sans);margin:6px 0 0}
-.status{display:inline-block;vertical-align:2px;margin-left:6px;font:600 10.5px/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:0 7px;border-radius:4px;border:1px solid var(--border);color:var(--muted)}
-.status.on{color:var(--heading);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .c-codes{font:700 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--muted);margin:0 0 1px}
 .logo-row .c-desc{font-size:15px;line-height:1.6;margin:6px 0 0;max-width:29em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .toolbar select{max-width:100%}
-/* sponsors & collaborators */
-.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px}
-.sp-tile{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;padding:14px 16px}
-.sp-tile .sp-name{font:600 15px/1.4 var(--sans);color:var(--heading);margin:0}
-.sp-tile .sp-count{font:13px/1.5 var(--sans);color:var(--muted);margin:2px 0 0}
 .nav-links a.nav-cta{background:var(--accent);color:var(--bg);font-weight:600;margin-left:6px}
 .nav-links a.nav-cta:hover{background:var(--accent);filter:brightness(1.12);text-decoration:none}
 .join-note{max-width:760px;margin:0 0 22px;font-size:16.5px;line-height:1.65}
 
+/* scroll boxes with bottom fade, same as News (Projects, Publications, Courses) */
+.scroll-wrap{position:relative}
+.scroll-box{overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 2px 2px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 45%,transparent) transparent}
+.scroll-box::-webkit-scrollbar{width:8px}
+.scroll-box::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 40%,transparent);border-radius:8px}
+.scroll-box::-webkit-scrollbar-track{background:transparent}
+.scroll-wrap::after{content:"";position:absolute;left:0;right:10px;bottom:0;height:48px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--panel,var(--bg)));transition:opacity .2s}
+.scroll-wrap.at-end::after,.scroll-wrap.no-scroll::after{opacity:0}
+section.block{--panel:var(--bg)}
+section.block.alt{--panel:var(--bg2)}
+.scroll-box > .pub-year:first-child{margin-top:0}
+/* project status tags */
+.status{font:700 11px/1.5 var(--sans);letter-spacing:.06em;padding:1px 9px;border-radius:999px;border:1px solid transparent;vertical-align:3px}
+.status.active{background:#157a3a;border-color:#157a3a;color:#fff}
+.status.past{background:#b45309;border-color:#b45309;color:#fff}
+body.dark .status.active,html.pre-dark .status.active{background:#34c46a;border-color:#34c46a;color:#06240f}
+body.dark .status.past,html.pre-dark .status.past{background:#f0a23a;border-color:#f0a23a;color:#2a1600}
+/* split sponsor logo (NIH + UNT Health) */
+.logo-cell.split{width:176px}
+.logo-cell.split img{max-width:164px;max-height:50px}
+.logo-row.split-row{grid-template-columns:184px 1fr}
+
 /* ---------- responsive ---------- */
 @media (max-width:1040px){
-  .sponsor-grid{grid-template-columns:repeat(2,1fr)}
   .areas .lead-area{grid-column:1/-1}
   .g3{grid-template-columns:repeat(2,1fr)}
   .facility{grid-template-columns:1fr 1fr}
@@ -271,9 +285,7 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   .news-scroll{overscroll-behavior:auto}
   .pub{grid-template-columns:1fr;gap:6px}
   .pub .kind{justify-self:start}
-  .logo-row{grid-template-columns:1fr}
-  .sponsor-grid{grid-template-columns:1fr}
-  .sp-tile{grid-template-columns:96px 1fr}
+  .logo-row,.logo-row.split-row{grid-template-columns:1fr}
   .logo-cell{width:96px;height:56px}
       .ms-list{columns:1}
   .people-grid{grid-template-columns:1fr !important}
@@ -284,6 +296,7 @@ body.dark footer.site .utsa{background:#fff;border-radius:6px;padding:4px 8px;he
   .bio-more{display:inline-block!important}
 }
 @media print{
+  .scroll-box{max-height:none!important;overflow:visible} .scroll-wrap::after{display:none}
   .news-scroll{max-height:none!important;overflow:visible} .news-wrap::after{display:none}
   .nav,.cta,.toolbar,.center,footer.site .sync{display:none!important}
   html,html.dark,html.pre-dark,html.dark body,body,body.dark{
