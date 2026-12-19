@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://markopoulos.us/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://markopoulos.us/milos/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>
