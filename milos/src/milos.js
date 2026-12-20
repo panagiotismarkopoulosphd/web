@@ -148,20 +148,25 @@
 
   /* ---------- parse the personal page ---------- */
   function parseCV(doc, base) {
+    indexSource(doc);
     var content = doc.getElementById('layout-content');
     if (!content) throw new Error('layout-content not found');
-    var D = { pubs: [], grants: { current: [], past: [] }, sponsorText: '', people: { phd: [], phdAlumni: [], ms: [], msAlumni: [] }, distinctions: [], news: [], courses: [], bio: '', cites: '' };
+    var D = { pubs: [], grants: { current: [], past: [] }, sponsorText: '', people: { phd: [], phdAlumni: [], ms: [], msAlumni: [] }, distinctions: [], news: [], courses: [], msAlumniLis: [], bio: '', cites: '', highlights: [] };
     var sec = '', group = '', label = '';
     var cites = doc.getElementById('scholar-cites'); D.cites = cites ? clean(cites.textContent) : '';
     function news(li, cat, d, html) {
       if (!d || !html) return;
       var nt = li && li.getAttribute('data-news-text');
-      D.news.push({ y: d.y, m: d.m, cat: cat, html: nt || html, order: D.news.length });
+      D.news.push({ y: d.y, m: d.m, cat: cat, html: nt || html, order: D.news.length, src: li || null, hl: isHL(li), key: NEWS_KEY });
     }
+    function isHL(li) { return !!li && /^(true|yes|1)$/i.test((li.getAttribute('data-highlight') || '').trim()); }
+    var NEWS_KEY = '';
     function handle(li, list) {
+      NEWS_KEY = '';
       var dn = li.getAttribute('data-news'), lab = li.getAttribute('data-lab');
       if (lab === 'skip') return;
       var override = parseDataDate(li.getAttribute('data-date'));
+      if (isHL(li)) D.highlights.push({ li: li, sec: sec, group: group, label: label });
       var s = entryText(li), ctx = group + ' | ' + label, d, t, skipNews = dn === 'skip';
       if (sec === 'sec:research') {
         var kind = list.getAttribute('data-pubs'); if (!kind) return;
@@ -171,18 +176,20 @@
         var ttl = title(s), acc = /accepted to appear/i.test(s);
         var adv = s.split('“')[0].split(/\s+and\s+|,\s*/).filter(function (x) { return x.indexOf('†') >= 0 && /[A-Za-z]/.test(x); }).map(function (x) { return clean(x.replace(/[†‡]/g, '')); });
         var award = (/⋆\s*(.+)$/.exec(s) || [])[1];
-        D.pubs.push({ kind: kind, d: d, text: s, node: importHTML(li, base), student: adv.length > 0 });
+        D.pubs.push({ li: li, kind: kind, d: d, text: s, node: importHTML(li, base), student: adv.length > 0 });
         if (skipNews) return;
         var tHtml = a ? '<a href="' + esc(a.href) + '" target="_blank" rel="noopener noreferrer">“' + esc(ttl) + '”</a>' : '“' + esc(ttl) + '”';
         var lead = kind === 'journal' ? 'Journal paper' + (acc ? ' accepted' : '') + ' in <em>' + esc(em ? clean(em.textContent) : '') + '</em>'
           : kind === 'chapter' ? 'Book chapter in <em>' + esc(em ? clean(em.textContent) : '') + '</em>'
           : 'Conference paper' + (acc ? ' accepted' : '') + ' at ' + esc(em ? venueShort(em.textContent, d ? d.y : '') : '');
+        NEWS_KEY = ttl;
         news(li, dn || 'Paper', d, lead + ': ' + tHtml + (adv.length ? ' by lab member' + (adv.length > 1 ? 's ' : ' ') + esc(joinNames(adv)) : '') + (award ? ' — ⋆ ' + esc(award) : ''));
       } else if (sec === 'sec:ip') {
         d = override || findDates(s)[0];
         var ptitle = s.split(/\.\s+/)[0];
         var inv = ((/Inventors:\s*(.+?)\.?$/.exec(s) || [])[1] || '').split(/,\s*|\s+and\s+/).map(clean).filter(function (x) { return x && !/Markopoulos/.test(x); });
-        D.pubs.push({ kind: 'patent', d: d, text: s, node: importHTML(li, base), student: inv.length > 0 });
+        D.pubs.push({ li: li, kind: 'patent', d: d, text: s, node: importHTML(li, base), student: inv.length > 0 });
+        NEWS_KEY = ptitle;
         if (!skipNews) news(li, dn || 'Patent', d, (/provisional/i.test(s) ? 'Provisional patent application filed' : 'Patent') + ': “' + esc(ptitle) + '”' + (inv.length ? ' with ' + esc(joinNames(inv)) : ''));
       } else if (sec === 'sec:grants') {
         var dates = (/Dates:\s*([^.]+?)\.\s/.exec(s + ' ') || [])[1] || '';
@@ -202,8 +209,9 @@
           role: (/Role:\s*([^.]+)/.exec(s) || [])[1] || '', link: null, y: d ? d.y : 0
         };
         var la = Array.prototype.find.call(li.querySelectorAll('a'), function (x) { return /Project page|Award announcement/i.test(x.textContent); });
-        if (la) g.link = { href: la.href, text: clean(la.textContent) };
+        g.li = li; if (la) g.link = { href: la.href, text: clean(la.textContent) };
         (/Current/i.test(group) ? D.grants.current : D.grants.past).push(g);
+        NEWS_KEY = g.title;
         if (!skipNews) news(li, dn || 'Grant', d, 'New project' + (g.role ? ' (' + esc(g.role) + ')' : '') + ': ' + esc(g.title) + (g.sponsor ? ' — ' + esc(g.sponsor) : ''));
       } else if (sec === 'sec:team') {
         var p = s.split(', '), name = p[0];
@@ -215,16 +223,17 @@
           coadv: (/Co-advised with\s+((?:Dr\.\s*)?(?:[A-Z]\.\s*)*[A-Z][\w'’\-]+)/.exec(s) || [])[1] || '',
           diss: (/Dissertation:\s*(.+?)\.\s/.exec(s) || [])[1] || '',
           emp: ((/First employment:\s*(.+?)\.?$/.exec(s) || [])[1] || '').replace(/\s*(LinkedIn)\s*$/, ''),
-          partial: /partial advising/i.test(s), advised: ((/advising,\s*([^)]+)\)/i.exec(s) || [])[1] || '').replace(/\s*[–-]\s*/, ' – '), fullname: li.getAttribute('data-fullname') || '',
+          partial: /partial advising/i.test(s), advised: ((/advising,\s*([^)]+)\)/i.exec(s) || [])[1] || '').replace(/\s*[–-]\s*/, ' – '), li: li, fullname: li.getAttribute('data-fullname') || '',
           distinctions: Array.prototype.map.call(li.querySelectorAll('strong'), function (x) { return clean(x.textContent); }).filter(Boolean),
           linkedin: (Array.prototype.find.call(li.querySelectorAll('a'), function (x) { return /linkedin\.com/.test(x.href); }) || {}).href || ''
         };
         var phd = /Doctoral/i.test(group);
         if (phd && grad) D.people.phdAlumni.push(person);
         else if (phd) D.people.phd.push(person);
-        else if (grad) D.people.msAlumni.push(clean(s));
+        else if (grad) { D.people.msAlumni.push(clean(s)); D.msAlumniLis.push(li); }
         else D.people.ms.push(person);
         if (skipNews) return;
+        NEWS_KEY = name;
         if (grad) news(li, dn || 'Students', d, esc(name) + ' earned the ' + esc(person.prog) + ' (' + esc(person.inst) + (person.partial ? '; partially advised' : '') + ')' + (person.emp ? '; first position: ' + esc(person.emp) : ''));
         // Current advisees are listed on the page but do not generate News posts
       } else if (sec === 'sec:awards') {
@@ -247,7 +256,7 @@
         t = tailSplit(s); d = override || findDates(t.tail)[0];
         news(li, dn || 'Event', d, esc(t.body));
       } else if (sec === 'sec:teaching') {
-        D.courses.push(parseCourse(s, /UT San Antonio/i.test(group) ? 'utsa' : 'rit'));
+        var cc = parseCourse(s, /UT San Antonio/i.test(group) ? 'utsa' : 'rit'); cc.li = li; D.courses.push(cc);
       } else if (lab === 'news') {
         t = tailSplit(s); d = override || findDates(t.tail || s)[0];
         news(li, dn || 'News', d, esc(t.body));
@@ -266,6 +275,10 @@
       if (sec === 'sec:grants' && el.classList.contains('stat-box')) { var m = /Sponsors include[^.]*\./.exec(clean(el.textContent)); if (m) D.sponsorText = m[0]; }
       if (el.tagName === 'UL' || el.tagName === 'OL') Array.prototype.forEach.call(el.children, function (li) { if (li.tagName === 'LI') handle(li, el); });
       if (el.tagName === 'DETAILS') Array.prototype.forEach.call(el.children, function (u) { if (u.tagName === 'UL' || u.tagName === 'OL') Array.prototype.forEach.call(u.children, function (li) { if (li.tagName === 'LI') handle(li, u); }); });
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll('#news-manual > li'), function (li) {
+      if (/^(true|yes|1)$/i.test((li.getAttribute('data-highlight') || '').trim())) D.highlights.push({ li: li, sec: 'manual', group: '', label: '', manual: true });
+      if (li.getAttribute('data-lab') === 'news') { var d0 = parseDataDate(li.getAttribute('data-date')); if (d0) D.news.push({ y: d0.y, m: d0.m, cat: li.getAttribute('data-news') || 'News', html: importHTML(li, base).innerHTML.trim(), order: D.news.length, src: li, hl: isHL(li), key: '' }); }
     });
     var c = { journal: 0, conference: 0, chapter: 0, patent: 0 };
     D.pubs.forEach(function (p) { c[p.kind] = (c[p.kind] || 0) + 1; });
@@ -421,20 +434,143 @@
       b.innerHTML = b.textContent.replace(/\s*\d+$/, '') + '<span class="n">' + n + '</span>';
     });
   }
-  function newsCard(p) {
-    return '<article class="rec-row news-item" data-cat="' + esc(p.cat) + '"><time class="rec-date">' + fmtDate(p) + '</time><span class="news-tag">' + esc(p.cat) + '</span><div class="news-text">' + p.html + '</div></article>';
-  }
   function renderNews(D) {
     var posts = D.news.slice().sort(function (a, b) { return (b.y - a.y) || (b.m - a.m) || (a.order - b.order); });
     var html = '', yr = null, cnt = {};
     posts.forEach(function (p) { cnt[p.y] = (cnt[p.y] || 0) + 1; });
     posts.forEach(function (p) {
       if (p.y !== yr) { yr = p.y; html += '<h3 class="news-year">' + yr + ' <span class="n">(' + cnt[yr] + ')</span></h3>'; }
-      html += newsCard(p);
+      html += newsCard(p, posts.indexOf(p));
     });
     $('news-grid').innerHTML = html;
     $('news-note').textContent = 'Latest 6 shown · scroll for ' + Math.max(0, posts.length - 6) + ' more';
+    NEWS_POSTS = posts;
+    indexTargets();
+    linkNews();
+    renderFeatured();
     sizeNews();
+  }
+
+  /* ---------- News <-> entries on this page ----------
+     Each news post remembers the markopoulos.us <li> it came from. Rendered entries get data-src="src-N"
+     (N = position of that <li> in the source page), so a news item can jump to its project / publication / person. */
+  var NEWS_POSTS = [], SRC_IDS = null, FEATURED = [];
+  function norm(s) { return clean(String(s || '').replace(/[^\w\s]/g, ' ')).toLowerCase(); }
+  function srcIdOf(li) {
+    if (!li) return '';
+    if (SRC_IDS) return SRC_IDS.get(li) || '';
+    return li.__milosSrc || '';
+  }
+  function indexSource(doc) {
+    var all = doc.querySelectorAll('li');
+    if (typeof WeakMap === 'function') {
+      SRC_IDS = new WeakMap();
+      Array.prototype.forEach.call(all, function (li, i) { SRC_IDS.set(li, 'src-' + i); });
+    } else Array.prototype.forEach.call(all, function (li, i) { li.__milosSrc = 'src-' + i; });
+  }
+  function setSrc(el, li) { var id = srcIdOf(li); if (el && id) el.setAttribute('data-src', id); }
+  function indexTargets() {
+    var D = DATA; if (!D) return;
+    document.querySelectorAll('#pub-list li.pub').forEach(function (li) {
+      var t = norm(li.textContent);
+      var p = D.pubs.filter(function (x) { return x.li && t.indexOf(norm(x.text).slice(0, 60)) >= 0; })[0];
+      if (p) setSrc(li, p.li);
+    });
+    document.querySelectorAll('#proj-list .proj-row').forEach(function (li) {
+      var h = li.querySelector('.row-title'), t = norm(h ? h.textContent.replace(/\b(Active|Past)\s*$/, '') : li.textContent);
+      var g = allProjects(D).filter(function (x) { return x.li && norm(x.title) === t; })[0];
+      if (g) setSrc(li, g.li);
+    });
+    [['#people-phd .person', D.people.phd], ['#people-ms .person', D.people.ms], ['#alumni-phd .alum', D.people.phdAlumni]].forEach(function (pair) {
+      Array.prototype.forEach.call(document.querySelectorAll(pair[0]), function (el) {
+        var h = el.querySelector('h3'), name = norm(h ? h.textContent : '');
+        var p = pair[1].filter(function (x) { return x.li && norm(avatar(x).full) === name; })[0];
+        if (p) setSrc(el, p.li);
+      });
+    });
+    document.querySelectorAll('#alumni-ms li').forEach(function (el) {
+      var t = norm(el.textContent);
+      var li = (D.msAlumniLis || []).filter(function (x) { return t.indexOf(norm(entryText(x)).slice(0, 25)) >= 0; })[0];
+      if (li) setSrc(el, li);
+    });
+    document.querySelectorAll('#course-list .course-row').forEach(function (li) {
+      var h = li.querySelector('.row-title'), t = norm(h ? h.textContent : '');
+      var c = D.courses.filter(function (x) { return x.li && norm(x.title) === t; })[0];
+      if (c) setSrc(li, c.li);
+    });
+  }
+  function findTarget(p) {
+    if (!p) return null;
+    var id = srcIdOf(p.src);
+    if (id) { var t = document.querySelector('main [data-src="' + id + '"]'); if (t) return t; }
+    var k = norm(p.key); if (k.length < 4) return null;
+    var pools = { Paper: '#pub-list li.pub', Patent: '#pub-list li.pub', Grant: '#proj-list .proj-row', Students: '#alumni-phd .alum, #alumni-ms li, #people-phd .person, #people-ms .person' };
+    var sel = pools[p.cat]; if (!sel) return null;
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) if (norm(els[i].textContent).indexOf(k) >= 0) return els[i];
+    return null;
+  }
+  function ensureVisible(p) {
+    var t = findTarget(p);
+    if (t || !p) return t;
+    if ((p.cat === 'Paper' || p.cat === 'Patent') && (state.type !== 'all' || state.student || state.q)) { state.type = 'all'; state.student = false; state.q = ''; $('pub-student').checked = false; $('pub-q').value = ''; $('pub-type').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-type') === 'all'); }); renderPubs(); indexTargets(); }
+    if (p.cat === 'Grant' && (ps.status !== 'all' || ps.sponsor || ps.role || ps.q)) { ps.status = 'all'; ps.sponsor = ''; ps.role = ''; ps.q = ''; $('proj-sponsor').value = ''; $('proj-role').value = ''; $('proj-q').value = ''; $('proj-status').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-status') === 'all'); }); renderProjectList(); indexTargets(); }
+    return findTarget(p);
+  }
+  function flash(t) {
+    var d = t.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    t.classList.remove('hl-flash'); void t.offsetWidth; t.classList.add('hl-flash');
+    setTimeout(function () { t.classList.remove('hl-flash'); }, 2400);
+  }
+  function goToPost(p, itemEl) {
+    var t = ensureVisible(p);
+    if (t) { flash(t); return; }
+    var a = itemEl && itemEl.querySelector('.news-text a[href^="http"], .featured-text a[href^="http"]');
+    if (a) window.open(a.href, '_blank', 'noopener');
+  }
+  function linkNews() {
+    Array.prototype.forEach.call(document.querySelectorAll('#news-grid .news-item'), function (el) {
+      var p = NEWS_POSTS[+el.getAttribute('data-ni')];
+      var t = findTarget(p), hasLink = !!el.querySelector('.news-text a[href^="http"]');
+      el.classList.remove('news-linked'); el.removeAttribute('tabindex'); el.removeAttribute('title');
+      if (t || hasLink) {
+        el.classList.add('news-linked');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('title', t ? 'Go to this entry on the page' : 'Open link');
+      }
+    });
+  }
+  /* Featured box: entries marked data-highlight="true" on markopoulos.us (edit only there). Only items the lab
+     page shows are listed (lab publications/patents/projects/people or lab news); hidden when there are none. */
+  var SEC_TAG = { 'sec:research': 'Paper', 'sec:awards': 'Award', 'sec:grants': 'Grant', 'sec:ip': 'Patent', 'sec:presentations': 'Talk', 'sec:team': 'Students', 'sec:service': 'Event', 'sec:teaching': 'Teaching' };
+  function renderFeatured() {
+    var box = $('news-featured'), D = DATA;
+    if (!box) return;
+    var out = [];
+    ((D && D.highlights) || []).forEach(function (h) {
+      var li = h.li, id = srcIdOf(li);
+      var post = NEWS_POSTS.filter(function (p) { return p.src === li; })[0];
+      var onPage = id && document.querySelector('main [data-src="' + id + '"]');
+      if (!post && !onPage) return; // personal-only items (service roles, positions, ...) stay off the lab page
+      var text;
+      if (post) text = post.html;
+      else { var c = importHTML(li, 'https://markopoulos.us/'); c.querySelectorAll('ul,ol').forEach(function (x) { x.remove(); }); text = c.innerHTML.trim(); }
+      var tag = (li.getAttribute('data-highlight-tag') || '').trim() || (post && post.cat) || SEC_TAG[h.sec] || 'News';
+      out.push({ post: post || { src: li, cat: tag, key: '', html: text }, tag: tag, text: text, date: post ? fmtDate(post) : '' });
+    });
+    FEATURED = out;
+    if (!out.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="featured-head" id="featured-heading">Featured</div><ul class="featured-list" aria-labelledby="featured-heading">' +
+      out.map(function (f, i) {
+        return '<li><button type="button" class="featured-item" data-fi="' + i + '"><span class="news-meta">' +
+          (f.date ? '<time>' + esc(f.date) + '</time>' : '') + '<span class="news-tag" data-cat="' + esc(f.tag) + '">' + esc(f.tag) + '</span></span>' +
+          '<span class="featured-text">' + f.text + '</span></button></li>';
+      }).join('') + '</ul>';
+    box.hidden = false;
+  }
+  function newsCard(p, i) {
+    return '<article class="rec-row news-item" data-cat="' + esc(p.cat) + '" data-ni="' + i + '"><time class="rec-date">' + fmtDate(p) + '</time><span class="news-tag" data-cat="' + esc(p.cat) + '">' + esc(p.cat) + '</span><div class="news-text">' + p.html + '</div></article>';
   }
   /* Fixed-height news box: exactly the first 6 posts are visible, the rest scroll inside the box */
   function sizeNews() {
@@ -588,12 +724,58 @@
     window.addEventListener('resize', sizeNews);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeNews);
     window.addEventListener('load', sizeNews);
-    // theme (same key as markopoulos.us)
-    var tb = $('theme-toggle');
-    function applyTheme(dark) { document.body.classList.toggle('dark', dark); document.documentElement.classList.toggle('dark', dark); document.documentElement.classList.remove('pre-dark'); tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-pressed', dark); }
-    var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-    applyTheme(saved !== 'light'); // default dark; only an explicit "light" choice overrides
-    tb.addEventListener('click', function () { var d = !document.body.classList.contains('dark'); applyTheme(d); try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {} });
+    // theme: 3-state System (default, follows the OS live) / Light / Dark — same 'theme' key and behavior as markopoulos.us
+    var themeSwitch = $('theme-switch');
+    var themeMQ = window.matchMedia('(prefers-color-scheme: dark)');
+    function themePref() { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} return (t === 'light' || t === 'dark' || t === 'system') ? t : 'system'; }
+    function applyThemePref(pref) {
+      var dark = pref === 'dark' || (pref === 'system' && themeMQ.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.body.classList.toggle('dark', dark);
+      document.documentElement.classList.remove('pre-dark');
+      document.documentElement.setAttribute('data-theme-pref', pref);
+      if (themeSwitch) themeSwitch.querySelectorAll('[data-pref]').forEach(function (b) { var on = b.getAttribute('data-pref') === pref; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    }
+    applyThemePref(themePref());
+    if (themeSwitch) {
+      var chooseTheme = function (pref) { try { localStorage.setItem('theme', pref); } catch (e) {} applyThemePref(pref); };
+      themeSwitch.addEventListener('click', function (e) { var b = e.target.closest('[data-pref]'); if (b) chooseTheme(b.getAttribute('data-pref')); });
+      themeSwitch.addEventListener('keydown', function (e) {
+        var order = ['system', 'light', 'dark'], i = order.indexOf(themePref()), j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % 3;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i + 2) % 3;
+        if (j === null) return;
+        e.preventDefault(); chooseTheme(order[j]); themeSwitch.querySelector('[data-pref="' + order[j] + '"]').focus();
+      });
+    }
+    var onSystemChange = function () { if (themePref() === 'system') applyThemePref('system'); };
+    if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSystemChange); else if (themeMQ.addListener) themeMQ.addListener(onSystemChange);
+    // news items: click / Enter / Space jumps to the matching entry on this page (inline links still open normally)
+    function newsActivate(e, item) {
+      var a = e.target.closest && e.target.closest('a');
+      if (a && item.contains(a)) return false;
+      if (window.getSelection && String(window.getSelection())) return false;
+      goToPost(NEWS_POSTS[+item.getAttribute('data-ni')], item);
+      return true;
+    }
+    $('news-grid').addEventListener('click', function (e) { var item = e.target.closest('.news-item.news-linked'); if (item) newsActivate(e, item); });
+    $('news-grid').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var item = e.target.closest && e.target.closest('.news-item.news-linked');
+      if (!item || e.target !== item) return;
+      e.preventDefault(); goToPost(NEWS_POSTS[+item.getAttribute('data-ni')], item);
+    });
+    if ($('news-featured')) $('news-featured').addEventListener('click', function (e) {
+      var b = e.target.closest('.featured-item'); if (!b) return;
+      var f = FEATURED[+b.getAttribute('data-fi')]; if (f) goToPost(f.post, b);
+    });
+    // back to top
+    var bt = $('back-top');
+    if (bt) {
+      var updTop = function () { bt.classList.toggle('visible', window.scrollY > 600); };
+      window.addEventListener('scroll', updTop, { passive: true }); updTop();
+      bt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); var br = document.querySelector('.brand'); if (br) br.focus({ preventScroll: true }); });
+    }
     // mobile nav
     var nt = $('nav-toggle');
     nt.addEventListener('click', function () { var o = document.body.classList.toggle('nav-open'); nt.setAttribute('aria-expanded', o); });

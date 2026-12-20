@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MILOS Lab · Machine Learning Optimization and Systems Laboratory · UT San Antonio</title>
 <meta name="description" content="The Machine Learning Optimization and Systems (MILOS) Laboratory at UT San Antonio, directed by Prof. Panagiotis (Panos) Markopoulos, conducts research in artificial intelligence, machine learning, data science, and signal processing, with emphasis on trustworthy intelligence.">
-<link rel="canonical" href="https://www.milos-lab.org/">
-<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="canonical" href="https://markopoulos.us/milos/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MILOS Lab · UT San Antonio">
 <meta property="og:description" content="Machine Learning Optimization and Systems Laboratory at UT San Antonio: trustworthy AI, learning from limited/corrupted data, federated, continual, multimodal and quantum machine learning.">
-<meta property="og:image" content="https://www.milos-lab.org/assets/milos-logo.png">
-<meta property="og:url" content="https://www.milos-lab.org/">
+<meta property="og:image" content="https://markopoulos.us/milos/assets/milos-logo.png">
+<meta property="og:image:alt" content="MILOS Lab logo">
+<meta property="og:site_name" content="MILOS Lab · UT San Antonio">
+<meta property="og:url" content="https://markopoulos.us/milos/">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MILOS Lab · UT San Antonio">
+<meta name="twitter:description" content="Machine Learning Optimization and Systems Laboratory at UT San Antonio: trustworthy AI, learning from limited/corrupted data, federated, continual, multimodal and quantum machine learning.">
+<meta name="twitter:image" content="https://markopoulos.us/milos/assets/milos-logo.png">
 <!--
   ============================  HOW THIS PAGE STAYS UP TO DATE  ============================
   Publications, patents, projects/sponsors, people (students & alumni), advisee awards, news,
@@ -25,9 +32,11 @@
 -->
 <meta name="milos-source" content="https://markopoulos.us/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Machine Learning Optimization and Systems Laboratory (MILOS)","alternateName":"MILOS Lab","url":"https://www.milos-lab.org/","logo":"https://www.milos-lab.org/assets/milos-logo.png","parentOrganization":{"@type":"CollegeOrUniversity","name":"The University of Texas at San Antonio","url":"https://www.utsa.edu/"},"founder":{"@type":"Person","name":"Panagiotis (Panos) Markopoulos","url":"https://markopoulos.us/"},"address":{"@type":"PostalAddress","streetAddress":"San Pedro I, Room 340H, 506 Dolorosa St.","addressLocality":"San Antonio","addressRegion":"TX","postalCode":"78204","addressCountry":"US"},"sameAs":["https://github.com/Markopoulos-Research"]}
+{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Machine Learning Optimization and Systems Laboratory (MILOS)","alternateName":"MILOS Lab","url":"https://markopoulos.us/milos/","logo":"https://markopoulos.us/milos/assets/milos-logo.png","parentOrganization":{"@type":"CollegeOrUniversity","name":"The University of Texas at San Antonio","url":"https://www.utsa.edu/"},"founder":{"@type":"Person","name":"Panagiotis (Panos) Markopoulos","url":"https://markopoulos.us/"},"address":{"@type":"PostalAddress","streetAddress":"San Pedro I, Room 340H, 506 Dolorosa St.","addressLocality":"San Antonio","addressRegion":"TX","postalCode":"78204","addressCountry":"US"},"sameAs":["https://github.com/Markopoulos-Research"]}
 </script>
-<script>try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<script>(function(){var p='system';try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'||t==='system')p=t;}catch(e){}
+var d=p==='dark'||(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.classList.toggle('dark',d);document.documentElement.setAttribute('data-theme-pref',p);})();</script>
 <style>
 /*CSS*/
 </style>
@@ -48,7 +57,11 @@
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="#contact">Join us</a>
     </nav>
-    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">🌙</button>
+    <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="Color theme">
+      <button type="button" role="radio" data-pref="system" aria-checked="true" title="Match system theme" aria-label="System theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="ts-label">System</span></button>
+      <button type="button" role="radio" data-pref="light" aria-checked="false" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="ts-label">Light</span></button>
+      <button type="button" role="radio" data-pref="dark" aria-checked="false" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="ts-label">Dark</span></button>
+    </div>
     <button type="button" class="icon-btn" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
   </div>
 </header>
@@ -98,6 +111,7 @@
   <div class="wrap">
     <div class="sec-head"><div><h2>News</h2></div>
       <p class="sec-note" id="news-note">Papers, grants, student milestones, awards, talks and events.</p></div>
+    <div id="news-featured" class="news-featured" hidden aria-label="Featured"></div>
     <div class="news-wrap" id="news-wrap">
       <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Lab news, newest first (scrollable)">
         <div class="news-grid" id="news-grid"></div>
@@ -233,6 +247,8 @@
   </div>
 </section>
 </main>
+
+<button id="back-top" type="button" title="Back to top" aria-label="Back to top"><span aria-hidden="true">↑</span><span class="bt-label">Back to top</span></button>
 
 <footer class="site">
   <div class="wrap">

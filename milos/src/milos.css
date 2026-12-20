@@ -307,3 +307,169 @@ body.dark .status.past,html.pre-dark .status.past{background:#f0a23a;border-colo
   a,a:link,a:visited{color:#0044aa!important;text-decoration:underline!important}
   body{font-size:11pt}
 }
+
+/* ===== Dec 19, 2026: MILOS aligned with markopoulos.us v3 (same family: midnight-navy dark canvas, warm bone-white light canvas,
+   Charter + system-ui, royal-blue links, solid orange accent bars, 3-way System/Light/Dark switch, Featured box, vibrant badges) ===== */
+:root{
+  --bg:#f8f6f1; --bg2:#f3f0e9; --text:#17191e; --muted:#4b5563; --heading:#0b2a6b; --link:#1d4ed8; --link-hover:#1e3a8a;
+  --accent:#1d4ed8; --orange:#c2410c; --border:#e4dfd5; --hairline:#e7e2d8; --card:#fdfcfa; --chip:#f1eee7; --gold:#92400e;
+  --surface:#fdfcfa; --news-item-bg:#fdfcfa; --news-item-border:#e6e1d6;
+  color-scheme:light;
+}
+html.dark, html.dark body, body.dark{
+  --bg:#0b1120; --bg2:#0e1628; --text:#e8eef7; --muted:#a3b1c6; --heading:#dbe7ff; --link:#7cc4fa; --link-hover:#93c5fd;
+  --accent:#60a5fa; --orange:#f97316; --border:#23304a; --hairline:#1c2740; --card:#131d33; --chip:#17223a; --gold:#fcd34d;
+  --surface:#131d33; --news-item-bg:#121b30; --news-item-border:#22304c;
+  color-scheme:dark;
+}
+a:hover{color:var(--link-hover)}
+:focus-visible{outline-color:var(--orange)}
+.nav{border-bottom-color:var(--hairline)}
+.nav-links a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent)}
+.nav-links a[aria-current="true"]{background:transparent;color:var(--accent);font-weight:700;box-shadow:inset 0 -2px 0 var(--orange)}
+.nav-links a.nav-cta,.nav-links a.nav-cta:hover{background:var(--accent);color:#fff}
+html.dark .nav-links a.nav-cta,html.dark .nav-links a.nav-cta:hover{background:#60a5fa;color:#0b1120}
+
+/* 3-state theme switch (System / Light / Dark), identical to markopoulos.us */
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--border);border-radius:999px;background:var(--chip);flex:none}
+.theme-switch button{display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;color:var(--muted);padding:5px 9px;border-radius:999px;cursor:pointer;font:500 12.5px/1 var(--sans);transition:background .15s,color .15s}
+.theme-switch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-switch button:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.theme-switch button[aria-checked="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.18)}
+html.dark .theme-switch button[aria-checked="true"]{background:#60a5fa;color:#0b1120}
+.theme-switch button:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+
+/* Hero: lab banner on the page canvas (no heavy color block), orange accent bar under the lab name like the name on markopoulos.us */
+.hero{background:var(--bg);color:var(--text);border-bottom:1px solid var(--hairline)}
+.hero-title .eyebrow{color:var(--muted)}
+.hero-title h1{color:var(--heading)}
+.hero-title h1::after{content:"";display:block;width:60px;height:3px;background:var(--orange);border-radius:2px;margin:16px 0 0}
+.hero-title .acronym{color:var(--orange);margin-top:12px}
+.hero-below .lead{color:var(--text)}
+.affiliations{color:var(--muted)}
+.affiliations a{color:var(--link);text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent)}
+.affiliations a:hover{color:var(--link-hover);text-decoration-color:var(--link-hover)}
+.hero .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero .btn-primary:hover{filter:brightness(1.08);background:var(--accent)}
+html.dark .hero .btn-primary{background:#60a5fa;border-color:#60a5fa;color:#0b1120}
+.hero .btn-ghost{border-color:var(--border);color:var(--heading);background:var(--surface)}
+.hero .btn-ghost:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.hero-logo{border:1px solid var(--hairline)}
+
+/* Section headings: short solid orange bar underneath, as on markopoulos.us */
+section.block h2{position:relative;padding-bottom:.25em}
+section.block h2::after{content:"";display:block;width:48px;height:3px;background:var(--orange);border-radius:2px;margin-top:6px}
+section.block.alt{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.card{background:var(--card);border-color:var(--border)}
+.apps li::before{background:var(--orange)}
+.avatar{background:#0b2a6b}
+html.dark .avatar{background:#1e3a8a}
+.links a{background:var(--surface)}
+
+/* Filter pills, selects, inputs */
+.seg{background:var(--surface);border-color:var(--border)}
+.seg button{color:var(--text)}
+.seg button:hover{color:var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+html.dark .seg button[aria-pressed="true"]{background:#60a5fa;color:#0b1120}
+.seg button .n{opacity:.8}
+.toolbar select,.toolbar input[type=search]{background:var(--surface);border-color:var(--border)}
+.btn-outline{background:var(--surface)}
+
+/* Project status badges: soft jewel tints, WCAG AA in both themes */
+.status{border-width:1px;border-style:solid}
+.status.active{background:#dcfce7;border-color:#16a34a80;color:#166534}
+.status.past{background:#ffedd5;border-color:#ea580c80;color:#9a3412}
+html.dark .status.active{background:#14532d;border-color:#4ade8099;color:#86efac}
+html.dark .status.past{background:#7c2d12;border-color:#fb923c99;color:#fdba74}
+
+/* Sponsor / institution logo tiles: one uniform compact size for every sponsor (NIH, NSF, AFOSR, NGA, NYSTAR, ...) */
+.logo-row,.logo-row.split-row{grid-template-columns:104px 1fr}
+.logo-cell,.logo-cell.split{width:92px;height:56px;padding:5px 7px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.logo-cell img,.logo-cell.split img{max-width:78px;max-height:44px;width:auto;height:auto;object-fit:contain}
+html.dark .logo-cell{border-color:#334155}
+
+/* News: clean interactive cards with vibrant category badges (same color system as markopoulos.us) */
+.news-grid{gap:7px}
+.news-item{background:var(--news-item-bg);border:1px solid var(--news-item-border);border-radius:8px;padding:10px 14px;align-items:center;transition:border-color .15s,box-shadow .15s,transform .15s}
+.news-item:last-child{border-bottom:1px solid var(--news-item-border)}
+.news-tag{border-radius:9px;border-width:1px;border-style:solid;padding:1px 8px;font-size:11px}
+.news-tag[data-cat="Paper"]{color:#1d4ed8;border-color:#1d4ed880;background:#dbeafe}
+.news-tag[data-cat="Patent"]{color:#9a3412;border-color:#ea580c80;background:#ffedd5}
+.news-tag[data-cat="Award"]{color:#854d0e;border-color:#ca8a0480;background:#fef3c7}
+.news-tag[data-cat="Grant"]{color:#166534;border-color:#16a34a80;background:#dcfce7}
+.news-tag[data-cat="Editorial"]{color:#115e59;border-color:#0d948880;background:#ccfbf1}
+.news-tag[data-cat="Service"],.news-tag[data-cat="Position"]{color:#3730a3;border-color:#4f46e580;background:#e0e7ff}
+.news-tag[data-cat="Talk"],.news-tag[data-cat="Event"],.news-tag[data-cat="Outreach"]{color:#9d174d;border-color:#db277780;background:#fce7f3}
+.news-tag[data-cat="Students"]{color:#3f6212;border-color:#65a30d80;background:#ecfccb}
+.news-tag[data-cat="News"],.news-tag[data-cat="Teaching"]{color:#155e75;border-color:#0891b280;background:#cffafe}
+html.dark .news-tag[data-cat="Paper"]{color:#7dd3fc;border-color:#38bdf899;background:#0c4a6e}
+html.dark .news-tag[data-cat="Patent"]{color:#fdba74;border-color:#fb923c99;background:#7c2d12}
+html.dark .news-tag[data-cat="Award"]{color:#fde047;border-color:#facc1599;background:#713f12}
+html.dark .news-tag[data-cat="Grant"]{color:#86efac;border-color:#4ade8099;background:#14532d}
+html.dark .news-tag[data-cat="Editorial"]{color:#5eead4;border-color:#2dd4bf99;background:#134e4a}
+html.dark .news-tag[data-cat="Service"],html.dark .news-tag[data-cat="Position"]{color:#a5b4fc;border-color:#818cf899;background:#312e81}
+html.dark .news-tag[data-cat="Talk"],html.dark .news-tag[data-cat="Event"],html.dark .news-tag[data-cat="Outreach"]{color:#f9a8d4;border-color:#f472b699;background:#831843}
+html.dark .news-tag[data-cat="Students"]{color:#bef264;border-color:#a3e63599;background:#365314}
+html.dark .news-tag[data-cat="News"],html.dark .news-tag[data-cat="Teaching"]{color:#67e8f9;border-color:#22d3ee99;background:#164e63}
+.news-item.news-linked{cursor:pointer}
+.news-item.news-linked:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--news-item-border));box-shadow:0 2px 8px rgba(15,23,42,.10);transform:translateY(-1px)}
+html.dark .news-item.news-linked:hover{box-shadow:0 2px 10px rgba(0,0,0,.45);border-color:color-mix(in srgb,var(--accent) 70%,var(--news-item-border))}
+.news-item.news-linked:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.news-wrap::after{background:linear-gradient(to bottom,transparent,var(--bg2))}
+.pub-year::after,.news-year::after{background:var(--border)}
+
+/* Featured (pinned) box at the top of News: items marked data-highlight="true" on markopoulos.us */
+.news-featured{margin:0 0 16px;padding:10px 14px 8px;border:1px solid color-mix(in srgb,var(--orange) 55%,var(--border));border-radius:10px;background:var(--surface);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+html.dark .news-featured{box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.news-featured[hidden]{display:none}
+.featured-head{display:flex;align-items:center;gap:6px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--heading);margin:2px 0 6px}
+.featured-head::before{content:"\2605";color:var(--orange);font-size:12px;letter-spacing:0}
+.featured-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:4px 14px}
+.featured-item{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:6px 8px;border-radius:7px;line-height:1.4}
+.featured-item:hover,.featured-item:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.featured-item .news-meta{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.featured-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.featured-text a{pointer-events:none;text-decoration:none}
+.hl-flash{animation:hlFlashOrange 2.2s ease-out;border-radius:6px}
+@keyframes hlFlashOrange{0%,35%{background:color-mix(in srgb,var(--orange) 26%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 26%,transparent)}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+@media (prefers-reduced-motion:reduce){.hl-flash{animation:none;background:color-mix(in srgb,var(--orange) 20%,transparent)}}
+
+/* Back to top */
+#back-top{position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font:600 13px/1.4 var(--sans);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s,visibility .18s,transform .18s;box-shadow:0 2px 10px rgba(15,23,42,.12)}
+#back-top.visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#back-top:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+html.dark #back-top{color:var(--link);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+footer.site{border-top-color:var(--hairline)}
+
+@media (max-width:1100px){
+  .nav .wrap{gap:12px}
+  .theme-switch{margin-left:auto}
+  .nav-links{background:var(--bg)}
+  .nav-links a[aria-current="true"]{box-shadow:inset 3px 0 0 var(--orange)}
+}
+@media (min-width:1101px){ .theme-switch{margin-left:8px} }
+@media (max-width:640px){
+  .theme-switch button{padding:6px 7px}
+  .theme-switch .ts-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .nav .wrap{gap:8px;padding:0 12px}
+  .hero-title h1::after{margin-left:auto;margin-right:auto}
+  .logo-row,.logo-row.split-row{grid-template-columns:1fr}
+  .logo-cell,.logo-cell.split{width:92px;height:56px}
+  .news-item{align-items:baseline;padding:10px 12px}
+  .featured-list{grid-template-columns:1fr}
+  #back-top{right:14px;bottom:14px;padding:9px 12px}
+  #back-top .bt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+}
+@media (max-width:380px){ .brand span{font-size:16px} }
+@media print{
+  .theme-switch,#back-top{display:none!important}
+  .hero-title h1::after,section.block h2::after{display:none}
+}
+.nav-links a.nav-cta{white-space:nowrap}
+.brand{flex:none}
+.brand span,.brand small{white-space:nowrap}
+@media (max-width:1100px){
+  .nav-links a{border-radius:8px}
+  .nav-links a[aria-current="true"]{box-shadow:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+}
