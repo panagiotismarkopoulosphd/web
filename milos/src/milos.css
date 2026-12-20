@@ -473,3 +473,20 @@ footer.site{border-top-color:var(--hairline)}
   .nav-links a{border-radius:8px}
   .nav-links a[aria-current="true"]{box-shadow:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}
 }
+
+/* Past M.S. & undergraduate researchers: collapsed by default; expanded entries are compact publication-style rows */
+details.ms-alumni{margin-top:22px}
+details.ms-alumni > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 14px/1.5 var(--sans);color:var(--heading);padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);user-select:none}
+details.ms-alumni > summary::-webkit-details-marker{display:none}
+details.ms-alumni > summary::before{content:"\25B8";display:inline-block;font-size:12px;color:var(--orange);transition:transform .15s}
+details.ms-alumni[open] > summary::before{transform:rotate(90deg)}
+details.ms-alumni > summary:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+details.ms-alumni > summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+details.ms-alumni > summary .n{color:var(--muted);font-weight:500}
+.ms-alumni-list{list-style:none;margin:12px 0 0;padding:0}
+.alum-row{grid-template-columns:86px 1fr;align-items:start;padding:11px 0}
+.alum-row .alum-head{margin:0;font-size:15.5px;line-height:1.55}
+.alum-row .alum-head strong{color:var(--heading);font-weight:700}
+.alum-row .alum-detail{margin:2px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.alum-row .row-link{margin:2px 0 0}
+@media (max-width:640px){ .alum-row{grid-template-columns:1fr;gap:6px} .alum-row .kind{justify-self:start} }

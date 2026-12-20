@@ -230,7 +230,7 @@
         var phd = /Doctoral/i.test(group);
         if (phd && grad) D.people.phdAlumni.push(person);
         else if (phd) D.people.phd.push(person);
-        else if (grad) { D.people.msAlumni.push(clean(s)); D.msAlumniLis.push(li); }
+        else if (grad) { person.text = clean(s); D.people.msAlumni.push(person); D.msAlumniLis.push(li); }
         else D.people.ms.push(person);
         if (skipNews) return;
         NEWS_KEY = name;
@@ -256,7 +256,7 @@
         t = tailSplit(s); d = override || findDates(t.tail)[0];
         news(li, dn || 'Event', d, esc(t.body));
       } else if (sec === 'sec:teaching') {
-        var cc = parseCourse(s, /UT San Antonio/i.test(group) ? 'utsa' : 'rit'); cc.li = li; D.courses.push(cc);
+        var cc = parseCourse(s, /\bRIT\b|Rochester/i.test(group) ? 'rit' : 'utsa'); cc.groupLabel = group; cc.li = li; D.courses.push(cc);
       } else if (lab === 'news') {
         t = tailSplit(s); d = override || findDates(t.tail || s)[0];
         news(li, dn || 'News', d, esc(t.body));
@@ -274,7 +274,13 @@
       if (sec === 'sec:bio' && el.tagName === 'P' && !D.bio) D.bio = el;
       if (sec === 'sec:grants' && el.classList.contains('stat-box')) { var m = /Sponsors include[^.]*\./.exec(clean(el.textContent)); if (m) D.sponsorText = m[0]; }
       if (el.tagName === 'UL' || el.tagName === 'OL') Array.prototype.forEach.call(el.children, function (li) { if (li.tagName === 'LI') handle(li, el); });
-      if (el.tagName === 'DETAILS') Array.prototype.forEach.call(el.children, function (u) { if (u.tagName === 'UL' || u.tagName === 'OL') Array.prototype.forEach.call(u.children, function (li) { if (li.tagName === 'LI') handle(li, u); }); });
+      if (el.tagName === 'DETAILS') {
+        // Collapsed lists on markopoulos.us: <details class="alumni-ms"> holds the GRADUATED M.S./B.S. advisees (its <summary> says so).
+        var prevLabel = label, dsum = el.querySelector('summary');
+        if (el.classList.contains('alumni-ms') || (dsum && /Graduated|Alumni|Past|Former/i.test(dsum.textContent))) label = 'Graduated';
+        Array.prototype.forEach.call(el.children, function (u) { if (u.tagName === 'UL' || u.tagName === 'OL') Array.prototype.forEach.call(u.children, function (li) { if (li.tagName === 'LI') handle(li, u); }); });
+        label = prevLabel;
+      }
     });
     Array.prototype.forEach.call(doc.querySelectorAll('#news-manual > li'), function (li) {
       if (/^(true|yes|1)$/i.test((li.getAttribute('data-highlight') || '').trim())) D.highlights.push({ li: li, sec: 'manual', group: '', label: '', manual: true });
@@ -324,8 +330,20 @@
     }).join('');
     var ms = D.people.msAlumni, box = $('ms-alumni-box');
     box.hidden = !ms.length;
-    $('alumni-ms').innerHTML = ms.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    box.querySelector('summary').textContent = 'M.S. and B.S. alumni (' + ms.length + ')';
+    box.open = false; // collapsed by default: no past M.S./UG researcher is visible until clicked
+    $('alumni-ms').innerHTML = ms.map(function (p) {
+      var rest = clean(p.text.slice(p.name.length)).replace(/^,\s*/, '');
+      var yr = p.start ? p.start.y : '';
+      var kind = /\bM\.S\./.test(p.prog) ? (/\bB\.S\./.test(p.prog) ? 'B.S./M.S.' : 'M.S.') : /\bB\.S\./.test(p.prog) ? 'B.S.' : /\bBBA\b/.test(p.prog) ? 'BBA' : 'M.S./B.S.';
+      // split "degree, institution, year. remainder" -> head line + detail line
+      var m = /^(.*?,\s*(?:19|20)\d{2}(?:\s*[–-]\s*(?:(?:19|20)\d{2}|present))?)\.?\s*(.*)$/.exec(rest);
+      var head = m ? m[1] : rest, detail = m ? clean(m[2]) : '';
+      return '<li class="pub alum-row"' + setSrcAttr(p.li) + '><span class="kind">' + esc(kind) + '</span><div class="body">' +
+        '<p class="alum-head"><strong>' + esc(p.fullname || p.name) + '</strong>, ' + esc(head) + '</p>' +
+        (detail ? '<p class="alum-detail">' + esc(detail) + '</p>' : '') +
+        (p.linkedin ? '<p class="row-link"><a href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>' : '') + '</div></li>';
+    }).join('');
+    box.querySelector('summary').innerHTML = '<span class="ms-alumni-title">Past M.S. &amp; undergraduate researchers</span> <span class="n">(' + ms.length + ')</span>';
   }
   function startKey(g) {
     var m = /(\d{1,2})\/((?:19|20)\d{2})/.exec(g.dates || '');
@@ -469,6 +487,7 @@
     } else Array.prototype.forEach.call(all, function (li, i) { li.__milosSrc = 'src-' + i; });
   }
   function setSrc(el, li) { var id = srcIdOf(li); if (el && id) el.setAttribute('data-src', id); }
+  function setSrcAttr(li) { var id = srcIdOf(li); return id ? ' data-src="' + id + '"' : ''; }
   function indexTargets() {
     var D = DATA; if (!D) return;
     document.querySelectorAll('#pub-list li.pub').forEach(function (li) {
