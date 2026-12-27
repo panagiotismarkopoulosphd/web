@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Οικογένεια & Φίλοι — Πραξιτέλης</title>
+<style>
+  :root {
+    --bg: #FFF9EE;
+    --ink: #243040;
+    --card: #FFFFFF;
+    --border: #ECDCC2;
+    --accent: #E06A4F;
+    --blue: #1D7FD6;
+    --yellow: #F7B500;
+    --red: #EB5449;
+    --purple: #7C3AED;
+    --teal: #0D9488;
+    --green: #22A06B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+  .screen {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    padding: 12px 16px; overflow: hidden;
+  }
+  .screen.active { display: flex; }
+
+  /* START SCREEN */
+  #start {
+    align-items: center; justify-content: center; gap: 16px; text-align: center;
+    background: radial-gradient(circle at 50% 30%, #FFFDF7 0%, #FFEED4 100%);
+  }
+  .hero-art { width: min(320px, 56vw); height: min(210px, 34vh); display: flex; align-items: center; justify-content: center; animation: bob 2.6s ease-in-out infinite; }
+  .hero-art svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.1)); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .title-big { font-size: clamp(26px, 3.8vw, 44px); font-weight: 900; margin: 0; color: #1E3A5F; }
+  .subtitle { font-size: clamp(18px, 2.2vw, 26px); font-weight: 800; color: #8A5A2B; margin: 0; }
+  .big-go {
+    border: none; border-radius: 999px; padding: 16px 46px; font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900; color: #fff; background: linear-gradient(180deg, #34D399, #159957);
+    box-shadow: 0 7px 0 #0F6E3E, 0 12px 22px rgba(0,0,0,.15); cursor: pointer;
+  }
+  .big-go:active { transform: translateY(4px); box-shadow: 0 3px 0 #0F6E3E; }
+
+  /* TOP BAR */
+  .topbar {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex: 0 0 auto;
+  }
+  .iconbtn {
+    width: 52px; height: 52px; border-radius: 16px; border: 3px solid var(--border);
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex: 0 0 auto; box-shadow: 0 4px 0 #E0CFAF; font-size: 24px;
+  }
+  .iconbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #E0CFAF; }
+  .iconbtn svg { width: 30px; height: 30px; }
+  .banner {
+    flex: 1; min-width: 0; border-radius: 18px; padding: 9px 18px; color: #fff;
+    font-size: clamp(18px, 2.3vw, 28px); font-weight: 900; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 4px 0 rgba(0,0,0,.14);
+  }
+  .shuffle-btn {
+    border: 3px solid #E5C890; border-radius: 16px; background: #FFF4D6; color: #6B4200;
+    padding: 0 14px; height: 52px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    box-shadow: 0 4px 0 #DEC086; flex: 0 0 auto;
+  }
+  .shuffle-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #DEC086; }
+
+  /* HOME SCREEN */
+  #home { justify-content: space-between; gap: 10px; }
+  .home-head {
+    display: flex; align-items: center; justify-content: center; gap: 14px; flex: 0 0 auto;
+  }
+  .home-mini { width: 72px; height: 50px; }
+  .home-mini svg { width: 100%; height: 100%; }
+  .home-title { font-size: clamp(22px, 2.8vw, 34px); font-weight: 900; color: #1E3A5F; margin: 0; }
+  .menu-grid {
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 14px; padding: 4px 6px 8px;
+  }
+  .mcard {
+    border: none; border-radius: 26px; padding: 14px 12px; color: #fff; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 7px 0 rgba(0,0,0,.18); transition: transform .12s;
+  }
+  .mcard:active { transform: translateY(4px); }
+  .mcard.g1 { grid-column: span 1; background: linear-gradient(180deg, #3298F2, #1A6EC4); }
+  .mcard.g2 { grid-column: span 1; background: linear-gradient(180deg, #FFCA28, #E39B00); color: #3D2600; }
+  .mcard.g3 { grid-column: span 1; background: linear-gradient(180deg, #FF7062, #D93B30); }
+  .mcard.g4 { grid-column: span 1; background: linear-gradient(180deg, #9B6BFF, #6D28D9); }
+  .mcard.g5 { grid-column: span 1; background: linear-gradient(180deg, #2DD4BF, #0F766E); }
+  .mcard.g6 { grid-column: span 1; background: linear-gradient(180deg, #FB923C, #C2410C); }
+  .mcard .micon { width: min(120px, 14vw); height: min(84px, 12vh); display: flex; align-items: center; justify-content: center; font-size: clamp(44px, 6vh, 62px); }
+  .mcard .micon svg { width: 100%; height: 100%; }
+  .mcard .mlabel { font-size: clamp(18px, 2.1vw, 26px); font-weight: 900; text-align: center; line-height: 1.15; }
+
+  /* GAME 1: SOUNDS & DIGRAPHS */
+  .strip-row {
+    display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+    padding: 4px 2px 6px; flex: 0 0 auto; scrollbar-width: none;
+  }
+  .strip-row::-webkit-scrollbar { display: none; }
+  .st {
+    border-radius: 14px; border: 3px solid #C6DCF7; background: #EEF6FF; color: #164E87;
+    padding: 5px 12px; font-size: clamp(16px, 1.8vw, 22px); font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 0 #B6D0F0; flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
+  }
+  .st.digraph {
+    background: #FFF0D4; border-color: #F4A938; color: #8A3D00; box-shadow: 0 3px 0 #E09120;
+    letter-spacing: 0.5px;
+  }
+  .st.cluster {
+    background: #E7F9EF; border-color: #48C083; color: #0F5E38; box-shadow: 0 3px 0 #31A369;
+  }
+  .st:active, .st.pop { transform: scale(.94); }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 8px; flex: 0 0 auto; flex-wrap: wrap;
+  }
+  .catbtn {
+    border: 3px solid var(--border); border-radius: 14px; background: #fff; color: #4B3D2C;
+    padding: 6px 14px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 900; cursor: pointer;
+  }
+  .catbtn.active { background: #FFD859; border-color: #D99B00; color: #3D2600; }
+
+  .cards-wrap {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 2px 2px 8px;
+  }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px;
+  }
+  .piccard {
+    border-radius: 22px; border: 3px solid var(--border); padding: 10px 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,.07); transition: transform .12s;
+  }
+  .piccard.pop { transform: scale(1.03); }
+  .piccard .pic { width: 100%; height: 104px; display: flex; align-items: center; justify-content: center; }
+  .piccard .pic svg { max-width: 92%; max-height: 100%; }
+  .syls {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    flex-wrap: nowrap; width: 100%;
+  }
+  .syl {
+    border: 2.5px solid #E8C77B; border-radius: 11px; background: #FFFDF5; color: #243040;
+    padding: 4px 8px; font-size: 18px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 0 #DFC27C; white-space: nowrap; flex: 0 1 auto;
+  }
+  .syls.s4 .syl { font-size: 15px; padding: 4px 6px; }
+  .syls.s5 .syl { font-size: 13px; padding: 3px 5px; }
+  .syls.s7 { flex-wrap: wrap; gap: 3px; }
+  .syls.s7 .syl { font-size: 12px; padding: 2px 4px; }
+  .syl.word-end, .slot.word-end { margin-right: 16px; }
+.syl.speaking-red, .syl.speaking-red:active {
+    background: #EF4444 !important;
+    border-color: #DC2626 !important;
+    color: #fff !important;
+    box-shadow: 0 3px 0 #B91C1C;
+  }
+    .syl:active, .syl.lit { background: #FFE066; border-color: #D99B00; transform: scale(1.08); }
+
+  /* GAME 2: BUILD THE WORD */
+  .make-stage {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-evenly; gap: 8px; padding: 6px 10px 8px;
+    border-radius: 24px; border: 3px solid var(--border);
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF3DC 100%);
+  }
+  .make-top { display: flex; align-items: center; justify-content: center; gap: 16px; flex: 0 0 auto; }
+  #makeArt {
+    width: min(280px, 42vw); height: min(168px, 26vh);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  #makeArt svg { max-width: 100%; max-height: 100%; }
+  #makeSpeak {
+    width: 72px; height: 72px; border-radius: 50%; border: none; cursor: pointer;
+    font-size: 34px; color: #fff; background: linear-gradient(180deg, #FF8A65, #E85D3A);
+    box-shadow: 0 6px 0 #B84328;
+  }
+  #makeSpeak:active { transform: translateY(3px); box-shadow: 0 3px 0 #B84328; }
+  #makeSlots, #makeTiles {
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    width: 100%; flex: 0 0 auto;
+  }
+  .slot {
+    min-width: 78px; height: 68px; border-radius: 16px; border: 4px dashed #E0B15A;
+    background: #FFFDF7; display: flex; align-items: center; justify-content: center;
+    font-size: clamp(22px, 3vw, 36px); font-weight: 900; color: #1E3A5F;
+  }
+  .slot.filled {
+    border-style: solid; border-color: #22A06B; background: #E7FBEF; color: #0F6E3E;
+    animation: snapPop .12s ease-out;
+  }
+  @keyframes snapPop { 0% { transform: scale(.72); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .tile {
+    min-width: 84px; border: none; border-radius: 18px; cursor: pointer;
+    padding: 12px 18px; font-size: clamp(24px, 3.2vw, 40px); font-weight: 900; color: #fff;
+    background: linear-gradient(180deg, #FFB703, #F48C06);
+    box-shadow: 0 6px 0 #C56A00;
+  }
+  .tile:active { transform: translateY(3px); box-shadow: 0 3px 0 #C56A00; }
+  .tile.used { visibility: hidden; }
+  .tile.bad { animation: wiggle .28s; background: linear-gradient(180deg, #FF8A80, #E53935); }
+  @keyframes wiggle { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px) rotate(-4deg); } 75% { transform: translateX(8px) rotate(4deg); } }
+  .make-foot { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; flex: 0 0 auto; }
+  #makeNext { visibility: hidden; }
+  #makeNext.show { visibility: visible; }
+  #makeWord { font-size: clamp(22px, 3vw, 36px); font-weight: 900; color: #C2410C; min-height: 1.1em; }
+  .action-btn {
+    border: none; border-radius: 18px; padding: 10px 24px; font-size: clamp(17px, 2vw, 23px);
+    font-weight: 900; color: #fff; background: linear-gradient(180deg, #3298F2, #1A6EC4);
+    box-shadow: 0 5px 0 #135191; cursor: pointer;
+  }
+  .action-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #135191; }
+
+  /* GAME 3: FIND THE PICTURE */
+  .stars { display: flex; gap: 3px; align-items: center; flex: 0 0 auto; }
+  .stars svg { width: 24px; height: 24px; }
+  .find-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    padding: 8px 4px;
+  }
+  .findcard {
+    border-radius: 26px; border: 4px solid var(--border); background: #fff; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.08); transition: transform .15s;
+  }
+  .findcard:active { transform: scale(.97); }
+  .findcard.good { border-color: #22A06B; background: #E8FBF1; transform: scale(1.03); }
+  .findcard.wrong { animation: shake .36s; border-color: #EB5449; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .findcard .fpic { width: 92%; height: min(210px, 34vh); display: flex; align-items: center; justify-content: center; }
+  .findcard .fpic svg { max-width: 100%; max-height: 100%; }
+  .findcard .flab { font-size: clamp(20px, 2.5vw, 34px); font-weight: 900; color: #243040; text-align: center; }
+  .findcard.sylchoice .flab { font-size: clamp(44px, 6vw, 76px); color: #1E3A5F; }
+
+  /* GAME 4: SPIN THE WHEEL */
+  .wheel-layout {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px;
+    align-items: center; padding: 4px;
+  }
+  .wheel-col {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    height: 100%; min-height: 0;
+  }
+  .wheel-box {
+    position: relative; width: min(390px, 56vh, 42vw); height: min(390px, 56vh, 42vw);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wheel-pointer {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 28px solid #DC2626; z-index: 6; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+  }
+  #wheelSvg { width: 100%; height: 100%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.16)); }
+  .spin-btn {
+    border: none; border-radius: 999px; padding: 12px 32px; font-size: clamp(18px, 2.2vw, 25px);
+    font-weight: 900; color: #fff; background: linear-gradient(180deg, #9B6BFF, #6D28D9);
+    box-shadow: 0 6px 0 #4C1D95; cursor: pointer;
+  }
+  .spin-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #4C1D95; }
+  .spin-btn:disabled { opacity: .6; cursor: default; }
+  .wheel-result {
+    height: 100%; max-height: 460px; border-radius: 28px; border: 4px solid #DDD6FE;
+    background: #fff; padding: 18px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; text-align: center;
+    box-shadow: 0 6px 0 rgba(109,40,217,.12);
+  }
+  .wr-art { width: 92%; height: min(200px, 32vh); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .wr-art svg { max-width: 100%; max-height: 100%; }
+  .wr-word { font-size: clamp(24px, 3vw, 40px); font-weight: 900; color: #4C1D95; }
+  .wr-hint { font-size: clamp(18px, 2vw, 24px); font-weight: 800; color: #7C6F94; }
+
+  /* GAME 5: OPEN THE BOX */
+  .box-grid {
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 12px; padding: 4px;
+  }
+  .mbox {
+    border-radius: 22px; border: 4px solid rgba(0,0,0,.1); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px; position: relative; transition: transform .18s;
+    box-shadow: 0 5px 0 rgba(0,0,0,.12); overflow: hidden;
+  }
+  .mbox.closed:active { transform: scale(.95); }
+  .mbox.closed .bnum { font-size: clamp(32px, 4.4vh, 52px); font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  .mbox.closed .bribbon { position: absolute; width: 100%; height: 14px; background: rgba(255,255,255,.28); }
+  .mbox.open {
+    background: #FFFFFF !important; border-color: #CBD5E1; animation: popOpen .3s ease-out;
+    justify-content: space-between; gap: 4px;
+  }
+  @keyframes popOpen { 0% { transform: scale(.75); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  .mbox .bpic { width: 100%; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .mbox .bpic svg { max-width: 92%; max-height: 100%; }
+  .mbox .syls .syl { font-size: 13px; padding: 3px 5px; border-width: 2px; }
+  .mbox .syls.s5 .syl { font-size: 11px; padding: 2px 4px; }
+
+  /* CELEBRATION OVERLAY */
+  #cele {
+    position: fixed; inset: 0; background: rgba(30,41,59,.45); display: none;
+    align-items: center; justify-content: center; z-index: 80;
+  }
+  #cele.show { display: flex; }
+  .cele-box {
+    background: #FFFDF7; border: 5px solid #F7B500; border-radius: 30px;
+    padding: 26px 34px; text-align: center; display: flex; flex-direction: column;
+    align-items: center; gap: 12px; max-width: 90vw;
+    box-shadow: 0 14px 34px rgba(0,0,0,.25);
+  }
+  .cele-box h2 { margin: 0; font-size: clamp(26px, 3.6vw, 40px); color: #B45309; }
+  .cele-art { width: 170px; height: 115px; }
+  .cele-art svg { width: 100%; height: 100%; }
+
+  @media (max-height: 640px) {
+    .screen { padding: 8px 12px; }
+    .iconbtn, .shuffle-btn { height: 44px; }
+    .iconbtn { width: 44px; }
+    .banner { padding: 6px 14px; }
+    .piccard .pic { height: 84px; }
+    .menu-grid { gap: 10px; }
+    .box-grid { gap: 8px; }
+    .wheel-box { width: min(320px, 54vh, 38vw); height: min(320px, 54vh, 38vw); }
+  }
+
+  html, body { height: 100dvh; max-height: 100dvh; }
+  .screen { height: 100dvh; max-height: 100dvh; }
+  .settings-btn, .repeat-btn {
+    border: 3px solid #E5C890; border-radius: 16px; background: #FFF4D6; color: #6B4200;
+    height: 52px; min-width: 52px; padding: 0 12px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 4px 0 #DEC086; flex: 0 0 auto; white-space: nowrap;
+  }
+  .settings-btn:active, .repeat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #DEC086; }
+  #settings {
+    position: fixed; inset: 0; background: rgba(30,41,59,.45); display: none;
+    align-items: center; justify-content: center; z-index: 95;
+  }
+  #settings.show { display: flex; }
+  .settings-box {
+    background: #FFFDF7; border: 5px solid #F7B500; border-radius: 28px;
+    padding: 22px 26px; width: min(520px, 92vw); display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.25);
+  }
+  .settings-box h2 { margin: 0; text-align: center; color: #B45309; font-size: clamp(22px, 3vw, 32px); }
+  .settings-box label { font-weight: 900; color: #1E3A5F; font-size: 18px; }
+  .rate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rate-btn {
+    border: 3px solid #E5C890; background: #fff; border-radius: 14px; padding: 8px 12px;
+    font-size: 18px; font-weight: 900; cursor: pointer;
+  }
+  .rate-btn.active { background: #FFD859; border-color: #D99B00; }
+  #childName {
+    border: 3px solid #E5C890; border-radius: 14px; padding: 10px 12px; font-size: 22px; font-weight: 800;
+    width: 100%;
+  }
+  .game2-badge {
+    width: 46px; height: 40px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex: 0 0 auto;
+  }
+  .game2-badge svg { width: 100%; height: 100%; }
+  #build .make-stage { background: var(--game2-scene, linear-gradient(180deg, #FFFDF8 0%, #FFF3DC 100%)); }
+  .slot { min-width: 64px; }
+  @media (max-height: 640px) {
+    .settings-btn, .repeat-btn { height: 44px; }
+    .hero-art { height: min(150px, 28vh); }
+    .make-stage { gap: 4px; padding: 4px 8px; }
+    #makeArt { height: min(120px, 22vh); }
+    .slot { height: 54px; min-width: 52px; }
+    .tile { padding: 8px 12px; }
+    .cards-grid { gap: 8px; }
+  }
+  @media (max-width: 760px) {
+    .repeat-btn span.rtxt, .shuffle-btn { font-size: 13px; }
+    .banner { font-size: 18px; }
+  }
+  @media (max-width: 640px) {
+    .menu-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(92px, 1fr); overflow: auto; }
+    .mcard.g1, .mcard.g2, .mcard.g3, .mcard.g4, .mcard.g5, .mcard.g6 { grid-column: auto; }
+  }
+  @media (orientation: portrait) and (min-width: 641px) {
+    .menu-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+    .mcard.g1, .mcard.g4, .mcard.g5 { grid-column: span 1; }
+    .mcard.g2 { grid-column: span 1; }
+    .mcard.g3 { grid-column: span 1; }
+    .wheel-layout { grid-template-columns: 1fr; }
+    .box-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
+  }
+
+
+  .syl-board { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-content:flex-start; padding:12px; }
+  .syl-tile { min-width:84px; min-height:72px; border:3px solid #E8C77B; border-radius:18px; background:#FFFDF5; color:#243040; font-size:clamp(26px,4vw,42px); font-weight:900; cursor:pointer; box-shadow:0 4px 0 #DFC27C; }
+  .syl-tile.speaking-red { background:#EF4444 !important; border-color:#DC2626 !important; color:#fff !important; }
+  .book-btn, .nav-settings, .menu-toggle { border:2px solid #E8C77B; background:#FFFDF5; border-radius:14px; min-width:44px; height:44px; font-size:22px; cursor:pointer; }
+  .nav-pop { display:none; position:absolute; right:8px; top:52px; z-index:30; background:#fff; border:3px solid #E8C77B; border-radius:16px; padding:8px; flex-direction:column; gap:6px; box-shadow:0 8px 20px rgba(0,0,0,.15); }
+  .nav-pop.open { display:flex; }
+  .topbar { position:relative; }
+  body.dark {
+    --bg:#121826; --ink:#F8FAFC; --card:#1E293B; --border:#475569;
+    background:#121826; color:#F8FAFC;
+  }
+  body.dark .screen, body.dark .piccard, body.dark .findcard, body.dark .settings-box, body.dark .syl, body.dark .syl-tile, body.dark .tile, body.dark .slot {
+    background:#1E293B; color:#F8FAFC; border-color:#64748B;
+  }
+  body.dark .home-title, body.dark .title-big, body.dark .banner { color:#F8FAFC; }
+  @media (max-width: 680px) {
+    .topbar .book-btn, .topbar .nav-settings, .topbar .shuffle-btn, .topbar .repeat-btn { display:none !important; }
+    .menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
+  }
+  @media (min-width: 681px) { .menu-toggle { display:none !important; } .nav-pop { display:none !important; } }
+.syl-board { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; padding:8px 16px 16px; align-content:center; }
+  .syl-tile { min-height:110px; font-size:clamp(32px, 4.5vw, 52px); }
+  .syl-pager { display:flex; justify-content:center; align-items:center; gap:12px; font-weight:900; font-size:20px; }
+  @media (max-width: 680px) { .syl-board { grid-template-columns:repeat(3, minmax(0, 1fr)); } .syl-tile { min-height:84px; } }
+</style>
+</head>
+<body>
+<div id="accessGate" hidden>
+  <form id="accessForm" autocomplete="off">
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <label for="accessCode">Κωδικός πρόσβασης</label>
+    <input id="accessCode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" />
+    <button type="submit">Άνοιγμα</button>
+    <p id="accessMsg" role="status"></p>
+  </form>
+</div>
+<style>
+#accessGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff9ef,#eef6ff);padding:20px}
+#accessGate[hidden]{display:none!important}
+#accessForm{width:min(340px,92vw);background:#fff;border:2px solid #dbeafe;border-radius:24px;box-shadow:0 16px 40px rgba(30,41,59,.12);padding:28px 22px 22px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#accessForm .gate-lock{font-size:42px;line-height:1;margin-bottom:10px}
+#accessForm label{display:block;font-size:1.25rem;font-weight:800;color:#1e293b;margin-bottom:14px}
+#accessForm input{width:100%;font-size:1.6rem;letter-spacing:.4em;text-align:center;padding:12px 10px;border:2px solid #cbd5e1;border-radius:14px;outline:none}
+#accessForm input:focus{border-color:#2563eb}
+#accessForm button{margin-top:12px;width:100%;border:0;border-radius:14px;background:#0f766e;color:#fff;font-size:1.05rem;font-weight:800;padding:12px;cursor:pointer}
+#accessMsg{min-height:1.2em;margin:10px 0 0;color:#b45309;font-weight:700}
+#accessForm.shake{animation:gateShake .35s}
+@keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<script>
+(function(){
+  var gate=document.getElementById('accessGate');
+  var form=document.getElementById('accessForm');
+  var input=document.getElementById('accessCode');
+  var msg=document.getElementById('accessMsg');
+  var unlocked=false;
+  try { unlocked = localStorage.getItem('praxitelis_unlocked') === '0101'; } catch (e) { unlocked = false; }
+  function openGate(){ gate.hidden=false; document.documentElement.style.overflow='hidden'; setTimeout(function(){ input.focus(); }, 30); }
+  function closeGate(){ gate.hidden=true; document.documentElement.style.overflow=''; }
+  if (unlocked) closeGate(); else openGate();
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if ((input.value || '').trim() === '0101') {
+      try { localStorage.setItem('praxitelis_unlocked', '0101'); } catch (e) {}
+      msg.textContent='';
+      closeGate();
+    } else {
+      msg.textContent='Δοκίμασε ξανά';
+      form.classList.remove('shake');
+      void form.offsetWidth;
+      form.classList.add('shake');
+      input.value='';
+      input.focus();
+    }
+  });
+})();
+</script>
+
+<canvas id="fx"></canvas>
+
+<section id="start" class="screen active">
+  <div class="hero-art" id="startArt"></div>
+  <h1 class="title-big">Οικογένεια & Φίλοι</h1>
+  <button class="big-go" id="goBtn"><span id="startPhrase">Πάμε να παίξουμε, Πραξιτέλη!</span></button>
+  <button class="settings-btn" data-settings aria-label="Ρυθμίσεις">⚙️</button>
+</section>
+
+<section id="home" class="screen">
+  <div class="home-head">
+    <div class="home-mini" id="homeArt"></div>
+    <h1 class="home-title">Γεια σου <span class="voc">Πραξιτέλη</span>! Διάλεξε παιχνίδι:</h1>
+  </div>
+  <div class="menu-grid">
+    <button class="mcard g1" data-go="sounds">
+      <div class="micon" id="menuArt1"></div>
+      <div class="mlabel">Πάτα και άκου!</div>
+    </button>
+    <button class="mcard g4" data-go="syllables">
+      <div class="micon">🔤</div>
+      <div class="mlabel">Πάτα τις συλλαβές!</div>
+    </button>
+    <button class="mcard g5" data-go="findsyl">
+      <div class="micon">👂</div>
+      <div class="mlabel">Βρες τη συλλαβή!</div>
+    </button>
+    <button class="mcard g2" data-go="build">
+      <div class="micon">🧩</div>
+      <div class="mlabel">Φτιάξε τη λέξη!</div>
+    </button>
+    <button class="mcard g3" data-go="find">
+      <div class="micon" id="menuArt3"></div>
+      <div class="mlabel">Βρες την εικόνα!</div>
+    </button>
+    <button class="mcard g6" data-go="wheel">
+      <div class="micon">🎡</div>
+      <div class="mlabel">Γύρνα τον τροχό!</div>
+    </button>
+  </div>
+</section>
+
+<section id="sounds" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--blue)">Πάτα και άκου!</div>
+    <button class="shuffle-btn" id="shuffleSounds">🔀 Ανακάτεμα</button>
+  </div>
+  <div class="toolbar" id="catTabs"></div>
+  <div class="cards-wrap"><div class="cards-grid" id="soundCards"></div></div>
+</section>
+
+<section id="build" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" id="game2Banner" style="background:var(--yellow);color:#3D2600">Φτιάξε τη λέξη!</div>
+    <button class="repeat-btn" data-repeat aria-label="Επανάληψη">🔁 <span class='rtxt'>Επανάληψη</span></button>
+
+    <button class="shuffle-btn" id="shuffleBuild">🔀 Ανακάτεμα</button>
+  </div>
+  <div class="make-stage">
+    <div class="make-top">
+      <div id="makeArt"></div>
+      </div>
+    <div id="makeWord"></div>
+    <div id="makeSlots"></div>
+    <div id="makeTiles"></div>
+    <div class="make-foot">
+      <button class="action-btn" id="makeNext" style="background:linear-gradient(180deg,#34D399,#159957);box-shadow:0 5px 0 #0F6E3E">Επόμενο!</button>
+    </div>
+  </div>
+</section>
+
+<section id="find" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--red)">Βρες την εικόνα!</div>
+    <div class="stars" id="findStars"></div>
+    <button class="repeat-btn" data-repeat aria-label="Επανάληψη">🔁 <span class="rtxt">Επανάληψη</span></button>
+    <button class="shuffle-btn" id="shuffleFind">🔀 Νέος γύρος</button>
+  </div>
+  <div class="find-grid" id="findGrid"></div>
+</section>
+
+<section id="wheel" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--purple)">Τροχός της τύχης!</div>
+    <button class="repeat-btn" data-repeat aria-label="Επανάληψη">🔁 <span class="rtxt">Επανάληψη</span></button>
+    <button class="shuffle-btn" id="shuffleWheel">🔀 Νέος τροχός</button>
+  </div>
+  <div class="wheel-layout">
+    <div class="wheel-col">
+      <div class="wheel-box">
+        <div class="wheel-pointer"></div>
+        <svg id="wheelSvg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <button class="spin-btn" id="spinBtn">🎡 Γύρνα τον τροχό!</button>
+    </div>
+    <div class="wheel-result" id="wheelResult">
+      <div class="wr-hint">Πάτα «Γύρνα τον τροχό!», <span class="voc">Πραξιτέλη</span>!</div>
+    </div>
+  </div>
+</section>
+
+<section id="box" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--teal)">Άνοιξε το κουτί!</div>
+    <button class="repeat-btn" data-repeat aria-label="Επανάληψη">🔁 <span class="rtxt">Επανάληψη</span></button>
+    <button class="shuffle-btn" id="shuffleBox">🔀 Νέα κουτιά</button>
+  </div>
+  <div class="box-grid" id="boxGrid"></div>
+</section>
+
+
+<section id="syllables" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--teal)">Πάτα τις συλλαβές!</div>
+  </div>
+  <div class="syl-pager"><span id="sylProgress"></span><button type="button" class="shuffle-btn" id="sylNext">Επόμενες 12!</button></div>
+  <div class="cards-wrap"><div class="syl-board" id="sylBoard"></div></div>
+</section>
+
+<section id="findsyl" class="screen">
+  <div class="topbar">
+    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
+    <div class="banner" style="background:var(--purple)">Βρες τη συλλαβή!</div>
+    <div class="stars" id="findSylStars"></div>
+  </div>
+  <div class="find-grid" id="findSylGrid"></div>
+</section>
+
+<div id="cele">
+  <div class="cele-box">
+    <div class="cele-art" id="celeArt"></div>
+    <h2>Μπράβο, <span class="voc">Πραξιτέλη</span>! 🌟</h2>
+    <button class="action-btn" id="celeAgain">Πάμε ξανά!</button>
+  </div>
+</div>
+
+<div id="settings">
+  <div class="settings-box">
+    <h2>Ρυθμίσεις</h2>
+    <label>Ταχύτητα ομιλίας</label>
+    <div class="rate-row" id="rateRow"></div>
+    <label for="childName">Πώς να σε λέω;</label>
+    <input id="childName" type="text" maxlength="24" value="Πραξιτέλη" placeholder="π.χ. Πραξιτέλη, Παναγιώτη" autocomplete="off">
+        <label>Φωνή</label>
+    <div class="rate-row" id="voiceRow">
+      <button class="rate-btn" type="button" data-voice="maria">Κυρία Μαρία</button>
+      <button class="rate-btn" type="button" data-voice="nikos">Κύριος Νίκος</button>
+    </div>
+    <label>Θέμα / Φωτεινότητα</label>
+    <div class="rate-row" id="themeRow">
+      <button class="rate-btn" type="button" data-theme="light">Φωτεινό (Light)</button>
+      <button class="rate-btn" type="button" data-theme="dark">Σκοτεινό (Dark)</button>
+    </div>
+    <button class="action-btn" id="settingsClose">Κλείσιμο</button>
+  </div>
+</div>
+
+<script>
+let voiceName = "maria";
+try { const savedVoice = localStorage.getItem("telis_voice"); if (savedVoice === "nikos" || savedVoice === "maria") voiceName = savedVoice; } catch (e) {}
+function voiceSrc(key) {
+  return "audio/" + voiceName + "/" + key + ".mp3";
+}
+const AUDIO = {"again": "again", "bravo_fantastikos": "bravo_fantastikos", "bravo_kataferes": "bravo_kataferes", "bravo_katapliktikos": "bravo_katapliktikos", "bravo_mporeis": "bravo_mporeis", "bravo_ola": "bravo_ola", "bravo_praxiteli": "bravo_praxiteli", "bravo_teleia": "bravo_teleia", "done_all": "done_all", "find_aderfi": "find_aderfi", "find_aderfos": "find_aderfos", "find_babas": "find_babas", "find_eggoni": "find_eggoni", "find_eggonos": "find_eggonos", "find_fili": "find_fili", "find_filos": "find_filos", "find_geitonas": "find_geitonas", "find_giagia": "find_giagia", "find_mama": "find_mama", "find_morouli": "find_morouli", "find_nana": "find_nana", "find_nona": "find_nona", "find_nonos": "find_nonos", "find_oikogeneia": "find_oikogeneia", "find_pappous_bob": "find_pappous_bob", "find_pappous_praxitelis": "find_pappous_praxitelis", "find_theia": "find_theia", "find_theios": "find_theios", "find_xaderfi": "find_xaderfi", "find_xaderfos": "find_xaderfos", "menu_find": "menu_find", "menu_sounds": "menu_sounds", "menu_wheel": "menu_wheel", "retry_prospathise": "retry_prospathise", "retry_sxedon": "retry_sxedon", "syl_a": "syl_a", "syl_bob": "syl_bob", "syl_der": "syl_der", "syl_der2": "syl_der2", "syl_eg": "syl_eg", "syl_fi2": "syl_fi2", "syl_fi3": "syl_fi3", "syl_fos2": "syl_fos2", "syl_fos3": "syl_fos3", "syl_ge2": "syl_ge2", "syl_gei2": "syl_gei2", "syl_gia": "syl_gia", "syl_gia2": "syl_gia2", "syl_go": "syl_go", "syl_ko2": "syl_ko2", "syl_ksa": "syl_ksa", "syl_ksa2": "syl_ksa2", "syl_li": "syl_li", "syl_li2": "syl_li2", "syl_lis2": "syl_lis2", "syl_los": "syl_los", "syl_ma": "syl_ma", "syl_ma2": "syl_ma2", "syl_mo3": "syl_mo3", "syl_mpa": "syl_mpa", "syl_mpa2s": "syl_mpa2s", "syl_na": "syl_na", "syl_na2": "syl_na2", "syl_na3": "syl_na3", "syl_nas": "syl_nas", "syl_nei": "syl_nei", "syl_ni": "syl_ni", "syl_no": "syl_no", "syl_no2s": "syl_no2s", "syl_oi": "syl_oi", "syl_os": "syl_os", "syl_pap": "syl_pap", "syl_pous": "syl_pous", "syl_pra": "syl_pra", "syl_rou": "syl_rou", "syl_te": "syl_te", "syl_thei": "syl_thei", "syl_to": "syl_to", "syl_xi3": "syl_xi3", "w_aderfi": "w_aderfi", "w_aderfos": "w_aderfos", "w_babas": "w_babas", "w_eggoni": "w_eggoni", "w_eggonos": "w_eggonos", "w_fili": "w_fili", "w_filos": "w_filos", "w_geitonas": "w_geitonas", "w_giagia": "w_giagia", "w_mama": "w_mama", "w_morouli": "w_morouli", "w_nana": "w_nana", "w_nona": "w_nona", "w_nonos": "w_nonos", "w_oikogeneia": "w_oikogeneia", "w_pappous_bob": "w_pappous_bob", "w_pappous_praxitelis": "w_pappous_praxitelis", "w_theia": "w_theia", "w_theios": "w_theios", "w_xaderfi": "w_xaderfi", "w_xaderfos": "w_xaderfos", "welcome_m3": "welcome_m3"};
+const SVG = {"aderfi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 48) scale(0.68)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M70 86 Q78 62 100 60 Q124 62 132 86 Q116 72 100 72 Q84 72 70 86 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<g transform=\"translate(128 62)\"><ellipse cx=\"-10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><ellipse cx=\"10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#B91C1C\"/></g><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#FB7185\"/>\n</g>\n</svg>", "aderfos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 8) scale(0.92)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M58 92 Q62 50 100 48 Q140 50 144 94 Q128 68 100 66 Q74 68 58 92 Z\" fill=\"#4A2C1A\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#22C55E\"/>\n</g>\n</svg>", "babas": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinBabas\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinBabas)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinBabas)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinBabas)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 96 Q58 48 100 46 Q144 48 146 98 Q132 70 100 68 Q70 70 56 96 Z\" fill=\"#4A2C1A\"/>\n<path d=\"M62 78 Q100 58 140 80\" fill=\"none\" stroke=\"#3A2214\" stroke-width=\"3\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M90 126 Q100 134 110 126\" fill=\"none\" stroke=\"#B4534A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M92 146 Q100 143 108 146 Q109 158 100 162 Q91 158 92 146 Z\" fill=\"#3B2418\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#3B82F6\"/>\n</g>\n</svg>", "eggoni": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 42) scale(0.72)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M70 86 Q78 62 100 60 Q124 62 132 86 Q116 72 100 72 Q84 72 70 86 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<g transform=\"translate(128 62)\"><ellipse cx=\"-10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><ellipse cx=\"10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#B91C1C\"/></g><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#F472B6\"/>\n</g>\n</svg>", "eggonos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinEgg\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 8) scale(0.92)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinEgg)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinEgg)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinEgg)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M58 92 Q62 50 100 48 Q140 50 144 94 Q128 68 100 66 Q74 68 58 92 Z\" fill=\"#4A2C1A\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#22C55E\"/>\n</g>\n</svg>", "fili": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 10) scale(0.9)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M50 112 Q46 44 100 40 Q156 44 152 114 Q150 150 136 158 Q146 120 140 96 Q100 68 60 96 Q54 122 64 158 Q50 148 50 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#F472B6\"/>\n</g>\n</svg>", "filos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 8) scale(0.92)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M58 92 Q62 50 100 48 Q140 50 144 94 Q128 68 100 66 Q74 68 58 92 Z\" fill=\"#4A2C1A\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#0EA5E9\"/>\n</g>\n</svg>", "geitonas": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 96 Q58 48 100 46 Q144 48 146 98 Q132 70 100 68 Q70 70 56 96 Z\" fill=\"#4A2C1A\"/>\n<path d=\"M62 78 Q100 58 140 80\" fill=\"none\" stroke=\"#3A2214\" stroke-width=\"3\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#475569\"/>\n</g>\n</svg>", "giagia": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinGiagia\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinGiagia)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinGiagia)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinGiagia)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M50 112 Q46 44 100 40 Q156 44 152 114 Q150 150 136 158 Q146 120 140 96 Q100 68 60 96 Q54 122 64 158 Q50 148 50 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<g fill=\"none\" stroke=\"#44403C\" stroke-width=\"3\"><circle cx=\"84\" cy=\"108\" r=\"13\"/><circle cx=\"116\" cy=\"108\" r=\"13\"/><path d=\"M97 108 H103\"/><path d=\"M71 106 H60\"/><path d=\"M129 106 H140\"/></g><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#A855F7\"/>\n</g>\n</svg>", "home": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 30 L32 10 L56 30\" fill=\"none\" stroke=\"#E0A800\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M16 28 V52 H48 V28\" fill=\"#FFC928\" stroke=\"#E0A800\" stroke-width=\"4\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"36\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#1E88C8\"/></svg>", "mama": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinMama\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinMama)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinMama)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinMama)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M52 110 Q48 46 100 42 Q154 46 150 112 Q146 78 100 70 Q58 78 52 110 Z\" fill=\"#6B4226\"/>\n<path d=\"M52 108 Q46 150 58 168 Q70 140 66 112 Z\" fill=\"#6B4226\"/>\n<path d=\"M148 108 Q156 150 142 168 Q130 140 134 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#EC4899\"/>\n</g>\n</svg>", "morouli": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinMorouli\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 48) scale(0.68)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinMorouli)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinMorouli)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinMorouli)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M70 86 Q78 62 100 60 Q124 62 132 86 Q116 72 100 72 Q84 72 70 86 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<g transform=\"translate(128 62)\"><ellipse cx=\"-10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><ellipse cx=\"10\" cy=\"0\" rx=\"10\" ry=\"7\" fill=\"#DC2626\"/><circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#B91C1C\"/></g><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#FB7185\"/>\n</g>\n</svg>", "nana": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinNana\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinNana)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinNana)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinNana)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M50 112 Q46 44 100 40 Q156 44 152 114 Q150 150 136 158 Q146 120 140 96 Q100 68 60 96 Q54 122 64 158 Q50 148 50 112 Z\" fill=\"#E6C36A\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#F59E0B\"/>\n</g>\n</svg>", "nona": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M52 110 Q48 46 100 42 Q154 46 150 112 Q146 78 100 70 Q58 78 52 110 Z\" fill=\"#6B4226\"/>\n<path d=\"M52 108 Q46 150 58 168 Q70 140 66 112 Z\" fill=\"#6B4226\"/>\n<path d=\"M148 108 Q156 150 142 168 Q130 140 134 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#BE185D\"/>\n</g>\n</svg>", "nonos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 96 Q58 48 100 46 Q144 48 146 98 Q132 70 100 68 Q70 70 56 96 Z\" fill=\"#4A2C1A\"/>\n<path d=\"M62 78 Q100 58 140 80\" fill=\"none\" stroke=\"#3A2214\" stroke-width=\"3\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#1D4ED8\"/>\n</g>\n</svg>", "oikogeneia": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\">\n<ellipse cx=\"130\" cy=\"188\" rx=\"90\" ry=\"7\" fill=\"#E7D7B1\"/>\n</svg>", "pappoulis": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinBob\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinBob)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinBob)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinBob)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 104 Q54 88 66 84 Q62 104 60 118 Z\" fill=\"#E7E5E4\"/><path d=\"M144 104 Q146 88 134 84 Q138 104 140 118 Z\" fill=\"#E7E5E4\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M82 132 Q92 126 100 132 Q108 126 118 132 Q108 140 100 136 Q92 140 82 132 Z\" fill=\"#8A8178\" stroke=\"#6B625A\" stroke-width=\"1.2\"/><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#78716C\"/>\n</g>\n</svg>", "pappous": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><defs><radialGradient id=\"skinPap\" cx=\"38%\" cy=\"32%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#FFE6D2\"/><stop offset=\"55%\" stop-color=\"#F6D2B8\"/><stop offset=\"100%\" stop-color=\"#E8B896\"/></radialGradient></defs>\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinPap)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"url(#skinPap)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"url(#skinPap)\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 96 Q58 48 100 46 Q144 48 146 98 Q132 70 100 68 Q70 70 56 96 Z\" fill=\"#4A2C1A\"/>\n<path d=\"M62 78 Q100 58 140 80\" fill=\"none\" stroke=\"#3A2214\" stroke-width=\"3\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M78 96 Q84 94 90 96\" stroke=\"#D7A98A\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M110 96 Q116 94 122 96\" stroke=\"#D7A98A\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#64748B\"/>\n</g>\n</svg>", "theia": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M52 110 Q48 46 100 42 Q154 46 150 112 Q146 78 100 70 Q58 78 52 110 Z\" fill=\"#6B4226\"/>\n<path d=\"M52 108 Q46 150 58 168 Q70 140 66 112 Z\" fill=\"#6B4226\"/>\n<path d=\"M148 108 Q156 150 142 168 Q130 140 134 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#DB2777\"/>\n</g>\n</svg>", "theios": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 0) scale(1.0)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M56 96 Q58 48 100 46 Q144 48 146 98 Q132 70 100 68 Q70 70 56 96 Z\" fill=\"#4A2C1A\"/>\n<path d=\"M62 78 Q100 58 140 80\" fill=\"none\" stroke=\"#3A2214\" stroke-width=\"3\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#2563EB\"/>\n</g>\n</svg>", "xaderfi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 10) scale(0.9)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M50 112 Q46 44 100 40 Q156 44 152 114 Q150 150 136 158 Q146 120 140 96 Q100 68 60 96 Q54 122 64 158 Q50 148 50 112 Z\" fill=\"#6B4226\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#F472B6\"/>\n</g>\n</svg>", "xaderfos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\">\n<ellipse cx=\"100\" cy=\"206\" rx=\"62\" ry=\"8\" fill=\"#E7D7B1\" opacity=\".7\"/>\n<g transform=\"translate(0 8) scale(0.92)\" transform-origin=\"100 200\">\n<ellipse cx=\"58\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"142\" cy=\"108\" rx=\"10\" ry=\"14\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"52\" fill=\"#F6D2B8\" stroke=\"#E8B896\" stroke-width=\"2\"/>\n<path d=\"M58 92 Q62 50 100 48 Q140 50 144 94 Q128 68 100 66 Q74 68 58 92 Z\" fill=\"#4A2C1A\"/>\n<ellipse cx=\"84\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<ellipse cx=\"116\" cy=\"108\" rx=\"5\" ry=\"6\" fill=\"#3F2A1D\"/>\n<circle cx=\"86\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<circle cx=\"118\" cy=\"106\" r=\"1.6\" fill=\"#fff\"/>\n<path d=\"M92 128 Q100 136 108 128\" fill=\"none\" stroke=\"#C46A62\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M96 118 Q100 122 104 118\" fill=\"none\" stroke=\"#E8B896\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M48 188 Q100 150 152 188 L160 214 L40 214 Z\" fill=\"#14B8A6\"/>\n</g>\n</svg>"};
+const SYL_KEYS = {"μα": "syl_ma", "μά": "syl_ma2", "μπα": "syl_mpa", "μπάς": "syl_mpa2s", "μω": "syl_mo3", "ρού": "syl_rou", "λι": "syl_li", "α": "syl_a", "δερ": "syl_der", "φή": "syl_fi2", "φός": "syl_fos2", "οι": "syl_oi", "κο": "syl_ko2", "γέ": "syl_ge2", "νει": "syl_nei", "εγ": "syl_eg", "γο": "syl_go", "νός": "syl_no2s", "νή": "syl_ni", "παπ": "syl_pap", "πούς": "syl_pous", "Πρα": "syl_pra", "ξι": "syl_xi3", "τέ": "syl_te", "λης": "syl_lis2", "για": "syl_gia", "γιά": "syl_gia2", "Νά": "syl_na3", "να": "syl_na", "Μπομπ": "syl_bob", "θεί": "syl_thei", "ος": "syl_os", "ξά": "syl_ksa2", "φος": "syl_fos3", "ξα": "syl_ksa", "δέρ": "syl_der2", "φη": "syl_fi2", "νο": "syl_no", "νά": "syl_na2", "φί": "syl_fi3", "λος": "syl_los", "λη": "syl_li2", "γεί": "syl_gei2", "το": "syl_to", "νας": "syl_nas"};
+const WORDS = [{"id": "mama", "word": "μαμά", "syl": ["μα", "μά"], "art": "mama", "cat": "home", "color": "#FFE4EA"}, {"id": "babas", "word": "μπαμπάς", "syl": ["μπα", "μπάς"], "art": "babas", "cat": "home", "color": "#E4EEFF"}, {"id": "morouli", "word": "μωρούλι", "syl": ["μω", "ρού", "λι"], "art": "morouli", "cat": "home", "color": "#FFE8F2"}, {"id": "aderfi", "word": "αδερφή", "syl": ["α", "δερ", "φή"], "art": "aderfi", "cat": "home", "color": "#FFE8F1"}, {"id": "aderfos", "word": "αδερφός", "syl": ["α", "δερ", "φός"], "art": "aderfos", "cat": "home", "color": "#E5F8EC"}, {"id": "oikogeneia", "word": "οικογένεια", "syl": ["οι", "κο", "γέ", "νει", "α"], "art": "oikogeneia", "cat": "home", "color": "#FFF0E4"}, {"id": "eggonos", "word": "εγγονός", "syl": ["εγ", "γο", "νός"], "art": "eggonos", "cat": "home", "color": "#FEF3C7"}, {"id": "eggoni", "word": "εγγονή", "syl": ["εγ", "γο", "νή"], "art": "eggoni", "cat": "home", "color": "#EEE8FF"}, {"id": "pappous_praxitelis", "word": "παππούς Πραξιτέλης", "syl": ["παπ", "πούς", "Πρα", "ξι", "τέ", "λης"], "art": "pappous", "cat": "relatives", "color": "#F1F1F1"}, {"id": "giagia", "word": "γιαγιά", "syl": ["για", "γιά"], "art": "giagia", "cat": "relatives", "color": "#F6E9FF"}, {"id": "nana", "word": "Νάνα", "syl": ["Νά", "να"], "art": "nana", "cat": "relatives", "color": "#FFF4C8"}, {"id": "pappous_bob", "word": "παππούς Μπομπ", "syl": ["παπ", "πούς", "Μπομπ"], "art": "pappoulis", "cat": "relatives", "color": "#F3F0EA"}, {"id": "theios", "word": "θείος", "syl": ["θεί", "ος"], "art": "theios", "cat": "relatives", "color": "#E4F7F4"}, {"id": "theia", "word": "θεία", "syl": ["θεί", "α"], "art": "theia", "cat": "relatives", "color": "#FFE6EC"}, {"id": "xaderfos", "word": "ξάδερφος", "syl": ["ξά", "δερ", "φος"], "art": "xaderfos", "cat": "relatives", "color": "#E5F6FF"}, {"id": "xaderfi", "word": "ξαδέρφη", "syl": ["ξα", "δέρ", "φη"], "art": "xaderfi", "cat": "relatives", "color": "#FFF0E0"}, {"id": "nonos", "word": "νονός", "syl": ["νο", "νός"], "art": "nonos", "cat": "relatives", "color": "#E8EEFF"}, {"id": "nona", "word": "νονά", "syl": ["νο", "νά"], "art": "nona", "cat": "relatives", "color": "#FDE7F1"}, {"id": "filos", "word": "φίλος", "syl": ["φί", "λος"], "art": "filos", "cat": "friends", "color": "#E6F8EA"}, {"id": "fili", "word": "φίλη", "syl": ["φί", "λη"], "art": "fili", "cat": "friends", "color": "#FFE8F2"}, {"id": "geitonas", "word": "γείτονας", "syl": ["γεί", "το", "νας"], "art": "geitonas", "cat": "friends", "color": "#FFF3D6"}];
+const SOUNDS_STRIP = [{"label": "μπα", "audio_key": "syl_mpa", "kind": "cluster"}, {"label": "μπάς", "audio_key": "syl_mpa2s", "kind": "cluster"}, {"label": "Πρα", "audio_key": "syl_pra", "kind": "cluster"}, {"label": "Μπομπ", "audio_key": "syl_bob", "kind": "cluster"}, {"label": "ρού", "audio_key": "syl_rou", "kind": "digraph"}, {"label": "οι", "audio_key": "syl_oi", "kind": "digraph"}, {"label": "νει", "audio_key": "syl_nei", "kind": "digraph"}, {"label": "πούς", "audio_key": "syl_pous", "kind": "digraph"}, {"label": "θεί", "audio_key": "syl_thei", "kind": "digraph"}, {"label": "γεί", "audio_key": "syl_gei2", "kind": "digraph"}];
+const CATEGORIES = [{"id": "home", "label": "Στο Σπίτι"}, {"id": "relatives", "label": "Συγγενείς"}, {"id": "friends", "label": "Φίλοι"}];
+const WELCOME_KEY = "welcome_m3";
+const HERO_SVG = "oikogeneia";
+const GAME2_THEME = {"emoji": "💛", "scene": "linear-gradient(180deg,#FFF1F2 0%,#FFF4D6 100%)", "banner": "#FB7185"};
+
+const byId = Object.fromEntries(WORDS.map(w => [w.id, w]));
+
+let speechRate = 1;
+let childName = "Πραξιτέλη";
+let lastPrompt = null;
+const RATE_PRESETS = [0.75, 0.85, 1, 1.15, 1.25];
+function vocativeOf(name) {
+  const n = (name || "").trim();
+  if (!n || n === "Πραξιτέλης" || n === "Πραξιτέλη") return "Πραξιτέλη";
+  return n;
+}
+function isDefaultChild() {
+  const n = (childName || "").trim();
+  return !n || n === "Πραξιτέλης" || n === "Πραξιτέλη";
+}
+function applyChildName() {
+  const v = vocativeOf(childName);
+  startButtonText();
+  document.querySelectorAll(".voc").forEach(el => { el.textContent = v; });
+  document.querySelectorAll(".wr-hint").forEach(el => {
+    if (el.textContent.includes("Γύρνα τον τροχό")) el.textContent = "Πάτα «Γύρνα τον τροχό!», " + v + "!";
+  });
+}
+function speakGreek(text) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "el-GR";
+    u.rate = speechRate;
+    const voices = speechSynthesis.getVoices() || [];
+    const greek = voices.find(v => (v.lang || "").toLowerCase().startsWith("el"));
+    if (greek) u.voice = greek;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function playWelcome() {
+  if (isDefaultChild()) playKey(WELCOME_KEY);
+  else speakGreek("Γεια σου " + vocativeOf(childName) + "! Πάμε να παίξουμε!");
+}
+function rememberPrompt(keys) {
+  lastPrompt = { kind: "keys", keys: keys.filter(Boolean) };
+}
+function repeatCurrent() {
+  const active = document.querySelector(".screen.active");
+  const id = active ? active.id : "";
+  if (id === "build" && typeof currentBuild === "function") {
+    playKey("w_" + currentBuild().id);
+    return;
+  }
+  if (id === "find" && typeof playFindPrompt === "function") {
+    playFindPrompt(false);
+    return;
+  }
+  if (id === "wheel") {
+    const w = document.querySelector("#wheelResult .wr-word");
+    if (w && lastPrompt && lastPrompt.kind === "keys") { playSeq(lastPrompt.keys); return; }
+    playKey("menu_wheel");
+    return;
+  }
+  if (lastPrompt && lastPrompt.kind === "keys" && lastPrompt.keys.length) {
+    playSeq(lastPrompt.keys);
+    return;
+  }
+  if (id === "sounds") playKey("menu_sounds");
+  if (id === "box") playKey("menu_box");
+}
+function loadSettings() {
+  try {
+    const r = parseFloat(localStorage.getItem("telis_speech_rate") || "1");
+    if (RATE_PRESETS.includes(r)) speechRate = r;
+    const n = localStorage.getItem("telis_child_name");
+    if (n) childName = n;
+  } catch (e) {}
+}
+function saveSettings() {
+  try {
+    localStorage.setItem("telis_speech_rate", String(speechRate));
+    localStorage.setItem("telis_child_name", childName);
+  } catch (e) {}
+}
+function renderRates() {
+  const row = document.getElementById("rateRow");
+  row.innerHTML = "";
+  RATE_PRESETS.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "rate-btn" + (speechRate === r ? " active" : "");
+    b.type = "button";
+    b.dataset.rate = String(r);
+    b.textContent = r.toFixed(2).replace(/0$/, "") + "×";
+    if (r === 1) b.textContent = "1.0×";
+    b.addEventListener("click", () => {
+      speechRate = r;
+      saveSettings();
+      renderRates();
+    });
+    row.appendChild(b);
+  });
+}
+function openSettings() {
+  document.getElementById("childName").value = childName || "Πραξιτέλη";
+  renderRates();
+  document.getElementById("settings").classList.add("show");
+}
+function closeSettings() {
+  const typed = document.getElementById("childName").value.trim();
+  childName = typed || "Πραξιτέλη";
+  saveSettings();
+  applyChildName();
+  document.getElementById("settings").classList.remove("show");
+}
+
+const START_PHRASE = "Πάμε να παίξουμε με την οικογένεια, Πραξιτέλη!";
+function startButtonText() {
+  const v = vocativeOf(childName);
+  let phrase = START_PHRASE || "Πάμε να παίξουμε, Πραξιτέλη!";
+  phrase = phrase.replace(/Πραξιτέλη/g, v);
+  const el = document.getElementById("startPhrase");
+  if (el) el.textContent = phrase;
+}
+function praiseKey() {
+  const pool = ["bravo_ola","bravo_mporeis","bravo_katapliktikos","bravo_fantastikos","bravo_teleia","bravo_kataferes"];
+  if (isDefaultChild()) pool.unshift("bravo_praxiteli");
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function retryKey() {
+  return Math.random() < 0.5 ? "retry_sxedon" : "retry_prospathise";
+}
+let themeMode = "light";
+function applyTheme() {
+  document.body.classList.toggle("dark", themeMode === "dark");
+  document.querySelectorAll("[data-theme]").forEach(b => b.classList.toggle("active", b.dataset.theme === themeMode));
+}
+function setupNav() {
+  document.querySelectorAll(".topbar").forEach(bar => {
+    if (bar.dataset.navReady) return;
+    bar.dataset.navReady = "1";
+    const book = document.createElement("button");
+    book.className = "book-btn"; book.type = "button"; book.textContent = "📖"; book.setAttribute("aria-label", "Μαθήματα");
+    book.addEventListener("click", () => { window.location.href = "index.html"; });
+    const setb = document.createElement("button");
+    setb.className = "nav-settings"; setb.type = "button"; setb.textContent = "⚙️"; setb.setAttribute("aria-label", "Ρυθμίσεις");
+    setb.addEventListener("click", () => openSettings());
+    const home = bar.querySelector("[data-home]");
+    if (home && home.nextSibling) { home.after(book); book.after(setb); }
+    else { bar.prepend(setb); bar.prepend(book); }
+    if (!bar.querySelector(".repeat-btn")) {
+      const rep = document.createElement("button");
+      rep.className = "repeat-btn"; rep.type = "button"; rep.dataset.repeat = "1";
+      rep.innerHTML = "🔁 <span class='rtxt'>Επανάληψη</span>";
+      bar.appendChild(rep);
+    }
+    if (!bar.querySelector(".shuffle-btn")) {
+      const sh = document.createElement("button");
+      sh.className = "shuffle-btn"; sh.type = "button"; sh.textContent = "🔀 Ανακάτεμα";
+      sh.addEventListener("click", () => {
+        const id = bar.closest("section")?.id;
+        if (id === "sounds") { soundsOrder = shuffle(WORDS); renderSounds(); }
+        if (id === "syllables") dealSyllableDeck(true);
+        if (id === "findsyl") startFindSyl();
+      });
+      bar.appendChild(sh);
+    }
+    const toggle = document.createElement("button");
+    toggle.className = "menu-toggle"; toggle.type = "button"; toggle.textContent = "☰"; toggle.setAttribute("aria-label", "Μενού");
+    const pop = document.createElement("div");
+    pop.className = "nav-pop";
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = pop.classList.contains("open");
+      document.querySelectorAll(".nav-pop").forEach(p => p.classList.remove("open"));
+      if (!open) {
+        pop.innerHTML = "";
+        const add = (label, fn) => { const b=document.createElement("button"); b.type="button"; b.className="shuffle-btn"; b.textContent=label; b.addEventListener("click", fn); pop.appendChild(b); };
+        add("📖 Μαθήματα", () => { window.location.href = "index.html"; });
+        add("⚙️ Ρυθμίσεις", () => openSettings());
+        const sh = bar.querySelector(".shuffle-btn");
+        if (sh) add("🔀 Ανακάτεμα", () => sh.click());
+        const rp = bar.querySelector("[data-repeat]");
+        if (rp) add("🔁 Επανάληψη", () => rp.click());
+        pop.classList.add("open");
+      }
+    });
+    bar.appendChild(toggle);
+    bar.appendChild(pop);
+  });
+}
+function stripAccent(s) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC").toLowerCase();
+}
+function uniqueSyllables() {
+  const seen = [];
+  const keys = new Set();
+  WORDS.forEach(w => w.syl.forEach(s => {
+    const k = stripAccent(s);
+    if (!keys.has(k)) { keys.add(k); seen.push(s); }
+  }));
+  return seen;
+}
+let sylDeck = [], sylDeckPos = 0;
+document.getElementById("sylNext")?.addEventListener("click", () => {
+  sylDeckPos += 12;
+  if (sylDeckPos >= sylDeck.length) { sylDeck = shuffle(uniqueSyllables()); sylDeckPos = 0; }
+  renderSyllableBoard();
+});
+function dealSyllableDeck(reshuffle) {
+  if (reshuffle || !sylDeck.length || sylDeckPos >= sylDeck.length) {
+    sylDeck = shuffle(uniqueSyllables());
+    sylDeckPos = 0;
+  }
+  renderSyllableBoard();
+}
+function renderSyllableBoard() {
+  const board = document.getElementById("sylBoard");
+  if (!board) return;
+  if (!sylDeck.length) { sylDeck = shuffle(uniqueSyllables()); sylDeckPos = 0; }
+  board.innerHTML = "";
+  const page = sylDeck.slice(sylDeckPos, sylDeckPos + 12);
+  const start = sylDeckPos + 1;
+  const end = sylDeckPos + page.length;
+  const badge = document.getElementById("sylProgress");
+  if (badge) badge.textContent = start + "–" + end + " / " + sylDeck.length;
+  page.forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "syl-tile"; b.textContent = s;
+    b.addEventListener("click", () => playOneSyllable(b, s));
+    board.appendChild(b);
+  });
+}
+let findSylRounds = [], findSylIndex = 0, findSylScore = 0, findSylLock = false;
+function startFindSyl() {
+  const all = uniqueSyllables();
+  findSylRounds = shuffle(all).map(s => {
+    const others = shuffle(all.filter(x => x !== s)).slice(0, 3);
+    return { target: s, choices: shuffle([s, ...others]) };
+  });
+  findSylIndex = 0; findSylScore = 0;
+  renderFindSyl();
+}
+function renderFindSyl() {
+  audioSeq++;
+  findSylLock = false;
+  const grid = document.getElementById("findSylGrid");
+  const stars = document.getElementById("findSylStars");
+  if (!grid) return;
+  grid.innerHTML = "";
+  if (stars) {
+    stars.innerHTML = "";
+    for (let i = 0; i < findSylRounds.length; i++) stars.innerHTML += starSvg(i < findSylScore);
+  }
+  const r = findSylRounds[findSylIndex];
+  if (!r) return;
+  r.choices.forEach(ch => {
+    const btn = document.createElement("button");
+    btn.className = "findcard sylchoice";
+    btn.innerHTML = '<div class="flab">' + ch + '</div>';
+    btn.addEventListener("click", () => onFindSylTap(btn, ch, r));
+    grid.appendChild(btn);
+  });
+  const k = SYL_KEYS[r.target];
+  if (k) playKey(k);
+  rememberPrompt([k]);
+}
+async function onFindSylTap(btn, choice, round) {
+  if (findSylLock) return;
+  audioSeq++;
+  if (choice === round.target) {
+    findSylLock = true;
+    btn.classList.add("good");
+    findSylScore++;
+    await playKey(praiseKey());
+    findSylIndex++;
+    if (findSylIndex >= findSylRounds.length) {
+      document.getElementById("cele").classList.add("show");
+      playKey("done_all");
+    } else renderFindSyl();
+  } else {
+    btn.classList.add("wrong");
+    const seq = ++audioSeq;
+    setTimeout(() => btn.classList.remove("wrong"), 400);
+    const wrong = SYL_KEYS[choice];
+    const target = SYL_KEYS[round.target];
+    if (wrong) await playKey(wrong);
+    if (seq !== audioSeq) return;
+    await playKey(retryKey());
+    if (seq !== audioSeq) return;
+    await wait(150);
+    if (seq !== audioSeq) return;
+    if (target) await playKey(target);
+  }
+}
+
+loadSettings();
+
+let ac = null, currentAudio = null, playToken = 0;
+function unlockAudio() {
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+  } catch (e) {}
+}
+function tone(freq, start, dur, type = "sine", gain = 0.12) {
+  try {
+    unlockAudio();
+    if (!ac) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, ac.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(gain, ac.currentTime + start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + start + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(ac.currentTime + start); o.stop(ac.currentTime + start + dur + 0.02);
+  } catch (e) {}
+}
+function chime() { tone(523, 0, .14, "triangle", .12); tone(659, .09, .14, "triangle", .12); tone(784, .18, .22, "triangle", .13); }
+function wheelTick() { tone(880, 0, .035, "square", .045); }
+let audioWaiters = [];
+function clearSpeakingRed() {
+  document.querySelectorAll(".speaking-red").forEach(el => el.classList.remove("speaking-red"));
+}
+function stopVoice() {
+  playToken++;
+  if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {} currentAudio = null; }
+  const waiters = audioWaiters.splice(0);
+  waiters.forEach(fn => fn());
+}
+function playKeyUntilDone(key) {
+  return new Promise(res => {
+    const src = AUDIO[key] ? voiceSrc(key) : null;
+    if (!src) { res(false); return; }
+    stopVoice();
+    const my = playToken;
+    const a = new Audio(src);
+    a.playbackRate = speechRate;
+    a.preservesPitch = true;
+    a.webkitPreservesPitch = true;
+    a.mozPreservesPitch = true;
+    currentAudio = a;
+    let done = false;
+    const fin = (ok) => {
+      if (done) return;
+      done = true;
+      if (currentAudio === a) currentAudio = null;
+      res(ok && my === playToken);
+    };
+    audioWaiters.push(() => fin(false));
+    a.onended = () => fin(true);
+    a.onerror = () => fin(false);
+    const p = a.play();
+    if (p && p.catch) p.catch(() => fin(false));
+  });
+}
+let speakGen = 0;
+let audioSeq = 0;
+function cancelSpeakSequence() {
+  speakGen++;
+  clearSpeakingRed();
+  stopVoice();
+}
+async function playSyllablesThenWord(wordObj, card) {
+  speakGen++;
+  const gen = speakGen;
+  clearSpeakingRed();
+  stopVoice();
+  const pills = [...card.querySelectorAll(".syl")];
+  for (let i = 0; i < wordObj.syl.length; i++) {
+    if (gen !== speakGen) return;
+    clearSpeakingRed();
+    if (pills[i]) pills[i].classList.add("speaking-red");
+    const k = SYL_KEYS[wordObj.syl[i]];
+    await playKeyUntilDone(k);
+    if (gen !== speakGen) return;
+  }
+  clearSpeakingRed();
+  await wait(120);
+  if (gen !== speakGen) return;
+  await playKeyUntilDone("w_" + wordObj.id);
+}
+async function playOneSyllable(pill, syl) {
+  speakGen++;
+  const gen = speakGen;
+  clearSpeakingRed();
+  pill.classList.add("speaking-red");
+  const k = SYL_KEYS[syl];
+  if (k) await playKeyUntilDone(k);
+  if (gen === speakGen) pill.classList.remove("speaking-red");
+}
+function playKey(key) {
+  return new Promise(res => {
+    const src = AUDIO[key] ? voiceSrc(key) : null;
+    if (!src) { res(); return; }
+    if (!window.__replaying) lastPrompt = { kind: "keys", keys: [key] };
+    stopVoice();
+    const my = playToken;
+    const a = new Audio(src);
+    a.playbackRate = speechRate;
+    a.preservesPitch = true;
+    a.webkitPreservesPitch = true;
+    a.mozPreservesPitch = true;
+    currentAudio = a;
+    let done = false;
+    const fin = () => { if (!done) { done = true; if (currentAudio === a) currentAudio = null; res(); } };
+    a.onended = fin; a.onerror = fin;
+    const p = a.play();
+    if (p && p.catch) p.catch(fin);
+    setTimeout(fin, 7000);
+    if (my !== playToken) fin();
+  });
+}
+async function playSeq(keys) {
+  for (const k of keys) { if (k && AUDIO[k]) await playKey(k); }
+}
+
+const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
+let parts = [];
+function resizeFx() { canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener("resize", resizeFx); resizeFx();
+function burst(x, y) {
+  const cols = ["#FF6B6B","#FFD93D","#6BCB77","#4D96FF","#A855F7","#FF9F1C"];
+  for (let i = 0; i < 26; i++) {
+    const ang = Math.random() * Math.PI * 2, spd = 2.5 + Math.random() * 5.5;
+    parts.push({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd - 2.5, r: 4 + Math.random()*5, c: cols[i % cols.length], life: 1 });
+  }
+}
+function burstFrom(el) {
+  const b = el.getBoundingClientRect();
+  burst(b.left + b.width/2, b.top + b.height/2);
+}
+(function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  parts = parts.filter(p => p.life > 0.02);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life *= 0.96;
+    ctx.globalAlpha = p.life; ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+function show(id) {
+  speakGen++;
+  clearSpeakingRed();
+  stopVoice();
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+}
+
+document.getElementById("startArt").innerHTML = SVG[HERO_SVG] || "";
+document.getElementById("homeArt").innerHTML = SVG[HERO_SVG] || "";
+document.getElementById("menuArt1").innerHTML = SVG[WORDS[0].art] || "";
+document.getElementById("menuArt3").innerHTML = SVG[WORDS[1 % WORDS.length].art] || "";
+document.getElementById("celeArt").innerHTML = SVG[HERO_SVG] || "";
+document.querySelectorAll(".homebtn").forEach(b => { b.innerHTML = SVG.home; });
+
+document.getElementById("goBtn").addEventListener("click", () => {
+  unlockAudio(); chime(); show("home"); playWelcome();
+});
+document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => show("home")));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  const g = b.dataset.go;
+  show(g);
+  if (g === "sounds") { soundsOrder = shuffle(WORDS); renderSounds(); playKey("menu_sounds"); }
+  if (g === "build") { startBuild(true); }
+  if (g === "find") { startFind(true); }
+  if (g === "syllables") { dealSyllableDeck(true); }
+  if (g === "findsyl") { startFindSyl(); }
+  if (g === "wheel") { initWheel(); playKey("menu_wheel"); }
+  if (g === "box") { initBoxes(); playKey("menu_box"); }
+}));
+
+/* GAME 1: SOUNDS */
+let activeCat = "all", soundsOrder = shuffle(WORDS);
+
+function renderSoundStrip() {
+  const el = document.getElementById("soundStrip");
+  if (!el) return;
+  el.innerHTML = "";
+  SOUNDS_STRIP.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "st " + (item.kind || "vowel");
+    btn.textContent = item.label;
+    btn.dataset.sound = item.label;
+    btn.addEventListener("click", () => {
+      btn.classList.add("pop"); setTimeout(() => btn.classList.remove("pop"), 220);
+      playKey(item.audio_key);
+    });
+    el.appendChild(btn);
+  });
+}
+renderSoundStrip();
+
+function renderCatTabs() {
+  const el = document.getElementById("catTabs");
+  el.innerHTML = "";
+  const allCats = [{ id: "all", label: "Όλα (" + WORDS.length + ")" }, ...CATEGORIES];
+  allCats.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "catbtn" + (activeCat === c.id ? " active" : "");
+    btn.dataset.cat = c.id;
+    btn.textContent = c.label;
+    btn.addEventListener("click", () => {
+      activeCat = c.id; renderCatTabs(); renderSounds();
+    });
+    el.appendChild(btn);
+  });
+}
+renderCatTabs();
+
+function wordBreaks(wordObj) {
+  const breaks = new Set();
+  const parts = String(wordObj.word || "").split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return breaks;
+  let acc = "";
+  let pi = 0;
+  wordObj.syl.forEach((s, i) => {
+    acc += s;
+    if (pi < parts.length - 1 && acc.length >= parts.slice(0, pi + 1).join("").length) {
+      breaks.add(i);
+      pi += 1;
+      acc = "";
+    }
+  });
+  return breaks;
+}
+
+function makeSylPills(wordObj) {
+  const wrap = document.createElement("div");
+  wrap.className = "syls" + (wordObj.syl.length >= 7 ? " s7" : wordObj.syl.length >= 5 ? " s5" : wordObj.syl.length === 4 ? " s4" : "");
+  const breaks = wordBreaks(wordObj);
+  wordObj.syl.forEach((s, i) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "syl";
+    pill.dataset.syl = s;
+    pill.textContent = s;
+    if (breaks.has(i)) pill.classList.add("word-end");
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playOneSyllable(pill, s);
+    });
+    wrap.appendChild(pill);
+  });
+  return wrap;
+}
+
+function renderSounds() {
+  const grid = document.getElementById("soundCards");
+  grid.innerHTML = "";
+  const list = activeCat === "all" ? soundsOrder : soundsOrder.filter(w => w.cat === activeCat);
+  list.forEach(w => {
+    const card = document.createElement("div");
+    card.className = "piccard";
+    card.dataset.word = w.id;
+    card.style.background = w.color || "#FFFDF5";
+    const pic = document.createElement("div");
+    pic.className = "pic";
+    pic.innerHTML = SVG[w.art] || "";
+    card.appendChild(pic);
+    card.appendChild(makeSylPills(w));
+    card.addEventListener("click", () => {
+      card.classList.add("pop"); setTimeout(() => card.classList.remove("pop"), 220);
+      playSyllablesThenWord(w, card);
+    });
+    grid.appendChild(card);
+  });
+}
+document.getElementById("shuffleSounds").addEventListener("click", () => {
+  soundsOrder = shuffle(WORDS); renderSounds(); chime();
+});
+
+/* GAME 2: BUILD THE WORD */
+let buildOrder = shuffle(WORDS.map(w => w.id)), buildPos = 0, buildNext = 0, buildLocked = false, buildAdvanceTimer = 0;
+function currentBuild() { return byId[buildOrder[buildPos]]; }
+function boing() { tone(180, 0, .12, "sine", .08); tone(120, .08, .14, "sine", .06); }
+function loadBuild() {
+  clearTimeout(buildAdvanceTimer);
+  buildLocked = false;
+  buildNext = 0;
+  const w = currentBuild();
+  document.getElementById("makeArt").innerHTML = SVG[w.art] || "";
+  document.getElementById("makeWord").textContent = "";
+  const slots = document.getElementById("makeSlots");
+  slots.innerHTML = "";
+  const breaks = wordBreaks(w);
+  w.syl.forEach((syl, i) => {
+    const slot = document.createElement("div");
+    slot.className = "slot" + (breaks.has(i) ? " word-end" : "");
+    slot.dataset.i = i;
+    slots.appendChild(slot);
+  });
+  const tiles = document.getElementById("makeTiles");
+  tiles.innerHTML = "";
+  shuffle(w.syl.map((syl, i) => ({ syl, i }))).forEach(item => {
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.type = "button";
+    b.textContent = item.syl;
+    b.dataset.syl = item.syl;
+    b.addEventListener("click", () => tapBuildTile(b, item.syl));
+    tiles.appendChild(b);
+  });
+  document.getElementById("makeNext").classList.remove("show");
+}
+function startBuild(reshuffle) {
+  if (reshuffle) { buildOrder = shuffle(WORDS.map(w => w.id)); buildPos = 0; }
+  loadBuild();
+}
+function nextBuild() {
+  clearTimeout(buildAdvanceTimer);
+  buildPos = (buildPos + 1) % buildOrder.length;
+  loadBuild();
+}
+function tapBuildTile(btn, syl) {
+  if (buildLocked || btn.classList.contains("used")) return;
+  audioSeq++;
+  const w = currentBuild();
+  const expected = w.syl[buildNext];
+  if (syl !== expected) {
+    btn.classList.remove("bad");
+    void btn.offsetWidth;
+    btn.classList.add("bad");
+    setTimeout(() => btn.classList.remove("bad"), 300);
+    boing();
+    const wrongKey = SYL_KEYS[syl];
+    const targetKey = SYL_KEYS[expected];
+    if (wrongKey) playKey(wrongKey);
+    const seq = ++audioSeq;
+    setTimeout(() => { if (seq !== audioSeq) return; if (targetKey) playKey(targetKey); }, 250);
+    return;
+  }
+  btn.classList.add("used");
+  const slot = document.querySelector('#makeSlots .slot[data-i="' + buildNext + '"]');
+  slot.textContent = syl;
+  slot.classList.add("filled");
+  slot.classList.add("speaking-red");
+  const placedIndex = buildNext;
+  buildNext++;
+  const finished = buildNext >= w.syl.length;
+  if (finished) buildLocked = true;
+  (async () => {
+    if (SYL_KEYS[syl]) await playKey(SYL_KEYS[syl]);
+    slot.classList.remove("speaking-red");
+    if (!finished) return;
+    await wait(250);
+    document.getElementById("makeWord").textContent = w.word;
+    burstFrom(document.getElementById("makeSlots"));
+    chime();
+    await playKey("w_" + w.id);
+    await playKey(praiseKey());
+    document.getElementById("makeNext").classList.add("show");
+    buildAdvanceTimer = setTimeout(nextBuild, 1800);
+  })();
+}
+document.getElementById("makeArt").addEventListener("click", () => playKey("w_" + currentBuild().id));
+
+document.getElementById("makeNext").addEventListener("click", nextBuild);
+document.getElementById("shuffleBuild").addEventListener("click", () => { startBuild(true); chime(); });
+
+/* GAME 3: FIND */
+let findRounds = [], findIndex = 0, findScore = 0, findLock = false;
+function starSvg(filled) {
+  return '<svg viewBox="0 0 36 36"><polygon points="18,3 22.8,12.8 33.5,14.3 25.8,21.8 27.6,32.5 18,27.4 8.4,32.5 10.2,21.8 2.5,14.3 13.2,12.8" fill="' + (filled ? "#FBBF24" : "#E5E7EB") + '" stroke="#D97706" stroke-width="2"/></svg>';
+}
+function makeFindRounds() {
+  const rounds = [];
+  const picPool = shuffle(WORDS).slice(0, 7);
+  picPool.forEach(w => {
+    const others = shuffle(WORDS.filter(x => x.id !== w.id)).slice(0, 2).map(x => x.id);
+    rounds.push({ kind: "pic", target: w.id, prompt: w.find_key || ("find_" + w.id), choices: shuffle([w.id, ...others]) });
+  });
+
+  return shuffle(rounds);
+}
+function renderStars() {
+  const el = document.getElementById("findStars");
+  el.innerHTML = "";
+  const n = Math.min(findRounds.length, 10);
+  for (let i = 0; i < n; i++) el.innerHTML += starSvg(i < findScore);
+}
+function playFindPrompt(withMenu) {
+  const r = findRounds[findIndex];
+  if (!r) return;
+  const seq = [];
+  if (withMenu) seq.push("menu_find");
+  if (r.kind === "pic") seq.push(r.prompt);
+  else seq.push(r.say);
+  playSeq(seq);
+}
+function renderFind(withMenu) {
+  audioSeq++;
+  findLock = false;
+  renderStars();
+  const r = findRounds[findIndex];
+  const grid = document.getElementById("findGrid");
+  grid.innerHTML = "";
+  if (!r) return;
+  r.choices.forEach(ch => {
+    const btn = document.createElement("button");
+    btn.className = "findcard" + (r.kind === "syl" ? " sylchoice" : "");
+    btn.dataset.choice = ch;
+    if (r.kind === "pic") {
+      const w = byId[ch];
+      btn.style.background = w.color || "#fff";
+      btn.innerHTML = '<div class="fpic">' + (SVG[w.art] || "") + '</div><div class="flab">' + w.word + '</div>';
+    } else {
+      btn.innerHTML = '<div class="flab">' + ch + '</div>';
+    }
+    btn.addEventListener("click", () => onFindTap(btn, ch, r));
+    grid.appendChild(btn);
+  });
+  playFindPrompt(withMenu);
+}
+async function onFindTap(btn, choice, round) {
+  if (findLock) return;
+  audioSeq++;
+  if (choice === round.target) {
+    findLock = true;
+    btn.classList.add("good");
+    chime(); burstFrom(btn);
+    findScore++;
+    renderStars();
+    await playKey(praiseKey());
+    await wait(350);
+    findIndex++;
+    if (findIndex >= findRounds.length) {
+      document.getElementById("cele").classList.add("show");
+      playKey("done_all");
+    } else {
+      renderFind(false);
+    }
+  } else {
+    btn.classList.add("wrong");
+    const seq = ++audioSeq;
+    setTimeout(() => btn.classList.remove("wrong"), 400);
+    const spoken = round.kind === "pic" ? ("w_" + choice) : SYL_KEYS[choice];
+    const target = round.kind === "pic" ? ("w_" + round.target) : SYL_KEYS[round.target];
+    if (spoken) await playKey(spoken);
+    if (seq !== audioSeq) return;
+    await playKey(retryKey());
+    if (seq !== audioSeq) return;
+    await wait(150);
+    if (seq !== audioSeq) return;
+    if (target) await playKey(target);
+  }
+}
+function startFind(withMenu) {
+  findRounds = makeFindRounds(); findIndex = 0; findScore = 0;
+  document.getElementById("cele").classList.remove("show");
+  renderFind(withMenu);
+}
+
+document.getElementById("shuffleFind").addEventListener("click", () => startFind(false));
+document.getElementById("celeAgain").addEventListener("click", () => startFind(false));
+
+/* GAME 4: SPIN THE WHEEL */
+let wheelWords = [], wheelAngle = 0, wheelSpinning = false;
+const WHEEL_COLS = ["#FF6B6B","#FF9F1C","#FACC15","#34D399","#38BDF8","#60A5FA","#A78BFA","#F472B6"];
+
+function initWheel() {
+  wheelWords = shuffle(WORDS).slice(0, 8);
+  wheelAngle = 0; wheelSpinning = false;
+  drawWheel();
+  document.getElementById("wheelSvg").style.transform = "rotate(0deg)";
+  document.getElementById("wheelResult").innerHTML = '<div class="wr-hint">Πάτα «Γύρνα τον τροχό!», <span class="voc">Πραξιτέλη</span>!</div>';
+}
+function drawWheel() {
+  const svg = document.getElementById("wheelSvg");
+  const n = wheelWords.length, cx = 180, cy = 180, r = 166;
+  let out = '<circle cx="180" cy="180" r="174" fill="#FFFDF7" stroke="#6D28D9" stroke-width="8"/>';
+  for (let i = 0; i < n; i++) {
+    const a0 = (i * 2 * Math.PI / n) - Math.PI / 2;
+    const a1 = ((i + 1) * 2 * Math.PI / n) - Math.PI / 2;
+    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    out += '<path d="M' + cx + ',' + cy + ' L' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' A' + r + ',' + r + ' 0 0,1 ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' Z" fill="' + WHEEL_COLS[i % WHEEL_COLS.length] + '" stroke="#fff" stroke-width="3"/>';
+    const mid = (a0 + a1) / 2;
+    const tx = cx + 108 * Math.cos(mid), ty = cy + 108 * Math.sin(mid);
+    const deg = (mid * 180 / Math.PI);
+    const label = wheelWords[i].word.length > 10 ? wheelWords[i].word.slice(0, 9) + "…" : wheelWords[i].word;
+    out += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="#1E293B" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + deg.toFixed(1) + ',' + tx.toFixed(1) + ',' + ty.toFixed(1) + ')">' + label + '</text>';
+  }
+  out += '<circle cx="180" cy="180" r="28" fill="#FFFDF7" stroke="#6D28D9" stroke-width="6"/><text x="180" y="185" text-anchor="middle" font-size="22">⭐</text>';
+  svg.innerHTML = out;
+}
+function showWheelWinner(w) {
+  const res = document.getElementById("wheelResult");
+  res.innerHTML = "";
+  const art = document.createElement("div");
+  art.className = "wr-art";
+  art.innerHTML = SVG[w.art] || "";
+  art.addEventListener("click", () => playKey("w_" + w.id));
+  const wordEl = document.createElement("div");
+  wordEl.className = "wr-word";
+  wordEl.textContent = w.word;
+  res.appendChild(art);
+  res.appendChild(wordEl);
+  res.appendChild(makeSylPills(w));
+  burstFrom(res);
+  chime();
+  playKey("w_" + w.id);
+}
+function spinWheel() {
+  if (wheelSpinning) return;
+  wheelSpinning = true;
+  document.getElementById("spinBtn").disabled = true;
+  const n = wheelWords.length, sliceDeg = 360 / n;
+  const pick = Math.floor(Math.random() * n);
+  const targetCenter = pick * sliceDeg + sliceDeg / 2;
+  const extra = 360 * (4 + Math.floor(Math.random() * 2));
+  const startAngle = wheelAngle;
+  const finalMod = (360 - targetCenter) % 360;
+  const delta = extra + ((finalMod - (startAngle % 360) + 360) % 360);
+  const dur = 2400, t0 = performance.now();
+  let lastTickSlice = -1;
+  const svg = document.getElementById("wheelSvg");
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const ease = 1 - Math.pow(1 - p, 3);
+    wheelAngle = startAngle + delta * ease;
+    svg.style.transform = "rotate(" + wheelAngle.toFixed(2) + "deg)";
+    const curSlice = Math.floor(((wheelAngle % 360) + 360) % 360 / sliceDeg);
+    if (curSlice !== lastTickSlice) { lastTickSlice = curSlice; wheelTick(); }
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      wheelSpinning = false;
+      document.getElementById("spinBtn").disabled = false;
+      showWheelWinner(wheelWords[pick]);
+    }
+  }
+  requestAnimationFrame(step);
+}
+document.getElementById("spinBtn").addEventListener("click", spinWheel);
+document.getElementById("shuffleWheel").addEventListener("click", () => { initWheel(); chime(); });
+
+/* GAME 5: OPEN THE BOX */
+const BOX_COLS = ["#F97316","#3B82F6","#10B981","#EC4899","#8B5CF6","#EAB308","#06B6D4","#EF4444","#14B8A6","#F59E0B","#6366F1","#22C55E"];
+let boxWords = [];
+function initBoxes() {
+  boxWords = shuffle(WORDS).slice(0, 12);
+  const grid = document.getElementById("boxGrid");
+  grid.innerHTML = "";
+  boxWords.forEach((w, idx) => {
+    const box = document.createElement("div");
+    box.className = "mbox closed";
+    box.dataset.idx = idx;
+    box.dataset.word = w.id;
+    box.style.background = BOX_COLS[idx % BOX_COLS.length];
+    box.innerHTML = '<div class="bribbon"></div><div class="bnum">' + (idx + 1) + '</div>';
+    box.addEventListener("click", () => {
+      if (box.classList.contains("closed")) {
+        box.classList.remove("closed");
+        box.classList.add("open");
+        box.innerHTML = "";
+        const pic = document.createElement("div");
+        pic.className = "bpic";
+        pic.innerHTML = SVG[w.art] || "";
+        box.appendChild(pic);
+        box.appendChild(makeSylPills(w));
+        chime(); burstFrom(box);
+        playKey("w_" + w.id);
+      } else {
+        playKey("w_" + w.id);
+      }
+    });
+    grid.appendChild(box);
+  });
+}
+document.getElementById("shuffleBox").addEventListener("click", () => { initBoxes(); chime(); });
+
+document.querySelectorAll("[data-settings]").forEach(b => b.addEventListener("click", openSettings));
+document.getElementById("settingsClose").addEventListener("click", closeSettings);
+document.getElementById("childName").addEventListener("input", () => {
+  childName = document.getElementById("childName").value.trim() || "Πραξιτέλης";
+  saveSettings();
+  applyChildName();
+});
+document.querySelectorAll("[data-repeat]").forEach(b => b.addEventListener("click", repeatCurrent));
+applyChildName();
+(function applyGame2Theme() {
+  const badge = document.getElementById("game2Badge");
+  if (!badge) return;
+  if (GAME2_THEME && GAME2_THEME.emoji) badge.textContent = GAME2_THEME.emoji;
+  else badge.innerHTML = SVG[HERO_SVG] || "";
+  if (GAME2_THEME && GAME2_THEME.scene) document.documentElement.style.setProperty("--game2-scene", GAME2_THEME.scene);
+  if (GAME2_THEME && GAME2_THEME.banner) {
+    const ban = document.getElementById("game2Banner");
+    if (ban) ban.style.background = GAME2_THEME.banner;
+  }
+})();
+
+
+setupNav();
+document.querySelectorAll("[data-theme]").forEach(b => b.addEventListener("click", () => {
+  themeMode = b.dataset.theme;
+  try { localStorage.setItem("telis_theme", themeMode); } catch (e) {}
+  applyTheme();
+}));
+try {
+  const savedTheme = localStorage.getItem("telis_theme");
+  if (savedTheme === "dark" || savedTheme === "light") themeMode = savedTheme;
+} catch (e) {}
+applyTheme();
+
+function applyVoiceButtons() {
+  document.querySelectorAll("[data-voice]").forEach(b => b.classList.toggle("active", b.dataset.voice === voiceName));
+}
+document.querySelectorAll("[data-voice]").forEach(b => b.addEventListener("click", () => {
+  voiceName = b.dataset.voice;
+  try { localStorage.setItem("telis_voice", voiceName); } catch (e) {}
+  applyVoiceButtons();
+}));
+applyVoiceButtons();
+</script>
+
+</body>
+</html>
