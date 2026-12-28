@@ -524,6 +524,22 @@
   .syl-gift.opened .sg-pic { width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; }
   .syl-gift.opened .sg-pic svg { max-width: 92%; max-height: 100%; }
   .syl-gift.opened .sg-word { font-size: clamp(12px, 2.8vw, 16px); font-weight: 900; color: #1E3A5F; margin-top: 2px; text-align: center; line-height: 1.1; overflow-wrap: anywhere; }
+
+  /* syllable fit: multi-word phrases wrap between words, never inside a word */
+  .syls, .syl-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    row-gap: 4px; column-gap: 8px; width: 100%; max-width: 100%; min-width: 0;
+  }
+  .syl-word {
+    display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center;
+    gap: 3px; max-width: 100%; min-width: 0;
+  }
+  .syl-word .syl.word-end { margin-right: 0; }
+  .piccard .syls, .wheel-result .syls, .mbox .syls { max-width: 100%; }
+  .piccard { min-width: 0; max-width: 100%; }
+  @media (min-width: 761px) {
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -1361,8 +1377,11 @@ function wordBreaks(wordObj) {
 
 function makeSylPills(wordObj) {
   const wrap = document.createElement("div");
-  wrap.className = "syls" + (wordObj.syl.length >= 7 ? " s7" : wordObj.syl.length >= 5 ? " s5" : wordObj.syl.length === 4 ? " s4" : "");
+  wrap.className = "syls syl-row" + (wordObj.syl.length >= 7 ? " s7" : wordObj.syl.length >= 5 ? " s5" : wordObj.syl.length === 4 ? " s4" : "");
   const breaks = wordBreaks(wordObj);
+  let group = document.createElement("span");
+  group.className = "syl-word";
+  wrap.appendChild(group);
   wordObj.syl.forEach((s, i) => {
     const pill = document.createElement("button");
     pill.type = "button";
@@ -1374,10 +1393,43 @@ function makeSylPills(wordObj) {
       e.stopPropagation();
       playOneSyllable(pill, s);
     });
-    wrap.appendChild(pill);
+    group.appendChild(pill);
+    if (breaks.has(i) && i < wordObj.syl.length - 1) {
+      group = document.createElement("span");
+      group.className = "syl-word";
+      wrap.appendChild(group);
+    }
   });
+  requestAnimationFrame(fitSyllables);
   return wrap;
 }
+
+/* Keep every syllable group inside its card on any screen width. */
+function fitSyllables() {
+  document.querySelectorAll(".syls").forEach(row => {
+    const groups = [...row.querySelectorAll(":scope > .syl-word")];
+    if (!groups.length) return;
+    groups.forEach(g => { g.style.transform = ""; g.style.marginLeft = ""; g.style.marginRight = ""; });
+    const cs = getComputedStyle(row);
+    const avail = row.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    if (!(avail > 0)) return;
+    groups.forEach(g => {
+      const need = g.scrollWidth;
+      if (need > avail - 8) {
+        const scale = Math.max(0.45, (avail - 8) / need);
+        g.style.transformOrigin = "center center";
+        g.style.transform = "scale(" + scale.toFixed(4) + ")";
+        const shrink = (need * (1 - scale)) / 2;
+        g.style.marginLeft = (-shrink).toFixed(2) + "px";
+        g.style.marginRight = (-shrink).toFixed(2) + "px";
+      }
+    });
+  });
+}
+let fitSylTimer = 0;
+addEventListener("resize", () => { clearTimeout(fitSylTimer); fitSylTimer = setTimeout(fitSyllables, 60); });
+addEventListener("load", () => setTimeout(fitSyllables, 50));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSyllables());
 
 function renderSounds() {
   const grid = document.getElementById("soundCards");
