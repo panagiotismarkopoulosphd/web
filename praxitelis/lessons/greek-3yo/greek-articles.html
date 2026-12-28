@@ -423,6 +423,9 @@
     .menu-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(110px, auto); justify-content: stretch; }
     .mcard.g1, .mcard.g2, .mcard.g4 { grid-column: auto; }
   }
+
+  .ncard .nlab, .choice-card .clab { max-width: 100%; min-width: 0; }
+  .ncard, .choice-card, .acard { min-width: 0; }
 </style>
 </head>
 <body>
@@ -1486,6 +1489,33 @@ document.querySelectorAll("[data-voice]").forEach(b => b.addEventListener("click
   applyVoiceButtons();
 }));
 applyVoiceButtons();
+
+function fitSyllables() {
+  document.querySelectorAll(".ncard .nlab, .choice-card .clab").forEach(lab => {
+    lab.style.transform = "";
+    const card = lab.closest(".ncard, .choice-card");
+    if (!card) return;
+    const cr = card.getBoundingClientRect();
+    const ccs = getComputedStyle(card);
+    const avail = cr.width - parseFloat(ccs.borderLeftWidth) - parseFloat(ccs.borderRightWidth) - parseFloat(ccs.paddingLeft) - parseFloat(ccs.paddingRight) - 6;
+    const kids = [...lab.children];
+    let need = lab.scrollWidth;
+    if (kids.length) {
+      const rs = kids.map(k => k.getBoundingClientRect());
+      need = Math.max(need, Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)));
+    }
+    if (avail > 0 && need > avail) {
+      lab.style.transformOrigin = "center center";
+      lab.style.transform = "scale(" + Math.max(0.45, avail / need).toFixed(4) + ")";
+    }
+  });
+}
+let fitSylTimer = 0;
+addEventListener("resize", () => { clearTimeout(fitSylTimer); fitSylTimer = setTimeout(fitSyllables, 60); });
+addEventListener("load", () => setTimeout(fitSyllables, 50));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSyllables());
+document.addEventListener("click", () => { setTimeout(fitSyllables, 30); setTimeout(fitSyllables, 350); });
+
 </script>
 </body>
 </html>
