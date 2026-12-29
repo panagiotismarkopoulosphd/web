@@ -650,6 +650,110 @@
     #syllables .mem-count { font-size: 14px; padding: 5px 8px; }
     #syllables .topbar { gap: 6px; }
   }
+
+  /* v3.7 3-mode multiplayer memory pairs */
+  #syllables .mem-bar {
+    flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; padding: 4px 8px 6px; width: 100%; box-sizing: border-box;
+  }
+  .mem-modes {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #FFF6DC; border: 2px solid #E8C77B; border-radius: 16px; padding: 3px;
+    max-width: 100%; box-sizing: border-box;
+  }
+  .mem-mode {
+    border: 0; background: transparent; color: #5B4636; font-family: inherit; font-weight: 800;
+    font-size: clamp(12px, 1.35vw, 15px); padding: 5px 11px; border-radius: 12px;
+    cursor: pointer; white-space: nowrap; transition: background .15s, color .15s;
+  }
+  .mem-mode.active { background: var(--teal); color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+  .mem-scores {
+    display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px; max-width: 100%;
+  }
+  .mem-scores[hidden] { display: none !important; }
+  .mem-p {
+    display: inline-flex; align-items: center; gap: 4px; font-weight: 800;
+    font-size: clamp(12px, 1.35vw, 15px); padding: 4px 10px; border-radius: 14px;
+    border: 2px solid transparent; white-space: nowrap; opacity: .7; transition: transform .18s, opacity .18s, box-shadow .18s;
+  }
+  .mem-p.p1 { background: #DBEAFE; color: #1D4ED8; border-color: #93C5FD; }
+  .mem-p.p2 { background: #FFEDD5; color: #C2410C; border-color: #FDBA74; }
+  .mem-p.active { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 3px #F5C518; }
+  .mem-turn {
+    font-weight: 900; font-size: clamp(12px, 1.35vw, 15px); padding: 4px 10px; border-radius: 14px;
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B; white-space: nowrap;
+  }
+  .mem-turn.t1 { background: #2563EB; color: #fff; border-color: #1D4ED8; }
+  .mem-turn.t2 { background: #EA580C; color: #fff; border-color: #C2410C; }
+  .mem-turn.wait { background: #E5E7EB; color: #374151; border-color: #9CA3AF; }
+  .mem-card.matched.by-p1 .mem-front { border-color: #2563EB; box-shadow: 0 0 0 3px #93C5FD, 0 5px 0 #1D4ED8; }
+  .mem-card.matched.by-p2 .mem-front { border-color: #EA580C; box-shadow: 0 0 0 3px #FDBA74, 0 5px 0 #C2410C; }
+  .mem-board.wait-turn .mem-card.closed { cursor: not-allowed; opacity: .88; }
+  .mem-lobby {
+    position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center;
+    background: rgba(254, 248, 232, .94); padding: 12px; box-sizing: border-box; overflow-y: auto;
+  }
+  .mem-lobby[hidden] { display: none !important; }
+  .mem-lobby-box {
+    width: min(640px, 100%); background: #FFFDF7; border: 4px solid #E8C77B; border-radius: 24px;
+    padding: 16px 18px; box-shadow: 0 10px 28px rgba(0,0,0,.12); text-align: center; box-sizing: border-box;
+  }
+  .mem-lobby-title { font-size: clamp(18px, 2.4vw, 26px); font-weight: 900; color: #1F2937; margin-bottom: 6px; }
+  .mem-lobby-status {
+    font-size: clamp(13px, 1.5vw, 16px); font-weight: 700; color: #0F5E38;
+    background: #E7F9EF; border: 2px solid #86EFAC; border-radius: 12px;
+    padding: 7px 12px; margin-bottom: 12px;
+  }
+  .mem-lobby-status.err { color: #991B1B; background: #FEE2E2; border-color: #FCA5A5; }
+  .mem-lobby-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mem-lobby-card {
+    background: #FEF8E8; border: 2px solid #E8C77B; border-radius: 18px;
+    padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .mem-lobby-h { font-size: clamp(14px, 1.5vw, 17px); font-weight: 900; color: #5B4636; }
+  .mem-btn {
+    border: 0; border-radius: 14px; font-family: inherit; font-weight: 900;
+    font-size: clamp(13px, 1.45vw, 16px); padding: 9px 14px; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,.15); max-width: 100%;
+  }
+  .mem-btn.primary { background: #2563EB; color: #fff; }
+  .mem-btn.copy { background: #10B981; color: #fff; font-size: 13px; padding: 7px 12px; }
+  .mem-btn.join { background: #EA580C; color: #fff; flex: 0 0 auto; }
+  .mem-btn.ghost { background: #E5E7EB; color: #1F2937; }
+  .mem-code-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  .mem-code-wrap[hidden] { display: none !important; }
+  .mem-code-lbl { font-size: 12px; font-weight: 800; color: #6B7280; }
+  .mem-code {
+    font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: 6px;
+    color: #1D4ED8; background: #fff; border: 3px dashed #93C5FD; border-radius: 14px;
+    padding: 4px 14px; line-height: 1.15;
+  }
+  .mem-join-row { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+  .mem-join-in {
+    width: 108px; font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 4px;
+    text-align: center; padding: 6px 8px; border-radius: 12px; border: 3px solid #FDBA74;
+    background: #fff; color: #1F2937; box-sizing: border-box;
+  }
+  .mem-lobby-foot { margin-top: 10px; }
+  .mem-lobby-foot[hidden] { display: none !important; }
+  .mem-done-sub { font-size: clamp(15px, 1.8vw, 20px); font-weight: 800; color: #374151; margin: 6px 0 12px; }
+  .mem-done-sub[hidden] { display: none !important; }
+  @media (max-width: 620px) {
+    .mem-lobby-cols { grid-template-columns: 1fr; }
+    #syllables .mem-bar { gap: 4px; padding: 3px 4px 4px; }
+    .mem-mode { font-size: 12px; padding: 4px 8px; }
+    .mem-p, .mem-turn { font-size: 11px; padding: 3px 7px; }
+  }
+  body.dark .mem-modes { background: #1E293B; border-color: #475569; }
+  body.dark .mem-mode { color: #E2E8F0; }
+  body.dark .mem-lobby { background: rgba(15, 23, 42, .94); }
+  body.dark .mem-lobby-box { background: #1E293B; border-color: #475569; }
+  body.dark .mem-lobby-title, body.dark .mem-lobby-h { color: #F8FAFC; }
+  body.dark .mem-lobby-card { background: #0F172A; border-color: #334155; }
+  body.dark .mem-code, body.dark .mem-join-in { background: #1E293B; color: #F8FAFC; }
+  body.dark .mem-done-sub { color: #E2E8F0; }
+
 </style>
 </head>
 <body>
@@ -827,11 +931,51 @@
     <div class="mem-count" id="memCount" aria-live="polite">0 / 0 ζευγάρια</div>
     <button type="button" class="shuffle-btn" id="sylNext">🔀 Ανακάτεμα</button>
   </div>
+  <div class="mem-bar" id="memBar">
+    <div class="mem-modes" role="tablist" aria-label="Τρόπος παιχνιδιού">
+      <button type="button" class="mem-mode active" data-mem-mode="1p" aria-selected="true">1 παίκτης</button>
+      <button type="button" class="mem-mode" data-mem-mode="2p" aria-selected="false">2 παίκτες</button>
+      <button type="button" class="mem-mode" data-mem-mode="remote" aria-selected="false">2 συσκευές</button>
+    </div>
+    <div class="mem-scores" id="memScores" hidden>
+      <span class="mem-p p1 active" id="memP1">Παίκτης 1: <b id="memS1">0</b></span>
+      <span class="mem-turn" id="memTurn" aria-live="polite">Σειρά: Παίκτης 1</span>
+      <span class="mem-p p2" id="memP2">Παίκτης 2: <b id="memS2">0</b></span>
+    </div>
+  </div>
   <div class="mem-stage" id="memStage">
     <div class="mem-board" id="sylBoard"></div>
+    <div class="mem-lobby" id="memLobby" hidden>
+      <div class="mem-lobby-box">
+        <div class="mem-lobby-title">🌐 Παιχνίδι σε 2 συσκευές</div>
+        <div class="mem-lobby-status" id="memNetStatus">Δημιούργησε δωμάτιο ή βάλε κωδικό 4 ψηφίων.</div>
+        <div class="mem-lobby-cols" id="memLobbyActions">
+          <div class="mem-lobby-card">
+            <div class="mem-lobby-h">Παίκτης 1 (Δωμάτιο)</div>
+            <button type="button" class="mem-btn primary" id="memHostBtn">Δημιουργία δωματίου</button>
+            <div class="mem-code-wrap" id="memCodeWrap" hidden>
+              <div class="mem-code-lbl">Κωδικός δωματίου:</div>
+              <div class="mem-code" id="memRoomCode">----</div>
+              <button type="button" class="mem-btn copy" id="memCopyBtn">📋 Αντιγραφή συνδέσμου</button>
+            </div>
+          </div>
+          <div class="mem-lobby-card">
+            <div class="mem-lobby-h">Παίκτης 2 (Σύνδεση)</div>
+            <div class="mem-join-row">
+              <input type="text" id="memJoinInput" class="mem-join-in" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1234" aria-label="Κωδικός δωματίου" />
+              <button type="button" class="mem-btn join" id="memJoinBtn">Μπες!</button>
+            </div>
+          </div>
+        </div>
+        <div class="mem-lobby-foot" id="memLobbyFoot" hidden>
+          <button type="button" class="mem-btn ghost" id="memLobbyReset">Επιστροφή στο δωμάτιο</button>
+        </div>
+      </div>
+    </div>
     <div class="mem-done" id="memDone" hidden>
       <div class="mem-done-box">
-        <div class="mem-done-title">Μπράβο, <span class="voc">Πραξιτέλη</span>! 🌟</div>
+        <div class="mem-done-title" id="memDoneTitle">Μπράβο, <span class="voc">Πραξιτέλη</span>! 🌟</div>
+        <div class="mem-done-sub" id="memDoneSub" hidden></div>
         <button type="button" class="action-btn" id="memAgain">Νέο παιχνίδι!</button>
       </div>
     </div>
@@ -1106,6 +1250,7 @@ function uniqueSyllables() {
   return seen;
 }
 const MEM_COLS = ["#F97316","#3B82F6","#10B981","#EC4899","#8B5CF6","#EAB308","#06B6D4","#EF4444","#14B8A6","#F59E0B","#6366F1","#22C55E"];
+const MEM_MOD_SLUG = "park";
 let memUid = 0;
 function memUniqueSvg(html) {
   const uid = "_m" + (++memUid);
@@ -1114,16 +1259,21 @@ function memUniqueSvg(html) {
     .replace(/url\(#([^)]+)\)/g, (m, id) => "url(#" + id + uid + ")")
     .replace(/\b(xlink:)?href="#([^"]+)"/g, (m, x, id) => (x || "") + 'href="#' + id + uid + '"');
 }
-const MEM = { cols: 0, rows: 0, n: 0, matched: 0, first: null, busy: false, done: false, gen: 0, deck: null };
+const MEM = {
+  cols: 0, rows: 0, n: 0, matched: 0, first: null, busy: false, done: false, gen: 0, deck: null,
+  mode: "1p", turn: 1, scores: [0, 0],
+  role: null, myPlayer: 1, roomCode: "", peer: null, conn: null, connected: false, guestMaxPairs: 0,
+  cardIds: []
+};
 window.__memory = MEM;
 
 /* Pick the layout with the most pairs whose cards stay comfortably large for a toddler. */
-function memChooseLayout(availW, availH) {
+function memChooseLayout(availW, availH, exactPairs) {
   const vw = window.innerWidth;
   let minW, minH, gap;
-  if (vw <= 480) { minW = 96; minH = 104; gap = 8; }
-  else if (vw <= 820) { minW = 140; minH = 130; gap = 10; }
-  else { minW = 170; minH = 140; gap = 12; }
+  if (vw <= 480) { minW = 92; minH = 96; gap = 8; }
+  else if (vw <= 820) { minW = 136; minH = 122; gap = 10; }
+  else { minW = 166; minH = 132; gap = 12; }
   const maxPairs = WORDS.length;
   let best = null;
   for (let cols = 2; cols <= 8; cols++) {
@@ -1131,20 +1281,32 @@ function memChooseLayout(availW, availH) {
       const total = cols * rows;
       if (total % 2 !== 0) continue;
       const n = total / 2;
-      if (n < 1 || n > maxPairs) continue;
+      if (exactPairs ? (n !== exactPairs) : (n < 1 || n > maxPairs)) continue;
       const cw = (availW - gap * (cols - 1)) / cols;
       const ch = (availH - gap * (rows - 1)) / rows;
-      if (cw < minW || ch < minH) continue;
-      const aspect = cw / ch;
-      if (aspect > 2.2 || aspect < 0.45) continue;
-      if (!best || n > best.n || (n === best.n && Math.min(cw, ch) > Math.min(best.cw, best.ch))) {
+      if (!exactPairs && (cw < minW || ch < minH)) continue;
+      const aspect = cw / Math.max(1, ch);
+      if (!exactPairs && (aspect > 2.2 || aspect < 0.45)) continue;
+      if (!best || (!exactPairs && n > best.n) || (n === best.n && Math.min(cw, ch) > Math.min(best.cw, best.ch))) {
         best = { cols, rows, n, cw, ch, gap };
       }
     }
   }
   if (!best) {
-    const cols = vw <= 480 ? 2 : 3;
-    best = { cols, rows: 2, n: Math.min(maxPairs, cols), cw: 0, ch: 0, gap };
+    if (exactPairs) {
+      let bestC = 2, bestR = exactPairs, bestMin = -1;
+      for (let c = 2; c <= 8; c++) {
+        if ((exactPairs * 2) % c === 0) {
+          const r = (exactPairs * 2) / c;
+          const m = Math.min(availW / c, availH / r);
+          if (m > bestMin) { bestMin = m; bestC = c; bestR = r; }
+        }
+      }
+      best = { cols: bestC, rows: bestR, n: exactPairs, cw: 0, ch: 0, gap };
+    } else {
+      const cols = vw <= 480 ? 2 : 3;
+      best = { cols, rows: 2, n: Math.min(maxPairs, cols), cw: 0, ch: 0, gap };
+    }
   }
   return best;
 }
@@ -1154,32 +1316,95 @@ function memStageSize() {
   const r = stage.getBoundingClientRect();
   return { w: r.width, h: r.height };
 }
+function memCalcMaxPairs() {
+  const s = memStageSize();
+  return memChooseLayout(s.w || window.innerWidth, s.h || window.innerHeight * 0.72).n;
+}
 function memUpdateCount() {
   const el = document.getElementById("memCount");
   if (el) el.textContent = MEM.matched + " / " + MEM.n + " ζευγάρια";
+  const scoresEl = document.getElementById("memScores");
+  const s1 = document.getElementById("memS1");
+  const s2 = document.getElementById("memS2");
+  const p1 = document.getElementById("memP1");
+  const p2 = document.getElementById("memP2");
+  const turnEl = document.getElementById("memTurn");
+  const board = document.getElementById("sylBoard");
+  const multi = MEM.mode === "2p" || (MEM.mode === "remote" && MEM.connected);
+  if (scoresEl) scoresEl.hidden = !multi;
+  if (s1) s1.textContent = String(MEM.scores[0]);
+  if (s2) s2.textContent = String(MEM.scores[1]);
+  if (p1) p1.classList.toggle("active", MEM.turn === 1 && !MEM.done);
+  if (p2) p2.classList.toggle("active", MEM.turn === 2 && !MEM.done);
+  if (turnEl) {
+    turnEl.classList.remove("t1", "t2", "wait");
+    if (MEM.mode === "remote" && MEM.connected) {
+      const myTurn = MEM.turn === MEM.myPlayer;
+      turnEl.textContent = myTurn ? "Σειρά σου!" : "Σειρά του άλλου παίκτη…";
+      turnEl.classList.add(myTurn ? (MEM.myPlayer === 1 ? "t1" : "t2") : "wait");
+    } else if (MEM.mode === "2p") {
+      turnEl.textContent = "Σειρά: Παίκτης " + MEM.turn;
+      turnEl.classList.add(MEM.turn === 1 ? "t1" : "t2");
+    }
+  }
+  if (board) {
+    board.classList.toggle("wait-turn", MEM.mode === "remote" && MEM.connected && MEM.turn !== MEM.myPlayer);
+  }
 }
 function memHideDone() {
   const d = document.getElementById("memDone");
   if (d) d.hidden = true;
 }
-function dealSyllableDeck(reshuffle) { dealMemory(reshuffle !== false); }
-function dealMemory(reshuffle) {
+function memSetLobbyStatus(msg, isErr) {
+  const el = document.getElementById("memNetStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle("err", !!isErr);
+}
+function memShowLobby(show) {
+  const lob = document.getElementById("memLobby");
+  if (lob) lob.hidden = !show;
+}
+function memCleanupNet() {
+  MEM.connected = false;
+  MEM.role = null;
+  if (MEM.conn) { try { MEM.conn.close(); } catch (e) {} MEM.conn = null; }
+  if (MEM.peer) { try { MEM.peer.destroy(); } catch (e) {} MEM.peer = null; }
+}
+let memPeerJsPromise = null;
+function memLoadPeerJS() {
+  if (window.Peer) return Promise.resolve(window.Peer);
+  if (memPeerJsPromise) return memPeerJsPromise;
+  memPeerJsPromise = new Promise((resolve, reject) => {
+    const sc = document.createElement("script");
+    sc.src = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+    sc.async = true;
+    sc.onload = () => window.Peer ? resolve(window.Peer) : reject(new Error("PeerJS load failed"));
+    sc.onerror = () => { memPeerJsPromise = null; reject(new Error("PeerJS network error")); };
+    document.head.appendChild(sc);
+  });
+  return memPeerJsPromise;
+}
+function memNetSend(msg) {
+  if (MEM.conn && MEM.conn.open) {
+    try { MEM.conn.send(msg); } catch (e) {}
+  }
+}
+function memRenderCards(cards, exactPairs) {
   const board = document.getElementById("sylBoard");
   if (!board) return;
   MEM.gen++;
   MEM.first = null; MEM.busy = false; MEM.done = false; MEM.matched = 0;
+  MEM.scores = [0, 0];
+  MEM.cardIds = cards.map(w => w.id);
   memHideDone();
   const size = memStageSize();
-  const lay = memChooseLayout(size.w || window.innerWidth, size.h || window.innerHeight * 0.8);
+  const lay = memChooseLayout(size.w || window.innerWidth, size.h || window.innerHeight * 0.72, exactPairs);
   MEM.cols = lay.cols; MEM.rows = lay.rows; MEM.n = lay.n;
   board.style.setProperty("--mem-cols", String(lay.cols));
   board.style.setProperty("--mem-rows", String(lay.rows));
   board.style.gap = lay.gap + "px";
   board.dataset.cols = lay.cols; board.dataset.rows = lay.rows; board.dataset.pairs = lay.n;
-  if (reshuffle || !MEM.deck || MEM.deck.length !== lay.n) {
-    MEM.deck = shuffle(WORDS.slice()).slice(0, lay.n);
-  }
-  const cards = shuffle(MEM.deck.concat(MEM.deck));
   board.innerHTML = "";
   cards.forEach((w, idx) => {
     const card = document.createElement("div");
@@ -1187,7 +1412,7 @@ function dealMemory(reshuffle) {
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     card.dataset.word = w.id;
-    card.dataset.idx = idx;
+    card.dataset.idx = String(idx);
     const inner = document.createElement("div");
     inner.className = "mem-inner";
     const back = document.createElement("div");
@@ -1214,6 +1439,178 @@ function dealMemory(reshuffle) {
   memUpdateCount();
   requestAnimationFrame(() => requestAnimationFrame(fitSyllables));
 }
+function dealSyllableDeck(reshuffle) { dealMemory(reshuffle !== false); }
+function dealMemory(reshuffle) {
+  if (MEM.mode === "remote") {
+    if (!MEM.connected) { memShowLobby(true); memUpdateCount(); return; }
+    if (MEM.role === "host") {
+      const hostMax = memCalcMaxPairs();
+      const n = Math.max(2, Math.min(hostMax, MEM.guestMaxPairs || hostMax, WORDS.length));
+      const deck = shuffle(WORDS.slice()).slice(0, n);
+      const cards = shuffle(deck.concat(deck));
+      MEM.turn = 1;
+      memShowLobby(false);
+      memRenderCards(cards, n);
+      memNetSend({ type: "start", cardIds: cards.map(w => w.id), n: n, turn: 1 });
+    } else {
+      memNetSend({ type: "rematch", maxPairs: memCalcMaxPairs() });
+    }
+    return;
+  }
+  memShowLobby(false);
+  MEM.turn = 1;
+  const size = memStageSize();
+  const lay = memChooseLayout(size.w || window.innerWidth, size.h || window.innerHeight * 0.72);
+  if (reshuffle || !MEM.deck || MEM.deck.length !== lay.n) {
+    MEM.deck = shuffle(WORDS.slice()).slice(0, lay.n);
+  }
+  const cards = shuffle(MEM.deck.concat(MEM.deck));
+  memRenderCards(cards, lay.n);
+}
+function memSetMode(mode) {
+  if (mode !== "1p" && mode !== "2p" && mode !== "remote") mode = "1p";
+  if (MEM.mode === "remote" && mode !== "remote") memCleanupNet();
+  MEM.mode = mode;
+  document.querySelectorAll(".mem-mode").forEach(b => {
+    const active = b.dataset.memMode === mode;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  if (mode === "remote") {
+    MEM.scores = [0, 0];
+    MEM.turn = 1;
+    memHideDone();
+    memShowLobby(true);
+    const cw = document.getElementById("memCodeWrap");
+    if (cw && !MEM.roomCode) cw.hidden = true;
+    const ft = document.getElementById("memLobbyFoot");
+    if (ft) ft.hidden = true;
+    const act = document.getElementById("memLobbyActions");
+    if (act) act.hidden = false;
+    memSetLobbyStatus("Δημιούργησε δωμάτιο ή βάλε κωδικό 4 ψηφίων.", false);
+    memUpdateCount();
+  } else {
+    memShowLobby(false);
+    dealMemory(true);
+  }
+}
+MEM.setMode = memSetMode;
+function memAttachConn(conn, role) {
+  MEM.conn = conn;
+  MEM.role = role;
+  MEM.myPlayer = role === "host" ? 1 : 2;
+  conn.on("open", () => {
+    MEM.connected = true;
+    if (role === "guest") {
+      memSetLobbyStatus("Συνδέθηκε! Ξεκινάμε…", false);
+      memNetSend({ type: "hello", maxPairs: memCalcMaxPairs() });
+    } else {
+      memSetLobbyStatus("Ο Παίκτης 2 μπήκε! Ξεκινάμε…", false);
+    }
+  });
+  conn.on("data", (msg) => memHandleRemoteMsg(msg));
+  conn.on("close", () => {
+    if (MEM.mode !== "remote") return;
+    MEM.connected = false;
+    memHideDone();
+    memShowLobby(true);
+    memSetLobbyStatus("Ο άλλος παίκτης αποσυνδέθηκε.", true);
+    const ft = document.getElementById("memLobbyFoot");
+    if (ft) ft.hidden = false;
+    memUpdateCount();
+  });
+  conn.on("error", () => {
+    if (MEM.mode !== "remote") return;
+    MEM.connected = false;
+    memShowLobby(true);
+    memSetLobbyStatus("Πρόβλημα σύνδεσης. Δοκίμασε ξανά.", true);
+    const ft = document.getElementById("memLobbyFoot");
+    if (ft) ft.hidden = false;
+    memUpdateCount();
+  });
+}
+function memHandleRemoteMsg(msg) {
+  if (!msg || typeof msg !== "object") return;
+  if (msg.type === "hello" && MEM.role === "host") {
+    MEM.guestMaxPairs = Number(msg.maxPairs) || memCalcMaxPairs();
+    MEM.connected = true;
+    dealMemory(true);
+  } else if (msg.type === "rematch" && MEM.role === "host") {
+    MEM.guestMaxPairs = Number(msg.maxPairs) || MEM.guestMaxPairs || memCalcMaxPairs();
+    dealMemory(true);
+  } else if (msg.type === "start" && Array.isArray(msg.cardIds)) {
+    const cards = msg.cardIds.map(id => byId[id]).filter(Boolean);
+    if (cards.length >= 4) {
+      MEM.connected = true;
+      MEM.turn = msg.turn === 2 ? 2 : 1;
+      memShowLobby(false);
+      memRenderCards(cards, msg.n || Math.floor(cards.length / 2));
+    }
+  } else if (msg.type === "flip" && typeof msg.idx === "number") {
+    const card = document.querySelector('#sylBoard .mem-card[data-idx="' + msg.idx + '"]');
+    if (card) memApplyFlip(card, true);
+  }
+}
+MEM.handleRemoteMsg = memHandleRemoteMsg;
+async function memHostRoom() {
+  memCleanupNet();
+  const code = String(Math.floor(1000 + Math.random() * 9000));
+  MEM.roomCode = code;
+  const codeEl = document.getElementById("memRoomCode");
+  const wrapEl = document.getElementById("memCodeWrap");
+  if (codeEl) codeEl.textContent = code;
+  if (wrapEl) wrapEl.hidden = false;
+  memSetLobbyStatus("Άνοιγμα δωματίου " + code + "…", false);
+  try {
+    const PeerCtor = await memLoadPeerJS();
+    const peer = new PeerCtor("greek3yo-" + MEM_MOD_SLUG + "-" + code);
+    MEM.peer = peer;
+    MEM.role = "host";
+    MEM.myPlayer = 1;
+    peer.on("open", () => {
+      memSetLobbyStatus("Περιμένουμε τον Παίκτη 2… (Κωδικός: " + code + ")", false);
+    });
+    peer.on("connection", (conn) => {
+      if (MEM.conn && MEM.conn.open) { try { conn.close(); } catch (e) {} return; }
+      memAttachConn(conn, "host");
+    });
+    peer.on("error", (err) => {
+      memSetLobbyStatus("Σφάλμα δωματίου (" + (err && err.type ? err.type : "δίκτυο") + "). Δοκίμασε ξανά.", true);
+      const ft = document.getElementById("memLobbyFoot");
+      if (ft) ft.hidden = false;
+    });
+  } catch (e) {
+    memSetLobbyStatus("Δεν υπάρχει σύνδεση δικτύου για 2 συσκευές.", true);
+  }
+}
+async function memJoinRoom(codeRaw) {
+  const code = String(codeRaw || "").replace(/[^0-9]/g, "").slice(0, 4);
+  if (code.length !== 4) {
+    memSetLobbyStatus("Βάλε έναν κωδικό 4 ψηφίων (π.χ. 4821).", true);
+    return;
+  }
+  memCleanupNet();
+  MEM.roomCode = code;
+  memSetLobbyStatus("Σύνδεση στο δωμάτιο " + code + "…", false);
+  try {
+    const PeerCtor = await memLoadPeerJS();
+    const peer = new PeerCtor();
+    MEM.peer = peer;
+    MEM.role = "guest";
+    MEM.myPlayer = 2;
+    peer.on("open", () => {
+      const conn = peer.connect("greek3yo-" + MEM_MOD_SLUG + "-" + code, { reliable: true });
+      memAttachConn(conn, "guest");
+    });
+    peer.on("error", (err) => {
+      memSetLobbyStatus("Δεν βρέθηκε το δωμάτιο " + code + ". Έλεγξε τον κωδικό.", true);
+      const ft = document.getElementById("memLobbyFoot");
+      if (ft) ft.hidden = false;
+    });
+  } catch (e) {
+    memSetLobbyStatus("Δεν υπάρχει σύνδεση δικτύου για 2 συσκευές.", true);
+  }
+}
 function memReveal(card) {
   card.classList.remove("closed", "mismatch");
   card.classList.add("open");
@@ -1224,10 +1621,40 @@ function memClose(card) {
   card.classList.add("closed");
 }
 function memBoop() { tone(220, 0, .12, "sine", .07); tone(175, .1, .16, "sine", .06); }
-async function onMemTap(card) {
+function memFillDoneOverlay() {
+  const t = document.getElementById("memDoneTitle");
+  const sub = document.getElementById("memDoneSub");
+  if (!t) return;
+  if (MEM.mode === "2p" || (MEM.mode === "remote" && MEM.connected)) {
+    const [s1, s2] = MEM.scores;
+    if (s1 > s2) t.innerHTML = "🏆 Νικητής: Παίκτης 1!";
+    else if (s2 > s1) t.innerHTML = "🏆 Νικητής: Παίκτης 2!";
+    else t.innerHTML = "🤝 Ισοπαλία! Μπράβο και στους δύο!";
+    if (sub) {
+      sub.textContent = "Παίκτης 1: " + s1 + "  —  Παίκτης 2: " + s2;
+      sub.hidden = false;
+    }
+  } else {
+    t.innerHTML = 'Μπράβο, <span class="voc">Πραξιτέλη</span>! 🌟';
+    if (sub) sub.hidden = true;
+  }
+}
+function onMemTap(card) {
   const w = byId[card.dataset.word];
   if (!w) return;
   if (card.classList.contains("matched")) { playKey("w_" + w.id); return; }
+  if (MEM.done || MEM.busy) return;
+  if (!card.classList.contains("closed")) return;
+  if (MEM.first === card) return;
+  if (MEM.mode === "remote") {
+    if (!MEM.connected || MEM.turn !== MEM.myPlayer) return;
+    memNetSend({ type: "flip", idx: Number(card.dataset.idx), gen: MEM.gen });
+  }
+  memApplyFlip(card, false);
+}
+async function memApplyFlip(card, fromRemote) {
+  const w = byId[card.dataset.word];
+  if (!w) return;
   if (MEM.done || MEM.busy) return;
   if (!card.classList.contains("closed")) return;
   if (MEM.first === card) return;
@@ -1244,13 +1671,22 @@ async function onMemTap(card) {
   await playKey("w_" + w.id);
   if (gen !== MEM.gen) return;
   if (first.dataset.word === card.dataset.word) {
-    [first, card].forEach(c => { c.classList.remove("open"); c.classList.add("matched"); });
+    const pCls = (MEM.mode === "2p" || MEM.mode === "remote") ? ("by-p" + MEM.turn) : "";
+    [first, card].forEach(c => {
+      c.classList.remove("open");
+      c.classList.add("matched");
+      if (pCls) c.classList.add(pCls);
+    });
     burstFrom(first); burstFrom(card);
     MEM.matched++;
+    if (MEM.mode === "2p" || MEM.mode === "remote") {
+      MEM.scores[MEM.turn - 1]++;
+    }
     memUpdateCount();
     if (MEM.matched >= MEM.n) {
       MEM.done = true;
       MEM.busy = false;
+      memFillDoneOverlay();
       const d0 = document.getElementById("memDone");
       if (d0) d0.hidden = false;
       await playKey(praiseKey());
@@ -1276,11 +1712,42 @@ async function onMemTap(card) {
     if (gen !== MEM.gen) return;
     memClose(first);
     memClose(card);
+    if (MEM.mode === "2p" || MEM.mode === "remote") {
+      MEM.turn = MEM.turn === 1 ? 2 : 1;
+      memUpdateCount();
+    }
     await wait(380);
     if (gen !== MEM.gen) return;
     MEM.busy = false;
   }
 }
+document.querySelectorAll(".mem-mode").forEach(b => {
+  b.addEventListener("click", () => { chime(); memSetMode(b.dataset.memMode); });
+});
+document.getElementById("memHostBtn")?.addEventListener("click", () => { chime(); memHostRoom(); });
+document.getElementById("memJoinBtn")?.addEventListener("click", () => {
+  chime();
+  const inp = document.getElementById("memJoinInput");
+  memJoinRoom(inp ? inp.value : "");
+});
+document.getElementById("memJoinInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); memJoinRoom(e.target.value); }
+});
+document.getElementById("memCopyBtn")?.addEventListener("click", async () => {
+  const url = location.origin + location.pathname + "?room=" + MEM.roomCode;
+  try { await navigator.clipboard.writeText(url); } catch (e) {}
+  const btn = document.getElementById("memCopyBtn");
+  if (btn) {
+    const orig = btn.textContent;
+    btn.textContent = "Αντιγράφηκε! ✓";
+    setTimeout(() => { btn.textContent = orig; }, 1800);
+  }
+});
+document.getElementById("memLobbyReset")?.addEventListener("click", () => {
+  memCleanupNet();
+  MEM.roomCode = "";
+  memSetMode("remote");
+});
 document.getElementById("sylNext")?.addEventListener("click", () => { dealMemory(true); chime(); });
 document.getElementById("memAgain")?.addEventListener("click", () => { dealMemory(true); chime(); playKey("menu_memory"); });
 let memResizeTimer = 0;
@@ -1289,12 +1756,29 @@ addEventListener("resize", () => {
   memResizeTimer = setTimeout(() => {
     const scr = document.getElementById("syllables");
     if (!scr || !scr.classList.contains("active")) return;
+    if (MEM.mode === "remote") { fitSyllables(); return; }
     const size = memStageSize();
     const lay = memChooseLayout(size.w, size.h);
     if (lay.cols !== MEM.cols || lay.rows !== MEM.rows) dealMemory(true);
     else fitSyllables();
   }, 120);
 });
+/* Auto-join remote room if URL has ?room=XXXX */
+(function memCheckUrlRoom() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const r = (params.get("room") || "").replace(/[^0-9]/g, "");
+    if (r.length === 4) {
+      setTimeout(() => {
+        show("syllables");
+        memSetMode("remote");
+        const inp = document.getElementById("memJoinInput");
+        if (inp) inp.value = r;
+        memJoinRoom(r);
+      }, 150);
+    }
+  } catch (e) {}
+})();
 let findSylRounds = [], findSylIndex = 0, findSylScore = 0, findSylLock = false;
 function startFindSyl() {
   const all = uniqueSyllables();
