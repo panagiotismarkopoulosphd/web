@@ -1871,14 +1871,22 @@ function memPeerError(err, code) {
   return "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.";
 }
 let memNetResumeBound = false;
+function memRelayChannelOpen(r) {
+  if (!r) return false;
+  if (r.es && r.es.readyState === 1) return true;
+  if (r.ws && (r.ws.readyState === 0 || r.ws.readyState === 1)) return true;
+  return false;
+}
 function memOnNetResume() {
   const n = MEM.net;
-  if (!n || n.started || n.failed) return;
+  if (!n || n.failed) return;
   if (document.visibilityState === "hidden") return;
   const r = n.relay;
   if (!r || r.closed) return;
-  const ws = r.ws;
-  if (ws && ws.readyState !== 2 && ws.readyState !== 3) return;
+  // MQTT rooms still reconnect only before the game starts. ntfy.sh rooms also
+  // reconnect mid-game, because phones often drop the HTTPS socket in background.
+  if (n.started && r.transport !== "ntfy") return;
+  if (memRelayChannelOpen(r) || r.connecting) return;
   if (typeof r.reconnect === "function") r.reconnect();
 }
 function memBindNetResume() {
@@ -1970,8 +1978,11 @@ function memRelayClose(n) {
   n.relay = null;
   r.closed = true;
   if (r.interval) clearInterval(r.interval);
+  if (r.connectTimer) clearTimeout(r.connectTimer);
+  if (r.reconnectTimer) clearTimeout(r.reconnectTimer);
+  try { if (r.es) r.es.close(); } catch (e) {}
   try {
-    if (r.ws && r.ws.readyState === 1) r.ws.send(new Uint8Array([0xe0, 0]));
+    if (r.transport === "mqtt" && r.ws && r.ws.readyState === 1) r.ws.send(new Uint8Array([0xe0, 0]));
     if (r.ws) r.ws.close();
   } catch (e) {}
 }
@@ -1979,10 +1990,23 @@ function memRelayPrepare(n) {
   if (!n || MEM.net !== n || n.relay) return;
   const enc = new TextEncoder(), dec = new TextDecoder();
   const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,"0")).join("");
+  const slug = String(MEM_MOD_SLUG || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+  const ntfyIncoming = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-h" : "-g");
+  const ntfyOutgoing = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-g" : "-h");
+  // ntfy.sh still accepts subscriptions on port 443, but since 17 Dec 2026 it
+  // rejects browser publishes from other websites. Use the same ntfy protocol
+  // on public ntfy servers that still accept those POSTs.
+  const ntfyHosts = ["ntfy.envs.net", "ntfy.adminforge.de"];
   const base = "markopoulos/greek3yo/memory/v1/" + MEM_MOD_SLUG + "/" + MEM.roomCode;
   const incoming = base + (n.role === "host" ? "/host" : "/guest");
   const outgoing = base + (n.role === "host" ? "/guest" : "/host");
-  const r = { id, peerId: null, ready: false, closed: false, ws: null, conn: null, interval: 0, attempt: 0, lastSeen: Date.now() };
+  const r = {
+    id, peerId: null, ready: false, closed: false, ws: null, es: null, conn: null,
+    interval: 0, attempt: 0, lastSeen: Date.now(), transport: "ntfy", seq: 0,
+    seen: {}, seenNtfy: {}, lastNtfyId: null, ntfyOpenedOnce: false, joinTries: 0,
+    ntfyHost: null, ntfyHostIndex: 0,
+    connectTimer: 0, reconnectTimer: 0, connecting: false, connGen: 0
+  };
   n.relay = r;
   const brokers = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
   const str = value => {
@@ -2001,12 +2025,47 @@ function memRelayPrepare(n) {
     return new Uint8Array([...header, ...body]);
   }
   function raw(type, body) {
-    if (r.closed || !r.ws || r.ws.readyState !== 1) return false;
+    if (r.closed || r.transport !== "mqtt" || !r.ws || r.ws.readyState !== 1) return false;
     try { r.ws.send(packet(type, body)); return true; } catch (e) { return false; }
+  }
+  function ntfyHttp() { return "https://" + r.ntfyHost; }
+  function ntfyWs() { return "wss://" + r.ntfyHost; }
+  function ntfySinceQuery() {
+    if (r.lastNtfyId) return "?since=" + encodeURIComponent(r.lastNtfyId);
+    if (r.ntfyOpenedOnce) return "?since=10s";
+    return "";
+  }
+  function closeNtfySockets() {
+    r.connGen++;
+    try { if (r.es) r.es.close(); } catch (e) {}
+    r.es = null;
+    try { if (r.ws) r.ws.close(); } catch (e) {}
+    r.ws = null;
+  }
+  function markRelayReady() {
+    if (r.closed || MEM.net !== n) return;
+    if (r.connectTimer) { clearTimeout(r.connectTimer); r.connectTimer = 0; }
+    r.ready = true;
+    r.connecting = false;
+    n.relayFailed = false;
+    if (r.transport === "ntfy") r.ntfyOpenedOnce = true;
+    if (n.role === "host") memHostRevealLobby(n);
+    if (n.role === "guest" && n.peerFailed && !n.started && !n.usingRelay) beginGuestFallback();
   }
   function publish(kind, data) {
     if (!r.ready) return false;
-    const msg = { kind, from: id, to: r.peerId, role: n.role, data: data || null };
+    if (kind === "ping" && r.transport === "ntfy") return false;
+    r.seq = (r.seq || 0) + 1;
+    const msg = { kind, from: id, to: r.peerId, role: n.role, data: data || null, seq: r.seq };
+    if (r.transport === "ntfy") {
+      const host = r.ntfyHost;
+      fetch("https://" + host + "/" + ntfyOutgoing, { method: "POST", body: JSON.stringify(msg) })
+        .then(res => {
+          if (!res || res.status === 429 || res.status === 403 || !res.ok) failoverNtfy();
+        })
+        .catch(() => failoverNtfy());
+      return true;
+    }
     return raw(0x30, [...str(outgoing), ...enc.encode(JSON.stringify(msg))]);
   }
   function virtualConnection(metadata, peerId) {
@@ -2061,6 +2120,11 @@ function memRelayPrepare(n) {
     if (!msg || typeof msg !== "object" || MEM.net !== n || r.closed) return;
     if (msg.from === id) return;
     if (msg.to && msg.to !== id) return;
+    if (msg.seq && msg.from) {
+      const key = msg.from + ":" + msg.seq;
+      if (r.seen[key]) return;
+      r.seen[key] = 1;
+    }
 
     if (n.role === "host" && msg.kind === "join" && msg.role === "guest") {
       if (n.usingRelay) {
@@ -2084,6 +2148,7 @@ function memRelayPrepare(n) {
     if (n.role === "guest" && !r.peerId && msg.role === "host") r.peerId = msg.from;
     if (msg.from !== r.peerId) return;
     r.lastSeen = Date.now();
+    if (msg.kind === "ping" || msg.kind === "probe") return;
     if (msg.kind === "data") r.conn.emit("data", msg.data);
     else if (msg.kind === "bye") {
       const c = r.conn;
@@ -2091,8 +2156,201 @@ function memRelayPrepare(n) {
       c.emit("close");
     }
   }
-
-  function connect() {
+  function handleNtfyEvent(d) {
+    if (!d || typeof d !== "object" || r.closed || MEM.net !== n) return;
+    if (d.id) r.lastNtfyId = d.id;
+    if (d.event === "open") {
+      markRelayReady();
+      return;
+    }
+    if (d.event === "keepalive") return;
+    if (d.event !== "message" || !d.message) return;
+    if (d.id) {
+      if (r.seenNtfy[d.id]) return;
+      r.seenNtfy[d.id] = 1;
+    }
+    try { receive(JSON.parse(d.message)); } catch (e) {}
+  }
+  function scheduleNtfyReconnect() {
+    if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+    if (r.reconnectTimer) return;
+    r.reconnectTimer = setTimeout(() => {
+      r.reconnectTimer = 0;
+      if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+      if (memRelayChannelOpen(r) || r.connecting) return;
+      r.ready = false;
+      r.connecting = false;
+      connectNtfy();
+    }, 400);
+  }
+  function connectNtfySse() {
+    if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+    closeNtfySockets();
+    const gen = r.connGen;
+    r.connecting = true;
+    let es;
+    try { es = new EventSource(ntfyHttp() + "/" + ntfyIncoming + "/sse" + ntfySinceQuery()); }
+    catch (e) { r.connecting = false; failoverNtfy(); return; }
+    r.es = es;
+    const onPayload = ev => {
+      if (gen !== r.connGen || r.closed) return;
+      if (!ev || !ev.data) return;
+      try { handleNtfyEvent(JSON.parse(ev.data)); } catch (e) {}
+    };
+    es.onmessage = onPayload;
+    es.addEventListener("open", ev => {
+      if (gen !== r.connGen) return;
+      if (ev && ev.data) onPayload(ev);
+      else if (!r.ready) markRelayReady();
+    });
+    es.addEventListener("keepalive", onPayload);
+    if (r.connectTimer) clearTimeout(r.connectTimer);
+    r.connectTimer = setTimeout(() => {
+      if (gen !== r.connGen || r.ready || r.closed) return;
+      try { es.close(); } catch (e) {}
+      r.connecting = false;
+      failoverNtfy();
+    }, 3000);
+    es.onerror = () => {
+      if (gen !== r.connGen || r.closed || r.transport !== "ntfy") return;
+      if (!r.ready) {
+        try { es.close(); } catch (e) {}
+        r.connecting = false;
+        failoverNtfy();
+        return;
+      }
+      r.ready = false;
+      r.connecting = false;
+      scheduleNtfyReconnect();
+    };
+  }
+  function connectNtfyWs() {
+    if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+    closeNtfySockets();
+    const gen = r.connGen;
+    r.connecting = true;
+    let ws;
+    try { ws = new WebSocket(ntfyWs() + "/" + ntfyIncoming + "/ws" + ntfySinceQuery()); }
+    catch (e) { r.connecting = false; connectNtfySse(); return; }
+    r.ws = ws;
+    let wsOpened = false;
+    if (r.connectTimer) clearTimeout(r.connectTimer);
+    r.connectTimer = setTimeout(() => {
+      if (gen !== r.connGen || r.closed || r.transport !== "ntfy") return;
+      if (!wsOpened) {
+        connectNtfySse();
+      } else if (!r.ready) {
+        markRelayReady();
+      }
+    }, 3000);
+    ws.onopen = () => {
+      if (gen !== r.connGen || r.closed) { try { ws.close(); } catch (e) {} return; }
+      wsOpened = true;
+    };
+    ws.onmessage = ev => {
+      if (gen !== r.connGen || r.closed) return;
+      try { handleNtfyEvent(JSON.parse(ev.data)); } catch (e) {}
+    };
+    ws.onerror = () => {};
+    ws.onclose = () => {
+      if (gen !== r.connGen || r.closed || r.transport !== "ntfy") return;
+      if (r.connectTimer) { clearTimeout(r.connectTimer); r.connectTimer = 0; }
+      if (!wsOpened && !r.ready) {
+        r.connecting = false;
+        connectNtfySse();
+        return;
+      }
+      r.ready = false;
+      r.connecting = false;
+      scheduleNtfyReconnect();
+    };
+  }
+  function probeNtfyHost(host) {
+    return fetch("https://" + host + "/" + ntfyOutgoing, { method: "POST", body: "{\"kind\":\"probe\"}" })
+      .then(res => !!(res && res.ok))
+      .catch(() => false);
+  }
+  function failoverNtfy() {
+    if (r.closed || MEM.net !== n || r.transport !== "ntfy" || r.ntfyFailing) return;
+    r.ntfyFailing = true;
+    r.ntfyHostIndex++;
+    r.ntfyHost = null;
+    r.ready = false;
+    r.connecting = false;
+    if (r.connectTimer) { clearTimeout(r.connectTimer); r.connectTimer = 0; }
+    if (r.reconnectTimer) { clearTimeout(r.reconnectTimer); r.reconnectTimer = 0; }
+    closeNtfySockets();
+    connectNtfy();
+  }
+  function connectNtfy() {
+    if (r.closed || MEM.net !== n) return;
+    r.transport = "ntfy";
+    if (r.ntfyHost) {
+      r.ntfyFailing = false;
+      connectNtfyWs();
+      return;
+    }
+    const tryHost = () => {
+      if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+      if (r.ntfyHostIndex >= ntfyHosts.length) {
+        failoverToMqtt();
+        return;
+      }
+      const host = ntfyHosts[r.ntfyHostIndex];
+      probeNtfyHost(host).then(ok => {
+        if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+        if (!ok) {
+          r.ntfyHostIndex++;
+          tryHost();
+          return;
+        }
+        r.ntfyHost = host;
+        r.ntfyFailing = false;
+        connectNtfyWs();
+      });
+    };
+    tryHost();
+  }
+  function startMqttKeepalive() {
+    if (r.interval) clearInterval(r.interval);
+    r.interval = setInterval(() => {
+      if (r.closed || MEM.net !== n) return;
+      raw(0xc0, []);
+      if (n.usingRelay && r.conn && r.conn.open) {
+        if (n.role === "guest" && !r.peerId && !n.started) {
+          publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+        } else publish("ping", null);
+        if (Date.now() - r.lastSeen > 15000) {
+          const c = r.conn;
+          c.open = false;
+          c.emit("close");
+        }
+      }
+    }, 3000);
+  }
+  function startNtfyJoinRetries() {
+    if (r.interval) clearInterval(r.interval);
+    r.interval = setInterval(() => {
+      if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+      if (n.role !== "guest" || !n.usingRelay || n.started || !r.ready) return;
+      if (r.joinTries >= 3) return;
+      r.joinTries++;
+      publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+    }, 4000);
+  }
+  function failoverToMqtt() {
+    if (r.closed || MEM.net !== n || r.transport === "mqtt") return;
+    r.transport = "mqtt";
+    r.ready = false;
+    r.connecting = false;
+    r.attempt = 0;
+    if (r.connectTimer) { clearTimeout(r.connectTimer); r.connectTimer = 0; }
+    if (r.reconnectTimer) { clearTimeout(r.reconnectTimer); r.reconnectTimer = 0; }
+    closeNtfySockets();
+    startMqttKeepalive();
+    connectMqtt();
+  }
+  function connectMqtt() {
     if (r.closed || MEM.net !== n) return;
     if (r.connecting) return;
     if (r.attempt >= brokers.length) {
@@ -2104,7 +2362,7 @@ function memRelayPrepare(n) {
     const index = r.attempt;
     let ws;
     try { ws = new WebSocket(brokers[index], "mqtt"); }
-    catch (e) { r.connecting = false; r.attempt++; connect(); return; }
+    catch (e) { r.connecting = false; r.attempt++; connectMqtt(); return; }
     r.ws = ws;
     ws.binaryType = "arraybuffer";
     let buffer = new Uint8Array(0);
@@ -2125,7 +2383,7 @@ function memRelayPrepare(n) {
       // Keep both devices on the same primary/secondary broker where possible.
       // Secondary broker is tried only if the primary cannot be reached.
       r.attempt = index + 1;
-      connect();
+      connectMqtt();
     }
     const connectTimer = setTimeout(() => {
       if (!r.ready && !switched) {
@@ -2163,11 +2421,7 @@ function memRelayPrepare(n) {
         } else if (type === 9) {
           clearTimeout(connectTimer);
           if (body[2] === 128) { ws.close(); next(); return; }
-          r.ready = true;
-          r.connecting = false;
-          n.relayFailed = false;
-          if (n.role === "host") memHostRevealLobby(n);
-          if (n.role === "guest" && n.peerFailed && !n.started && !n.usingRelay) beginGuestFallback();
+          markRelayReady();
         } else if (type === 3) {
           const topicLen = (body[0] << 8) | body[1];
           try { receive(JSON.parse(dec.decode(body.slice(2 + topicLen)))); } catch (e) {}
@@ -2176,30 +2430,27 @@ function memRelayPrepare(n) {
     };
   }
   r.reconnect = () => {
-    if (r.closed || MEM.net !== n || n.started || n.failed) return;
+    if (r.closed || MEM.net !== n || n.failed) return;
+    if (r.transport === "ntfy") {
+      if (n.failed) return;
+      if (memRelayChannelOpen(r) || r.connecting) return;
+      r.ready = false;
+      r.connecting = false;
+      n.relayFailed = false;
+      connectNtfy();
+      return;
+    }
+    if (n.started) return;
     const ws = r.ws;
     if (ws && ws.readyState !== 2 && ws.readyState !== 3) return;
     r.attempt = 0;
     r.ready = false;
     r.connecting = false;
     n.relayFailed = false;
-    connect();
+    connectMqtt();
   };
-  connect();
-  r.interval = setInterval(() => {
-    if (r.closed || MEM.net !== n) return;
-    raw(0xc0, []);
-    if (n.usingRelay && r.conn && r.conn.open) {
-      if (n.role === "guest" && !r.peerId && !n.started) {
-        publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
-      } else publish("ping", null);
-      if (Date.now() - r.lastSeen > 15000) {
-        const c = r.conn;
-        c.open = false;
-        c.emit("close");
-      }
-    }
-  }, 3000);
+  connectNtfy();
+  startNtfyJoinRetries();
 
   if (n.role === "guest") {
     r.requestedAt = Date.now() + 4000;
@@ -2209,7 +2460,6 @@ function memRelayPrepare(n) {
     }, 4000);
   }
 }
-
 function memAttachConn(conn, role) {
   const n = MEM.net;
   if (!n || n.failed) { try { conn.close(); } catch (e) {} return; }
