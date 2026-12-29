@@ -773,6 +773,108 @@
   #findsyl .topbar > .stars { width: 100%; max-width: 100%; flex-wrap: wrap; }
   #findsyl .topbar > .stars svg { flex: 0 0 auto; width: 12px; height: 12px; }
 }
+
+/* Removed find games: balanced four-item menu; wheel timing; memory pair count */
+#home .menu-grid {
+  flex: 1; min-height: 0; width: 100%; max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto; gap: 16px; padding: 4px 6px 10px;
+  max-height: 720px; overflow: visible;
+}
+#home { justify-content: center; }
+#home .mcard { grid-column: auto; min-width: 0; min-height: 0; }
+#home .mcard .micon { width: min(180px, 28vw); height: min(140px, 17vh); font-size: clamp(48px, 8vh, 84px); }
+#home .mcard .mlabel { font-size: clamp(19px, 2.4vw, 32px); }
+
+.wheel-speeds {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  padding: 3px; border: 2px solid #DDD6FE; border-radius: 999px;
+  background: #FFFDF7; max-width: 100%; width: 100%; flex: 0 0 auto;
+}
+.wheel-speed {
+  flex: 1 1 0; min-width: 0; border: 0; border-radius: 999px; background: transparent;
+  color: #4C1D95; font-family: inherit; font-size: 16px; font-weight: 900;
+  line-height: 1.2; padding: 7px 10px; cursor: pointer; white-space: nowrap;
+  min-height: 36px;
+}
+.wheel-speed:first-child { flex: 1.35 1 0; }
+.wheel-speed.active { background: #6D28D9; color: #fff; box-shadow: 0 2px 0 #4C1D95; }
+.wheel-speed:focus-visible { outline: 3px solid #F59E0B; outline-offset: 1px; }
+#wheel .wheel-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+#wheel .wheel-col { width: 100%; min-width: 0; gap: 10px; }
+#wheel .wheel-speeds { width: min(390px, 100%); }
+#wheelSvg { transition: none !important; animation: none !important; }
+#wheel .spin-btn { flex: 0 0 auto; max-width: 100%; }
+#wheel .wheel-box { flex: 0 0 auto; }
+#wheel .wheel-result { min-width: 0; min-height: 0; overflow: hidden; }
+#wheel .wr-word { max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; }
+#wheel .wr-art { flex: 0 1 auto; min-height: 0; width: 92%; height: min(280px, 35vh); }
+body.dark .wheel-speeds { background: #1E293B; border-color: #475569; }
+body.dark .wheel-speed { color: #EDE9FE; }
+body.dark .wheel-speed.active { background: #7C3AED; color: #fff; }
+@media (min-width: 761px) and (orientation: portrait) {
+  #wheel .wheel-box { width: min(340px, 36vh, 60vw); height: min(340px, 36vh, 60vw); }
+  #wheel .wheel-layout { grid-template-rows: auto minmax(0, 1fr); align-content: start; padding-top: 12px; gap: 22px; }
+  #wheel .wheel-col { height: auto; }
+  #wheel .wheel-result { height: 100%; max-height: 420px; }
+  #wheel .wr-art { height: min(220px, 22vh); }
+}
+@media (max-width: 760px) {
+  #home .menu-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; max-height: none; padding: 4px 4px 10px; }
+  #home .mcard { flex-direction: row; justify-content: flex-start; padding: 10px 18px; gap: 14px; }
+  #home .mcard .micon { flex: 0 0 76px; width: 76px; height: min(90px, 12vh); font-size: 48px; }
+  #home .mcard .mlabel { flex: 1; text-align: left; font-size: 23px; }
+  #wheel .wheel-layout { gap: 8px; padding: 8px 0 4px; min-height: 0; }
+  #wheel .wheel-col { gap: 7px; flex: 0 0 auto; }
+  #wheel .wheel-box { width: min(240px, 64vw, 29vh); height: min(240px, 64vw, 29vh); }
+  #wheel .wheel-speeds { width: 100%; max-width: 370px; }
+  #wheel .wheel-speed { font-size: 15px; padding: 6px 4px; min-height: 34px; }
+  #wheel .spin-btn { padding: 9px 24px; font-size: 18px; }
+  #wheel .wheel-result { flex: 1 1 auto; min-height: 0; width: 100%; padding: 10px 10px; gap: 6px; }
+  #wheel .wr-art { width: 90%; height: min(170px, 20vh); }
+  #wheel .wr-hint { font-size: 18px; }
+}
+
+.mem-pair-picker {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  max-width: 100%; font-weight: 800; color: #5B4636; font-size: 14px;
+  background: #FFF6DC; border: 2px solid #E8C77B; border-radius: 16px;
+  padding: 3px 8px; white-space: nowrap; flex: 0 0 auto;
+}
+.mem-pair-picker select {
+  font-family: inherit; font-size: 14px; font-weight: 900; color: #0F5E38;
+  background: #fff; border: 1px solid #D8BE8A; border-radius: 10px;
+  padding: 3px 5px; max-width: 145px; cursor: pointer; min-height: 29px;
+}
+.mem-pair-picker select:disabled { opacity: .7; cursor: default; }
+.mem-pair-picker[hidden] { display: none !important; }
+.mem-lobby-pairs { margin-bottom: 12px; }
+#syllables .mem-stage { align-items: center; justify-content: center; }
+#syllables .mem-board.mem-custom { flex: 0 0 auto; margin: auto; }
+body.dark .mem-pair-picker { background: #1E293B; color: #E2E8F0; border-color: #475569; }
+body.dark .mem-pair-picker select { background: #0F172A; color: #F8FAFC; }
+@media (max-width: 620px) {
+  .mem-pair-picker { font-size: 12px; gap: 4px; padding: 2px 5px; }
+  .mem-pair-picker select { font-size: 12px; padding: 2px 3px; min-height: 26px; max-width: 105px; }
+  #syllables .mem-mode { padding: 4px 6px; }
+  #syllables .mem-modes { gap: 1px; padding: 2px; }
+  #syllables .mem-lobby-pairs select { max-width: 150px; }
+}
+
+
+#wheel .wheel-box { margin-top: 9px; }
+@media (min-width: 761px) and (orientation: portrait) {
+  #wheel .wheel-layout {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; padding: 16px 0;
+  }
+  #wheel .wheel-col { width: 100%; height: auto; flex: 0 0 auto; }
+  #wheel .wheel-box { width: min(400px, 38vh, 65vw); height: min(400px, 38vh, 65vw); }
+  #wheel .wheel-result { width: 100%; max-width: 620px; height: auto; flex: 1 1 auto; max-height: 400px; }
+  #wheel .wr-art { height: min(220px, 22vh); }
+}
+
 </style>
 </head>
 <body>
@@ -850,17 +952,9 @@
       <div class="micon">🃏</div>
       <div class="mlabel">Βρες τα ζευγάρια!</div>
     </button>
-    <button class="mcard g5" data-go="findsyl">
-      <div class="micon">👂</div>
-      <div class="mlabel">Βρες τη συλλαβή!</div>
-    </button>
     <button class="mcard g2" data-go="build">
       <div class="micon">🧩</div>
       <div class="mlabel">Φτιάξε τη λέξη!</div>
-    </button>
-    <button class="mcard g3" data-go="find">
-      <div class="micon" id="menuArt3"></div>
-      <div class="mlabel">Βρες την εικόνα!</div>
     </button>
     <button class="mcard g6" data-go="wheel">
       <div class="micon">🎡</div>
@@ -900,16 +994,6 @@
   </div>
 </section>
 
-<section id="find" class="screen">
-  <div class="topbar">
-    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
-    <div class="banner" style="background:var(--red)">Βρες την εικόνα!</div>
-    <div class="stars" id="findStars"></div>
-    <button class="repeat-btn" data-repeat aria-label="Επανάληψη">🔁 <span class="rtxt">Επανάληψη</span></button>
-    <button class="shuffle-btn" id="shuffleFind">🔀 Νέος γύρος</button>
-  </div>
-  <div class="find-grid" id="findGrid"></div>
-</section>
 
 <section id="wheel" class="screen">
   <div class="topbar">
@@ -920,6 +1004,12 @@
   </div>
   <div class="wheel-layout">
     <div class="wheel-col">
+      <div class="wheel-speeds" id="wheelSpeeds" role="group" aria-label="Διάρκεια περιστροφής">
+          <button type="button" class="wheel-speed" data-wheel-ms="0" aria-pressed="false" title="Άμεση τυχαία επιλογή">Άμεσα</button>
+          <button type="button" class="wheel-speed" data-wheel-ms="1000" aria-pressed="false" title="1 δευτερόλεπτο">1δ</button>
+          <button type="button" class="wheel-speed active" data-wheel-ms="2500" aria-pressed="true" title="2.5 δευτερόλεπτα">2.5δ</button>
+          <button type="button" class="wheel-speed" data-wheel-ms="4000" aria-pressed="false" title="4 δευτερόλεπτα">4δ</button>
+        </div>
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
         <svg id="wheelSvg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -956,6 +1046,10 @@
       <button type="button" class="mem-mode" data-mem-mode="2p" aria-selected="false">2 παίκτες</button>
       <button type="button" class="mem-mode" data-mem-mode="remote" aria-selected="false">2 συσκευές</button>
     </div>
+    <label class="mem-pair-picker" id="memPairControl" for="memPairSelect">
+      <span>Ζευγάρια:</span>
+      <select id="memPairSelect" aria-label="Αριθμός ζευγαριών"></select>
+    </label>
     <div class="mem-scores" id="memScores" hidden>
       <span class="mem-p p1 active" id="memP1">Παίκτης 1: <b id="memS1">0</b></span>
       <span class="mem-turn" id="memTurn" aria-live="polite">Σειρά: Παίκτης 1</span>
@@ -971,6 +1065,10 @@
         <div class="mem-lobby-cols" id="memLobbyActions">
           <div class="mem-lobby-card">
             <div class="mem-lobby-h">Παίκτης 1 (Δωμάτιο)</div>
+              <label class="mem-pair-picker mem-lobby-pairs" id="memLobbyPairControl" for="memLobbyPairSelect">
+                <span>Ζευγάρια:</span>
+                <select id="memLobbyPairSelect" aria-label="Αριθμός ζευγαριών για το δωμάτιο"></select>
+              </label>
             <button type="button" class="mem-btn primary" id="memHostBtn">Δημιουργία δωματίου</button>
             <div class="mem-code-wrap" id="memCodeWrap" hidden>
               <div class="mem-code-lbl">Κωδικός δωματίου:</div>
@@ -1001,22 +1099,7 @@
   </div>
 </section>
 
-<section id="findsyl" class="screen">
-  <div class="topbar">
-    <button class="iconbtn homebtn" data-home aria-label="Αρχική"></button>
-    <div class="banner" style="background:var(--purple)">Βρες τη συλλαβή!</div>
-    <div class="stars" id="findSylStars"></div>
-  </div>
-  <div class="find-grid" id="findSylGrid"></div>
-</section>
 
-<div id="cele">
-  <div class="cele-box">
-    <div class="cele-art" id="celeArt"></div>
-    <h2>Μπράβο, <span class="voc">Πραξιτέλη</span>! 🌟</h2>
-    <button class="action-btn" id="celeAgain">Πάμε ξανά!</button>
-  </div>
-</div>
 
 <div id="settings">
   <div class="settings-box">
@@ -1103,10 +1186,6 @@ function repeatCurrent() {
   const id = active ? active.id : "";
   if (id === "build" && typeof currentBuild === "function") {
     playKey("w_" + currentBuild().id);
-    return;
-  }
-  if (id === "find" && typeof playFindPrompt === "function") {
-    playFindPrompt(false);
     return;
   }
   if (id === "wheel") {
@@ -1216,7 +1295,6 @@ function setupNav() {
         const id = bar.closest("section")?.id;
         if (id === "sounds") { soundsOrder = shuffle(WORDS); renderSounds(); }
         if (id === "syllables") dealSyllableDeck(true);
-        if (id === "findsyl") startFindSyl();
       });
       bar.appendChild(sh);
     }
@@ -1258,16 +1336,6 @@ function setupNav() {
 function stripAccent(s) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC").toLowerCase();
 }
-function uniqueSyllables() {
-  const seen = [];
-  const keys = new Set();
-  WORDS.forEach(w => w.syl.forEach(s => {
-    if (!/[Α-Ωα-ωΆ-Ώά-ώ]/.test(s)) return;
-    const k = stripAccent(s);
-    if (!keys.has(k)) { keys.add(k); seen.push(s); }
-  }));
-  return seen;
-}
 const MEM_COLS = ["#F97316","#3B82F6","#10B981","#EC4899","#8B5CF6","#EAB308","#06B6D4","#EF4444","#14B8A6","#F59E0B","#6366F1","#22C55E"];
 const MEM_MOD_SLUG = "farm-animals";
 let memUid = 0;
@@ -1282,7 +1350,7 @@ const MEM = {
   cols: 0, rows: 0, n: 0, matched: 0, first: null, busy: false, done: false, gen: 0, deck: null,
   mode: "1p", turn: 1, scores: [0, 0],
   role: null, myPlayer: 1, roomCode: "", peer: null, conn: null, connected: false, guestMaxPairs: 0,
-  cardIds: []
+  cardIds: [], net: null, remoteRound: 0
 };
 window.__memory = MEM;
 
@@ -1369,6 +1437,7 @@ function memUpdateCount() {
   if (board) {
     board.classList.toggle("wait-turn", MEM.mode === "remote" && MEM.connected && MEM.turn !== MEM.myPlayer);
   }
+  memSyncPairSelectors();
 }
 function memHideDone() {
   const d = document.getElementById("memDone");
@@ -1383,10 +1452,15 @@ function memSetLobbyStatus(msg, isErr) {
 function memShowLobby(show) {
   const lob = document.getElementById("memLobby");
   if (lob) lob.hidden = !show;
+  memSyncPairSelectors();
 }
 function memCleanupNet() {
+  memRelayClose(MEM.net);
+  memClearNetTimers(true);
+  MEM.net = null;
   MEM.connected = false;
   MEM.role = null;
+  MEM.guestMaxPairs = 0;
   if (MEM.conn) { try { MEM.conn.close(); } catch (e) {} MEM.conn = null; }
   if (MEM.peer) { try { MEM.peer.destroy(); } catch (e) {} MEM.peer = null; }
 }
@@ -1394,13 +1468,37 @@ let memPeerJsPromise = null;
 function memLoadPeerJS() {
   if (window.Peer) return Promise.resolve(window.Peer);
   if (memPeerJsPromise) return memPeerJsPromise;
+  const sources = [
+    "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",
+    "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"
+  ];
   memPeerJsPromise = new Promise((resolve, reject) => {
-    const sc = document.createElement("script");
-    sc.src = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
-    sc.async = true;
-    sc.onload = () => window.Peer ? resolve(window.Peer) : reject(new Error("PeerJS load failed"));
-    sc.onerror = () => { memPeerJsPromise = null; reject(new Error("PeerJS network error")); };
-    document.head.appendChild(sc);
+    let index = 0;
+    function loadNext() {
+      if (window.Peer) { resolve(window.Peer); return; }
+      if (index >= sources.length) {
+        memPeerJsPromise = null;
+        reject(new Error("PeerJS load failed"));
+        return;
+      }
+      const sc = document.createElement("script");
+      sc.src = sources[index++];
+      sc.async = true;
+      let finished = false;
+      let timer = 0;
+      function done(ok) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        if (ok && window.Peer) resolve(window.Peer);
+        else { sc.remove(); loadNext(); }
+      }
+      sc.onload = () => done(true);
+      sc.onerror = () => done(false);
+      timer = setTimeout(() => done(false), 4500);
+      document.head.appendChild(sc);
+    }
+    loadNext();
   });
   return memPeerJsPromise;
 }
@@ -1424,6 +1522,7 @@ function memRenderCards(cards, exactPairs) {
   board.style.setProperty("--mem-rows", String(lay.rows));
   board.style.gap = lay.gap + "px";
   board.dataset.cols = lay.cols; board.dataset.rows = lay.rows; board.dataset.pairs = lay.n;
+  memApplyLayout();
   board.innerHTML = "";
   cards.forEach((w, idx) => {
     const card = document.createElement("div");
@@ -1464,13 +1563,17 @@ function dealMemory(reshuffle) {
     if (!MEM.connected) { memShowLobby(true); memUpdateCount(); return; }
     if (MEM.role === "host") {
       const hostMax = memCalcMaxPairs();
-      const n = Math.max(2, Math.min(hostMax, MEM.guestMaxPairs || hostMax, WORDS.length));
+      const hostChosenPairs = MEM.chosenPairs || hostMax;
+      const n = Math.min(hostChosenPairs, hostMax, MEM.guestMaxPairs || hostMax, WORDS.length);
       const deck = shuffle(WORDS.slice()).slice(0, n);
       const cards = shuffle(deck.concat(deck));
       MEM.turn = 1;
+      MEM.customBoard = !!MEM.chosenPairs;
       memShowLobby(false);
       memRenderCards(cards, n);
-      memNetSend({ type: "start", cardIds: cards.map(w => w.id), n: n, turn: 1 });
+      const message = { type: "start", cardIds: cards.map(w => w.id), n: n, turn: 1, customBoard: MEM.customBoard, lesson: MEM_MOD_SLUG, round: ++MEM.remoteRound };
+      if (MEM.net) MEM.net.lastStart = message;
+      memNetSend(message);
     } else {
       memNetSend({ type: "rematch", maxPairs: memCalcMaxPairs() });
     }
@@ -1478,13 +1581,14 @@ function dealMemory(reshuffle) {
   }
   memShowLobby(false);
   MEM.turn = 1;
-  const size = memStageSize();
-  const lay = memChooseLayout(size.w || window.innerWidth, size.h || window.innerHeight * 0.72);
-  if (reshuffle || !MEM.deck || MEM.deck.length !== lay.n) {
-    MEM.deck = shuffle(WORDS.slice()).slice(0, lay.n);
+  const max = memCalcMaxPairs();
+  const n = memDesiredPairs(max);
+  MEM.customBoard = !!MEM.chosenPairs;
+  if (reshuffle || !MEM.deck || MEM.deck.length !== n) {
+    MEM.deck = shuffle(WORDS.slice()).slice(0, n);
   }
   const cards = shuffle(MEM.deck.concat(MEM.deck));
-  memRenderCards(cards, lay.n);
+  memRenderCards(cards, n);
 }
 function memSetMode(mode) {
   if (mode !== "1p" && mode !== "2p" && mode !== "remote") mode = "1p";
@@ -1514,57 +1618,449 @@ function memSetMode(mode) {
   }
 }
 MEM.setMode = memSetMode;
+function memSetNetState() { return MEM.net || null; }
+function memClearNetTimers(resetTimeout) {
+  const n = MEM.net;
+  if (!n) return;
+  if (n.retry) { clearInterval(n.retry); n.retry = 0; }
+  if (resetTimeout && n.timeout) { clearTimeout(n.timeout); n.timeout = 0; }
+}
+function memRoomFail(message) {
+  const n = MEM.net;
+  if (n) {
+    if (n.failed) return;
+    n.failed = true;
+  }
+  const role = MEM.role;
+  memCleanupNet();
+  // Keep the guest unable to choose the board size until returning to the lobby.
+  if (role === "guest") { MEM.role = "guest"; MEM.myPlayer = 2; }
+  memShowLobby(true);
+  memSetLobbyStatus(message, true);
+  const ft = document.getElementById("memLobbyFoot");
+  if (ft) ft.hidden = false;
+  memUpdateCount();
+}
+function memArmTimeout(n, message, ms) {
+  if (MEM.net !== n) return;
+  if (n.timeout) clearTimeout(n.timeout);
+  n.timeout = setTimeout(() => {
+    if (MEM.net === n) memRoomFail(message);
+  }, ms || 10000);
+}
+function memNewNetState(role) {
+  memCleanupNet();
+  MEM.role = role;
+  MEM.myPlayer = role === "host" ? 1 : 2;
+  const n = { role, retry: 0, timeout: 0, started: false, failed: false, lastStart: null, round: 0 };
+  MEM.net = n;
+  const ft = document.getElementById("memLobbyFoot");
+  if (ft) ft.hidden = true;
+  return n;
+}
+function memPeerOptions() {
+  return {
+    config: {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun.cloudflare.com:3478" },
+        // Retain the relay used previously for devices on different or restricted networks.
+        { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
+      ]
+    }
+  };
+}
+function memPeerError(err, code) {
+  const type = err && err.type ? err.type : "network";
+  if (type === "peer-unavailable") {
+    return "Δεν βρέθηκε το δωμάτιο " + code + ". Ελέγξτε τον κωδικό και βεβαιωθείτε ότι και οι δύο συσκευές είναι στο ίδιο μάθημα.";
+  }
+  if (type === "unavailable-id") return "Ο κωδικός δωματίου χρησιμοποιείται ήδη. Δημιουργήστε ξανά δωμάτιο.";
+  if (type === "browser-incompatible") return "Αυτός ο περιηγητής δεν υποστηρίζει παιχνίδι σε 2 συσκευές. Δοκιμάστε άλλον περιηγητή.";
+  if (type === "webrtc") return "Οι δύο συσκευές δεν μπόρεσαν να συνδεθούν μεταξύ τους. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλο δίκτυο.";
+  return "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.";
+}
+function memWatchPeer(peer, n, code) {
+  peer.on("error", err => {
+    if (MEM.net !== n) return;
+    if (n.usingRelay) return;
+    // A signaling interruption does not necessarily interrupt an established game.
+    if (n.started && MEM.conn && MEM.conn.open && err && ["network","socket-error","socket-closed","server-error"].includes(err.type)) return;
+    memRoomFail(memPeerError(err, code));
+  });
+  peer.on("disconnected", () => {
+    if (MEM.net !== n || peer.destroyed) return;
+    setTimeout(() => {
+      if (MEM.net !== n || peer.destroyed || !peer.disconnected) return;
+      try { peer.reconnect(); } catch (e) {}
+    }, 500);
+  });
+}
+function memHostStart(n) {
+  if (MEM.net !== n || MEM.role !== "host") return;
+  if (!n.lastStart) {
+    MEM.connected = true;
+    dealMemory(true);
+  } else {
+    memNetSend(n.lastStart);
+  }
+  memArmTimeout(n, "Ο Παίκτης 2 δεν επιβεβαίωσε την έναρξη. Επιστρέψτε στο δωμάτιο και δοκιμάστε ξανά.", 10000);
+}
+/* WebSocket fallback for networks that cannot establish a direct WebRTC connection. */
+function memRelayClose(n) {
+  if (!n) return;
+  if (n.fallbackTimer) clearTimeout(n.fallbackTimer);
+  n.fallbackTimer = 0;
+  const r = n.relay;
+  if (!r) return;
+  n.relay = null;
+  r.closed = true;
+  if (r.interval) clearInterval(r.interval);
+  try {
+    if (r.ws && r.ws.readyState === 1) r.ws.send(new Uint8Array([0xe0, 0]));
+    if (r.ws) r.ws.close();
+  } catch (e) {}
+}
+function memRelayPrepare(n) {
+  if (!n || MEM.net !== n || n.relay) return;
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,"0")).join("");
+  const base = "markopoulos/greek3yo/memory/v1/" + MEM_MOD_SLUG + "/" + MEM.roomCode;
+  const incoming = base + (n.role === "host" ? "/host" : "/guest");
+  const outgoing = base + (n.role === "host" ? "/guest" : "/host");
+  const r = { id, peerId: null, ready: false, closed: false, ws: null, conn: null, interval: 0, attempt: 0, lastSeen: Date.now() };
+  n.relay = r;
+  const brokers = ["wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081/mqtt"];
+  const str = value => {
+    const b = enc.encode(value);
+    return [b.length >> 8, b.length & 255, ...b];
+  };
+  function packet(type, body) {
+    let len = body.length;
+    const header = [type];
+    do {
+      let digit = len % 128;
+      len = Math.floor(len / 128);
+      if (len) digit |= 128;
+      header.push(digit);
+    } while (len);
+    return new Uint8Array([...header, ...body]);
+  }
+  function raw(type, body) {
+    if (r.closed || !r.ws || r.ws.readyState !== 1) return false;
+    try { r.ws.send(packet(type, body)); return true; } catch (e) { return false; }
+  }
+  function publish(kind, data) {
+    if (!r.ready) return false;
+    const msg = { kind, from: id, to: r.peerId, role: n.role, data: data || null };
+    return raw(0x30, [...str(outgoing), ...enc.encode(JSON.stringify(msg))]);
+  }
+  function virtualConnection(metadata, peerId) {
+    const handlers = {};
+    const c = {
+      open: true, serialization: "json", transport: "websocket", metadata,
+      on(event, fn) { (handlers[event] || (handlers[event] = [])).push(fn); },
+      emit(event, value) { (handlers[event] || []).forEach(fn => fn(value)); },
+      send(data) {
+        if (!c.open) return;
+        publish("data", data);
+      },
+      close() {
+        if (!c.open) return;
+        publish("bye", null);
+        c.open = false;
+      }
+    };
+    r.peerId = peerId;
+    r.conn = c;
+    return c;
+  }
+  function detachOld() {
+    const old = MEM.conn;
+    MEM.conn = null;
+    if (n.retry) { clearInterval(n.retry); n.retry = 0; }
+    if (old) { try { old.close(); } catch (e) {} }
+  }
+  function activate(peerId, metadata) {
+    detachOld();
+    n.usingRelay = true;
+    const c = virtualConnection(metadata, peerId);
+    MEM.connected = true;
+    memSetLobbyStatus("Σύνδεση μέσω εναλλακτικού διακομιστή…", false);
+    memAttachConn(c, n.role);
+    return c;
+  }
+  function beginGuestFallback() {
+    if (MEM.net !== n || r.closed || n.started) return;
+    if (!r.ready) {
+      if (Date.now() - r.requestedAt < 5000) setTimeout(beginGuestFallback, 250);
+      return;
+    }
+    if (!n.usingRelay) {
+      activate(null, { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+      publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+    }
+  }
+  function receive(msg) {
+    if (!msg || typeof msg !== "object" || MEM.net !== n || r.closed) return;
+    if (msg.from === id) return;
+    if (msg.to && msg.to !== id) return;
+
+    if (n.role === "host" && msg.kind === "join" && msg.role === "guest") {
+      if (n.usingRelay) {
+        if (r.peerId === msg.from && n.lastStart) memNetSend(n.lastStart);
+        return;
+      }
+      // Never replace a game that the guest has already acknowledged.
+      if (n.started) return;
+      const metadata = msg.data || {};
+      if (metadata.lesson !== MEM_MOD_SLUG) return;
+      activate(msg.from, metadata);
+      publish("accept", null);
+      if (n.lastStart) memNetSend(n.lastStart);
+      return;
+    }
+    if (n.role === "guest" && msg.kind === "accept" && n.usingRelay) {
+      if (!r.peerId) r.peerId = msg.from;
+      return;
+    }
+    if (!n.usingRelay || !r.conn) return;
+    if (n.role === "guest" && !r.peerId && msg.role === "host") r.peerId = msg.from;
+    if (msg.from !== r.peerId) return;
+    r.lastSeen = Date.now();
+    if (msg.kind === "data") r.conn.emit("data", msg.data);
+    else if (msg.kind === "bye") {
+      const c = r.conn;
+      c.open = false;
+      c.emit("close");
+    }
+  }
+
+  function connect() {
+    if (r.closed || MEM.net !== n) return;
+    if (r.attempt >= brokers.length) return;
+    const index = r.attempt;
+    let ws;
+    try { ws = new WebSocket(brokers[index], "mqtt"); }
+    catch (e) { r.attempt++; connect(); return; }
+    r.ws = ws;
+    ws.binaryType = "arraybuffer";
+    let buffer = new Uint8Array(0);
+    let switched = false;
+    function next() {
+      if (switched || r.closed || MEM.net !== n) return;
+      switched = true;
+      const wasReady = r.ready;
+      r.ready = false;
+      if (n.usingRelay && wasReady) {
+        if (r.conn && r.conn.open) {
+          r.conn.open = false;
+          r.conn.emit("close");
+        }
+        return;
+      }
+      // Keep both devices on the same primary/secondary broker where possible.
+      // Secondary broker is tried only if the primary cannot be reached.
+      r.attempt = index + 1;
+      connect();
+    }
+    const connectTimer = setTimeout(() => {
+      if (!r.ready && !switched) {
+        try { ws.close(); } catch (e) {}
+        next();
+      }
+    }, 3000);
+    ws.onopen = () => {
+      if (r.closed) { ws.close(); return; }
+      raw(0x10, [...str("MQTT"), 4, 2, 0, 30, ...str("g3-" + id)]);
+    };
+    ws.onerror = () => {};
+    ws.onclose = () => { clearTimeout(connectTimer); next(); };
+    ws.onmessage = event => {
+      const chunk = new Uint8Array(event.data);
+      const merged = new Uint8Array(buffer.length + chunk.length);
+      merged.set(buffer); merged.set(chunk, buffer.length);
+      buffer = merged;
+      while (buffer.length >= 2) {
+        let len = 0, mult = 1, pos = 1, digit;
+        do {
+          if (pos >= buffer.length) return;
+          digit = buffer[pos++];
+          len += (digit & 127) * mult;
+          mult *= 128;
+          if (pos > 5) { ws.close(); return; }
+        } while (digit & 128);
+        if (buffer.length < pos + len) return;
+        const type = buffer[0] >> 4;
+        const body = buffer.slice(pos, pos + len);
+        buffer = buffer.slice(pos + len);
+        if (type === 2) {
+          if (body[1] !== 0) { ws.close(); next(); return; }
+          raw(0x82, [0, 1, ...str(incoming), 0]);
+        } else if (type === 9) {
+          clearTimeout(connectTimer);
+          if (body[2] === 128) { ws.close(); next(); return; }
+          r.ready = true;
+        } else if (type === 3) {
+          const topicLen = (body[0] << 8) | body[1];
+          try { receive(JSON.parse(dec.decode(body.slice(2 + topicLen)))); } catch (e) {}
+        }
+      }
+    };
+  }
+  connect();
+  r.interval = setInterval(() => {
+    if (r.closed || MEM.net !== n) return;
+    raw(0xc0, []);
+    if (n.usingRelay && r.conn && r.conn.open) {
+      if (n.role === "guest" && !r.peerId && !n.started) {
+        publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+      } else publish("ping", null);
+      if (Date.now() - r.lastSeen > 15000) {
+        const c = r.conn;
+        c.open = false;
+        c.emit("close");
+      }
+    }
+  }, 3000);
+
+  if (n.role === "guest") {
+    r.requestedAt = Date.now() + 4000;
+    n.fallbackTimer = setTimeout(() => {
+      if (MEM.net !== n || n.started) return;
+      beginGuestFallback();
+    }, 4000);
+  }
+}
+
 function memAttachConn(conn, role) {
+  const n = MEM.net;
+  if (!n || n.failed) { try { conn.close(); } catch (e) {} return; }
   MEM.conn = conn;
   MEM.role = role;
   MEM.myPlayer = role === "host" ? 1 : 2;
-  conn.on("open", () => {
+  const valid = () => MEM.net === n && MEM.conn === conn && !n.failed;
+  let opened = false;
+
+  // Register data handling before checking whether the connection is already open.
+  conn.on("data", msg => {
+    if (!valid()) return;
+    if (typeof msg === "string") {
+      try { msg = JSON.parse(msg); } catch (e) { return; }
+    }
+    if (!msg || typeof msg !== "object") return;
+    if (!MEM.connected && conn.open) MEM.connected = true;
+    memHandleRemoteMsg(msg);
+  });
+
+  function openedConnection() {
+    if (!valid() || opened) return;
+    opened = true;
     MEM.connected = true;
     if (role === "guest") {
       memSetLobbyStatus("Συνδέθηκε! Ξεκινάμε…", false);
-      memNetSend({ type: "hello", maxPairs: memCalcMaxPairs() });
+      const hello = () => {
+        if (!valid() || n.started) return;
+        memNetSend({ type: "hello", maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
+      };
+      hello();
+      let retries = 0;
+      if (n.retry) clearInterval(n.retry);
+      n.retry = setInterval(() => {
+        if (!valid() || n.started || retries >= 6) {
+          if (n.retry) { clearInterval(n.retry); n.retry = 0; }
+          return;
+        }
+        retries++;
+        hello();
+      }, 500);
     } else {
       memSetLobbyStatus("Ο Παίκτης 2 μπήκε! Ξεκινάμε…", false);
+      const meta = conn.metadata || {};
+      if (Number.isInteger(meta.maxPairs) && meta.maxPairs >= 2) {
+        MEM.guestMaxPairs = meta.maxPairs;
+        memHostStart(n);
+      } else if (!n.lastStart) {
+        // Compatibility with a guest that only announces its screen size via hello.
+        setTimeout(() => {
+          if (valid() && !n.lastStart) {
+            MEM.guestMaxPairs = 3;
+            memHostStart(n);
+          }
+        }, 1000);
+      }
+    }
+    memUpdateCount();
+  }
+  conn.on("open", openedConnection);
+  conn.on("close", () => {
+    if (!valid() || MEM.mode !== "remote") return;
+    if (n.started) {
+      MEM.connected = false;
+      memRoomFail("Ο άλλος παίκτης αποσυνδέθηκε. Επιστρέψτε στο δωμάτιο και δοκιμάστε ξανά.");
+    } else {
+      memRoomFail("Η σύνδεση διακόπηκε πριν ξεκινήσει το παιχνίδι. Δοκιμάστε ξανά.");
     }
   });
-  conn.on("data", (msg) => memHandleRemoteMsg(msg));
-  conn.on("close", () => {
-    if (MEM.mode !== "remote") return;
-    MEM.connected = false;
-    memHideDone();
-    memShowLobby(true);
-    memSetLobbyStatus("Ο άλλος παίκτης αποσυνδέθηκε.", true);
-    const ft = document.getElementById("memLobbyFoot");
-    if (ft) ft.hidden = false;
-    memUpdateCount();
+  conn.on("error", err => {
+    if (!valid() || MEM.mode !== "remote") return;
+    memRoomFail(memPeerError(err, MEM.roomCode));
   });
-  conn.on("error", () => {
-    if (MEM.mode !== "remote") return;
-    MEM.connected = false;
-    memShowLobby(true);
-    memSetLobbyStatus("Πρόβλημα σύνδεσης. Δοκίμασε ξανά.", true);
-    const ft = document.getElementById("memLobbyFoot");
-    if (ft) ft.hidden = false;
-    memUpdateCount();
-  });
+  memArmTimeout(n, "Η σύνδεση δεν ολοκληρώθηκε σε 10 δευτερόλεπτα. Ελέγξτε τον κωδικό, βεβαιωθείτε ότι είστε στο ίδιο μάθημα και δοκιμάστε ξανά.", 10000);
+  if (conn.open || (conn.dataChannel && conn.dataChannel.readyState === "open")) openedConnection();
 }
 function memHandleRemoteMsg(msg) {
   if (!msg || typeof msg !== "object") return;
+  const n = MEM.net;
   if (msg.type === "hello" && MEM.role === "host") {
-    MEM.guestMaxPairs = Number(msg.maxPairs) || memCalcMaxPairs();
-    MEM.connected = true;
-    dealMemory(true);
+    if (!n) return;
+    if (msg.lesson && msg.lesson !== MEM_MOD_SLUG) {
+      memRoomFail("Οι συσκευές βρίσκονται σε διαφορετικά μαθήματα. Ανοίξτε το ίδιο μάθημα και στις δύο.");
+      return;
+    }
+    if (!n.lastStart) {
+      MEM.guestMaxPairs = Number(msg.maxPairs) || memCalcMaxPairs();
+      memHostStart(n);
+    } else {
+      // A retry receives the same board; never deal a new game for a duplicate hello.
+      memNetSend(n.lastStart);
+    }
+  } else if (msg.type === "start-ack" && MEM.role === "host") {
+    if (n) {
+      n.started = true;
+      memClearNetTimers(true);
+      if (!n.usingRelay) memRelayClose(n);
+    }
   } else if (msg.type === "rematch" && MEM.role === "host") {
     MEM.guestMaxPairs = Number(msg.maxPairs) || MEM.guestMaxPairs || memCalcMaxPairs();
     dealMemory(true);
   } else if (msg.type === "start" && Array.isArray(msg.cardIds)) {
+    if (MEM.role === "host") return;
+    if (msg.lesson && msg.lesson !== MEM_MOD_SLUG) {
+      memRoomFail("Οι συσκευές βρίσκονται σε διαφορετικά μαθήματα. Ανοίξτε το ίδιο μάθημα και στις δύο.");
+      return;
+    }
     const cards = msg.cardIds.map(id => byId[id]).filter(Boolean);
-    if (cards.length >= 4) {
-      MEM.connected = true;
+    if (cards.length < 4 || cards.length !== msg.cardIds.length) {
+      memRoomFail("Οι εικόνες του παιχνιδιού δεν ταιριάζουν. Ανανεώστε το ίδιο μάθημα και στις δύο συσκευές.");
+      return;
+    }
+    const duplicate = n && msg.round && n.lastRound === msg.round;
+    MEM.connected = true;
+    if (n) {
+      n.started = true;
+      n.lastRound = msg.round || 0;
+      memClearNetTimers(true);
+      if (!n.usingRelay) memRelayClose(n);
+    }
+    if (!duplicate) {
       MEM.turn = msg.turn === 2 ? 2 : 1;
+      MEM.customBoard = !!msg.customBoard;
       memShowLobby(false);
       memRenderCards(cards, msg.n || Math.floor(cards.length / 2));
     }
+    memNetSend({ type: "start-ack", round: msg.round || 0 });
   } else if (msg.type === "flip" && typeof msg.idx === "number") {
     const card = document.querySelector('#sylBoard .mem-card[data-idx="' + msg.idx + '"]');
     if (card) memApplyFlip(card, true);
@@ -1572,34 +2068,41 @@ function memHandleRemoteMsg(msg) {
 }
 MEM.handleRemoteMsg = memHandleRemoteMsg;
 async function memHostRoom() {
-  memCleanupNet();
+  const n = memNewNetState("host");
   const code = String(Math.floor(1000 + Math.random() * 9000));
   MEM.roomCode = code;
   const codeEl = document.getElementById("memRoomCode");
   const wrapEl = document.getElementById("memCodeWrap");
   if (codeEl) codeEl.textContent = code;
-  if (wrapEl) wrapEl.hidden = false;
-  memSetLobbyStatus("Άνοιγμα δωματίου " + code + "…", false);
+  if (wrapEl) wrapEl.hidden = true;
+  memSetLobbyStatus("Σύνδεση με διακομιστή…", false);
+  memArmTimeout(n, "Ο διακομιστής δεν απάντησε σε 10 δευτερόλεπτα. Δοκιμάστε ξανά.", 10000);
+  memUpdateCount();
   try {
     const PeerCtor = await memLoadPeerJS();
-    const peer = new PeerCtor("greek3yo-" + MEM_MOD_SLUG + "-" + code);
+    if (MEM.net !== n) return;
+    const peer = new PeerCtor("greek3yo-" + MEM_MOD_SLUG + "-" + code, memPeerOptions());
     MEM.peer = peer;
-    MEM.role = "host";
-    MEM.myPlayer = 1;
+    memWatchPeer(peer, n, code);
     peer.on("open", () => {
-      memSetLobbyStatus("Περιμένουμε τον Παίκτη 2… (Κωδικός: " + code + ")", false);
+      if (MEM.net !== n) return;
+      if (wrapEl) wrapEl.hidden = false;
+      memRelayPrepare(n);
+      if (!MEM.conn) {
+        memClearNetTimers(true);
+        memSetLobbyStatus("Περιμένουμε τον Παίκτη 2… (Κωδικός: " + code + ")", false);
+      }
     });
-    peer.on("connection", (conn) => {
-      if (MEM.conn && MEM.conn.open) { try { conn.close(); } catch (e) {} return; }
+    peer.on("connection", conn => {
+      if (MEM.net !== n || n.usingRelay) { try { conn.close(); } catch (e) {} return; }
+      if (MEM.conn) {
+        if (MEM.conn.open) { try { conn.close(); } catch (e) {} return; }
+        try { MEM.conn.close(); } catch (e) {}
+      }
       memAttachConn(conn, "host");
     });
-    peer.on("error", (err) => {
-      memSetLobbyStatus("Σφάλμα δωματίου (" + (err && err.type ? err.type : "δίκτυο") + "). Δοκίμασε ξανά.", true);
-      const ft = document.getElementById("memLobbyFoot");
-      if (ft) ft.hidden = false;
-    });
   } catch (e) {
-    memSetLobbyStatus("Δεν υπάρχει σύνδεση δικτύου για 2 συσκευές.", true);
+    if (MEM.net === n) memRoomFail("Δεν ήταν δυνατή η φόρτωση της σύνδεσης για 2 συσκευές. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.");
   }
 }
 async function memJoinRoom(codeRaw) {
@@ -1608,26 +2111,38 @@ async function memJoinRoom(codeRaw) {
     memSetLobbyStatus("Βάλε έναν κωδικό 4 ψηφίων (π.χ. 4821).", true);
     return;
   }
-  memCleanupNet();
+  const n = memNewNetState("guest");
   MEM.roomCode = code;
-  memSetLobbyStatus("Σύνδεση στο δωμάτιο " + code + "…", false);
+  const wrapEl = document.getElementById("memCodeWrap");
+  if (wrapEl) wrapEl.hidden = true;
+  memUpdateCount();
+  memSetLobbyStatus("Σύνδεση με διακομιστή…", false);
+  memArmTimeout(n, "Η σύνδεση με το δωμάτιο " + code + " δεν ολοκληρώθηκε σε 10 δευτερόλεπτα. Ελέγξτε τον κωδικό και ότι και οι δύο συσκευές είναι στο ίδιο μάθημα.", 10000);
   try {
     const PeerCtor = await memLoadPeerJS();
-    const peer = new PeerCtor();
+    if (MEM.net !== n) return;
+    const peer = new PeerCtor(memPeerOptions());
     MEM.peer = peer;
-    MEM.role = "guest";
-    MEM.myPlayer = 2;
+    memWatchPeer(peer, n, code);
     peer.on("open", () => {
-      const conn = peer.connect("greek3yo-" + MEM_MOD_SLUG + "-" + code, { reliable: true });
-      memAttachConn(conn, "guest");
-    });
-    peer.on("error", (err) => {
-      memSetLobbyStatus("Δεν βρέθηκε το δωμάτιο " + code + ". Έλεγξε τον κωδικό.", true);
-      const ft = document.getElementById("memLobbyFoot");
-      if (ft) ft.hidden = false;
+      if (MEM.net !== n) return;
+      // Reopening the signaling connection must not create a second game connection.
+      if (MEM.conn) return;
+      memSetLobbyStatus("Σύνδεση με Παίκτη 1…", false);
+      memRelayPrepare(n);
+      try {
+        const conn = peer.connect("greek3yo-" + MEM_MOD_SLUG + "-" + code, {
+          serialization: "json", reliable: true,
+          metadata: { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG }
+        });
+        if (!conn) throw new Error("Connection unavailable");
+        memAttachConn(conn, "guest");
+      } catch (e) {
+        memRoomFail("Δεν ήταν δυνατή η σύνδεση με τον Παίκτη 1. Δοκιμάστε ξανά.");
+      }
     });
   } catch (e) {
-    memSetLobbyStatus("Δεν υπάρχει σύνδεση δικτύου για 2 συσκευές.", true);
+    if (MEM.net === n) memRoomFail("Δεν ήταν δυνατή η φόρτωση της σύνδεσης για 2 συσκευές. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.");
   }
 }
 function memReveal(card) {
@@ -1687,15 +2202,28 @@ async function memApplyFlip(card, fromRemote) {
   MEM.first = null;
   MEM.busy = true;
   const gen = MEM.gen;
+  if (first.dataset.word !== card.dataset.word) {
+    first.classList.add("mismatch");
+    card.classList.add("mismatch");
+    // The mismatch deadline starts with the second flip, independently of audio.
+    const closed = wait(1500).then(() => {
+      if (gen !== MEM.gen) return;
+      memClose(first);
+      memClose(card);
+      if (MEM.mode === "2p" || MEM.mode === "remote") {
+        MEM.turn = MEM.turn === 1 ? 2 : 1;
+        memUpdateCount();
+      }
+      MEM.busy = false;
+    });
+    playKey("w_" + w.id);
+    memBoop();
+    await closed;
+    return;
+  }
   await playKey("w_" + w.id);
   if (gen !== MEM.gen) return;
-  if (first.dataset.word === card.dataset.word) {
-    const pCls = (MEM.mode === "2p" || MEM.mode === "remote") ? ("by-p" + MEM.turn) : "";
-    [first, card].forEach(c => {
-      c.classList.remove("open");
-      c.classList.add("matched");
-      if (pCls) c.classList.add(pCls);
-    });
+  {
     burstFrom(first); burstFrom(card);
     MEM.matched++;
     if (MEM.mode === "2p" || MEM.mode === "remote") {
@@ -1723,21 +2251,6 @@ async function memApplyFlip(card, fromRemote) {
       MEM.busy = false;
       playKey(praiseKey());
     }
-  } else {
-    first.classList.add("mismatch");
-    card.classList.add("mismatch");
-    memBoop();
-    await wait(1500);
-    if (gen !== MEM.gen) return;
-    memClose(first);
-    memClose(card);
-    if (MEM.mode === "2p" || MEM.mode === "remote") {
-      MEM.turn = MEM.turn === 1 ? 2 : 1;
-      memUpdateCount();
-    }
-    await wait(380);
-    if (gen !== MEM.gen) return;
-    MEM.busy = false;
   }
 }
 document.querySelectorAll(".mem-mode").forEach(b => {
@@ -1769,19 +2282,166 @@ document.getElementById("memLobbyReset")?.addEventListener("click", () => {
 });
 document.getElementById("sylNext")?.addEventListener("click", () => { dealMemory(true); chime(); });
 document.getElementById("memAgain")?.addEventListener("click", () => { dealMemory(true); chime(); playKey("menu_memory"); });
+/* Selectable memory board size */
+function memSelectedPairs() {
+  return MEM.chosenPairs || 0;
+}
+function memEffectiveMax() {
+  let max = memCalcMaxPairs();
+  if (MEM.mode === "remote" && MEM.role === "host" && MEM.connected && MEM.guestMaxPairs) {
+    max = Math.min(max, MEM.guestMaxPairs);
+  }
+  return Math.min(max, WORDS.length);
+}
+function memDesiredPairs(max) {
+  return Math.min(MEM.chosenPairs || max, max, WORDS.length);
+}
+function memCustomLayout(availW, availH, n) {
+  const vw = window.innerWidth;
+  const gap = vw <= 480 ? 8 : vw <= 820 ? 10 : 12;
+  const total = n * 2;
+  let best = null, bestScore = -1;
+  for (let cols = 1; cols <= total; cols++) {
+    if (total % cols !== 0) continue;
+    const rows = total / cols;
+    const cw = (availW - 4 - gap * (cols - 1)) / cols;
+    const ch = (availH - 4 - gap * (rows - 1)) / rows;
+    if (cw <= 0 || ch <= 0) continue;
+    // Favor large, comfortably proportioned cards.
+    const cardW = Math.min(cw, ch * 1.25);
+    const cardH = Math.min(ch, cw * 1.35);
+    const score = cardW * cardH;
+    if (score > bestScore) {
+      bestScore = score;
+      best = { cols, rows, n, cw: cardW, ch: cardH, gap };
+    }
+  }
+  return best || memChooseLayout(availW, availH, n);
+}
+function memApplyLayout() {
+  const board = document.getElementById("sylBoard");
+  const size = memStageSize();
+  if (!board || !MEM.cardIds.length) return;
+  const w = size.w || window.innerWidth, h = size.h || window.innerHeight * .72;
+  const n = MEM.cardIds.length / 2;
+  const custom = !!MEM.customBoard;
+  const lay = custom ? memCustomLayout(w, h, n) : memChooseLayout(w, h, n);
+  MEM.cols = lay.cols; MEM.rows = lay.rows;
+  board.style.setProperty("--mem-cols", String(lay.cols));
+  board.style.setProperty("--mem-rows", String(lay.rows));
+  board.style.gap = lay.gap + "px";
+  board.dataset.cols = lay.cols; board.dataset.rows = lay.rows;
+  board.classList.toggle("mem-custom", custom);
+  if (custom) {
+    board.style.width = (lay.cols * lay.cw + (lay.cols - 1) * lay.gap + 4) + "px";
+    board.style.height = (lay.rows * lay.ch + (lay.rows - 1) * lay.gap + 4) + "px";
+  } else {
+    board.style.width = "";
+    board.style.height = "";
+  }
+}
+function memSyncPairSelectors() {
+  const selectors = [
+    ["memPairControl", "memPairSelect"],
+    ["memLobbyPairControl", "memLobbyPairSelect"]
+  ];
+  const guest = MEM.mode === "remote" && MEM.role === "guest";
+  const screen = document.getElementById("syllables");
+  if (!screen || !screen.classList.contains("active")) return;
+  const max = memEffectiveMax();
+  selectors.forEach(([wrapId, selId]) => {
+    const wrap = document.getElementById(wrapId);
+    const sel = document.getElementById(selId);
+    if (!wrap || !sel) return;
+    wrap.hidden = guest && wrapId === "memLobbyPairControl";
+    let options;
+    if (guest) {
+      const actual = MEM.connected && MEM.cardIds.length && document.getElementById("memLobby").hidden ? MEM.n : 0;
+      options = [[actual ? String(actual) : "", actual ? String(actual) : "Οικοδεσπότης"]];
+      sel.disabled = true;
+    } else {
+      options = [3, 4, 6, 8, 10, 12].filter(n => n <= max).map(n => [String(n), String(n)]);
+      options.push(["max", "Μέγ. (" + max + ")"]);
+      const chosen = MEM.chosenPairs;
+      if (chosen && chosen > max) {
+        // Keep the host's preference, while showing the size that fits both screens.
+        options = options.filter(o => o[0] !== String(max));
+        options.push([String(chosen), max + " (έως " + max + ")"]);
+      }
+      sel.disabled = false;
+    }
+    const html = options.map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join("");
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    sel.value = guest ? options[0][0] : (MEM.chosenPairs ? String(MEM.chosenPairs) : "max");
+    sel.title = guest ? "Τον αριθμό ζευγαριών τον επιλέγει ο Παίκτης 1." : "Αριθμός ζευγαριών";
+  });
+}
+function memChangePairs(value) {
+  if (MEM.mode === "remote" && MEM.role === "guest") {
+    memSyncPairSelectors();
+    return;
+  }
+  const max = memEffectiveMax();
+  if (value === "max") MEM.chosenPairs = 0;
+  else {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 2 || n > max) { memSyncPairSelectors(); return; }
+    MEM.chosenPairs = n;
+  }
+  if (MEM.mode === "remote" && !MEM.connected) {
+    memSyncPairSelectors();
+    return;
+  }
+  cancelSpeakSequence();
+  dealMemory(true);
+}
+["memPairSelect", "memLobbyPairSelect"].forEach(id => {
+  document.getElementById(id).addEventListener("change", e => memChangePairs(e.target.value));
+});
+
 let memResizeTimer = 0;
 addEventListener("resize", () => {
   clearTimeout(memResizeTimer);
   memResizeTimer = setTimeout(() => {
     const scr = document.getElementById("syllables");
     if (!scr || !scr.classList.contains("active")) return;
-    if (MEM.mode === "remote") { fitSyllables(); return; }
-    const size = memStageSize();
-    const lay = memChooseLayout(size.w, size.h);
-    if (lay.cols !== MEM.cols || lay.rows !== MEM.rows) dealMemory(true);
-    else fitSyllables();
+    memSyncPairSelectors();
+    if (MEM.mode === "remote") {
+      if (MEM.connected && MEM.cardIds.length) {
+        const max = memCalcMaxPairs();
+        if (MEM.n > max) {
+          MEM.guestMaxPairs = MEM.role === "guest" ? max : MEM.guestMaxPairs;
+          if (MEM.role === "host") dealMemory(true);
+          else memNetSend({ type: "rematch", maxPairs: max });
+        } else memApplyLayout();
+      }
+      fitSyllables();
+      return;
+    }
+    if (!MEM.cardIds.length) { dealMemory(true); return; }
+    const n = memDesiredPairs(memCalcMaxPairs());
+    if (n !== MEM.n) dealMemory(true);
+    else { memApplyLayout(); fitSyllables(); }
   }, 120);
 });
+
+
+if (window.ResizeObserver && document.getElementById("memStage")) {
+  let previous = "";
+  const observer = new ResizeObserver(() => {
+    const scr = document.getElementById("syllables");
+    if (!scr || !scr.classList.contains("active") || !MEM.cardIds.length) return;
+    const size = memStageSize();
+    const key = Math.round(size.w) + "x" + Math.round(size.h);
+    if (key === previous) return;
+    previous = key;
+    memApplyLayout();
+    memSyncPairSelectors();
+    requestAnimationFrame(fitSyllables);
+  });
+  observer.observe(document.getElementById("memStage"));
+}
+
 /* Auto-join remote room if URL has ?room=XXXX */
 (function memCheckUrlRoom() {
   try {
@@ -1798,69 +2458,6 @@ addEventListener("resize", () => {
     }
   } catch (e) {}
 })();
-let findSylRounds = [], findSylIndex = 0, findSylScore = 0, findSylLock = false;
-function startFindSyl() {
-  const all = uniqueSyllables();
-  findSylRounds = shuffle(all).map(s => {
-    const others = shuffle(all.filter(x => x !== s)).slice(0, 3);
-    return { target: s, choices: shuffle([s, ...others]) };
-  });
-  findSylIndex = 0; findSylScore = 0;
-  renderFindSyl();
-}
-function renderFindSyl() {
-  audioSeq++;
-  findSylLock = false;
-  const grid = document.getElementById("findSylGrid");
-  const stars = document.getElementById("findSylStars");
-  if (!grid) return;
-  grid.innerHTML = "";
-  if (stars) {
-    stars.innerHTML = "";
-    for (let i = 0; i < findSylRounds.length; i++) stars.innerHTML += starSvg(i < findSylScore);
-  }
-  const r = findSylRounds[findSylIndex];
-  if (!r) return;
-  r.choices.forEach(ch => {
-    const btn = document.createElement("button");
-    btn.className = "findcard sylchoice";
-    btn.innerHTML = '<div class="flab">' + ch + '</div>';
-    btn.addEventListener("click", () => onFindSylTap(btn, ch, r));
-    grid.appendChild(btn);
-  });
-  const k = SYL_KEYS[r.target];
-  if (k) playKey(k);
-  rememberPrompt([k]);
-}
-async function onFindSylTap(btn, choice, round) {
-  if (findSylLock) return;
-  audioSeq++;
-  if (choice === round.target) {
-    findSylLock = true;
-    btn.classList.add("good");
-    findSylScore++;
-    await playKey(praiseKey());
-    findSylIndex++;
-    if (findSylIndex >= findSylRounds.length) {
-      document.getElementById("cele").classList.add("show");
-      playKey("done_all");
-    } else renderFindSyl();
-  } else {
-    btn.classList.add("wrong");
-    const seq = ++audioSeq;
-    setTimeout(() => btn.classList.remove("wrong"), 400);
-    const wrong = SYL_KEYS[choice];
-    const target = SYL_KEYS[round.target];
-    if (wrong) await playKey(wrong);
-    if (seq !== audioSeq) return;
-    await playKey(retryKey());
-    if (seq !== audioSeq) return;
-    await wait(150);
-    if (seq !== audioSeq) return;
-    if (target) await playKey(target);
-  }
-}
-
 loadSettings();
 
 let ac = null, currentAudio = null, playToken = 0;
@@ -2019,6 +2616,9 @@ function shuffle(arr) {
 }
 function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
 function show(id) {
+  if (id !== "wheel" && typeof wheelSpinning !== "undefined" && wheelSpinning) {
+    cancelWheelAnimation();
+  }
   speakGen++;
   clearSpeakingRed();
   stopVoice();
@@ -2028,8 +2628,6 @@ function show(id) {
 document.getElementById("startArt").innerHTML = SVG[HERO_SVG] || "";
 document.getElementById("homeArt").innerHTML = SVG[HERO_SVG] || "";
 document.getElementById("menuArt1").innerHTML = SVG[WORDS[0].art] || "";
-document.getElementById("menuArt3").innerHTML = SVG[WORDS[1 % WORDS.length].art] || "";
-document.getElementById("celeArt").innerHTML = SVG[HERO_SVG] || "";
 document.querySelectorAll(".homebtn").forEach(b => { b.innerHTML = SVG.home; });
 
 document.getElementById("goBtn").addEventListener("click", () => {
@@ -2041,9 +2639,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   show(g);
   if (g === "sounds") { soundsOrder = shuffle(WORDS); renderSounds(); playKey("menu_sounds"); }
   if (g === "build") { startBuild(true); }
-  if (g === "find") { startFind(true); }
   if (g === "syllables") { dealSyllableDeck(true); playKey("menu_memory"); }
-  if (g === "findsyl") { startFindSyl(); }
   if (g === "wheel") { initWheel(); playKey("menu_wheel"); }
   if (g === "box") { initBoxes(); playKey("menu_box"); }
 }));
@@ -2079,7 +2675,7 @@ function renderCatTabs() {
     btn.dataset.cat = c.id;
     btn.textContent = c.label;
     btn.addEventListener("click", () => {
-      activeCat = c.id; renderCatTabs(); renderSounds();
+      activeCat = c.id; renderCatTabs(); renderSounds(); resetWheelBag();
     });
     el.appendChild(btn);
   });
@@ -2297,111 +2893,79 @@ document.getElementById("makeNext").addEventListener("click", nextBuild);
 document.getElementById("shuffleBuild").addEventListener("click", () => { startBuild(true); chime(); });
 
 /* GAME 3: FIND */
-let findRounds = [], findIndex = 0, findScore = 0, findLock = false;
-function starSvg(filled) {
-  return '<svg viewBox="0 0 36 36"><polygon points="18,3 22.8,12.8 33.5,14.3 25.8,21.8 27.6,32.5 18,27.4 8.4,32.5 10.2,21.8 2.5,14.3 13.2,12.8" fill="' + (filled ? "#FBBF24" : "#E5E7EB") + '" stroke="#D97706" stroke-width="2"/></svg>';
-}
-function makeFindRounds() {
-  const rounds = [];
-  const picPool = shuffle(WORDS).slice(0, 7);
-  picPool.forEach(w => {
-    const others = shuffle(WORDS.filter(x => x.id !== w.id)).slice(0, 2).map(x => x.id);
-    rounds.push({ kind: "pic", target: w.id, prompt: w.find_key || ("find_" + w.id), choices: shuffle([w.id, ...others]) });
-  });
-
-  return shuffle(rounds);
-}
-function renderStars() {
-  const el = document.getElementById("findStars");
-  el.innerHTML = "";
-  const n = Math.min(findRounds.length, 10);
-  for (let i = 0; i < n; i++) el.innerHTML += starSvg(i < findScore);
-}
-function playFindPrompt(withMenu) {
-  const r = findRounds[findIndex];
-  if (!r) return;
-  const seq = [];
-  if (withMenu) seq.push("menu_find");
-  if (r.kind === "pic") seq.push(r.prompt);
-  else seq.push(r.say);
-  playSeq(seq);
-}
-function renderFind(withMenu) {
-  audioSeq++;
-  findLock = false;
-  renderStars();
-  const r = findRounds[findIndex];
-  const grid = document.getElementById("findGrid");
-  grid.innerHTML = "";
-  if (!r) return;
-  r.choices.forEach(ch => {
-    const btn = document.createElement("button");
-    btn.className = "findcard" + (r.kind === "syl" ? " sylchoice" : "");
-    btn.dataset.choice = ch;
-    if (r.kind === "pic") {
-      const w = byId[ch];
-      btn.style.background = w.color || "#fff";
-      btn.innerHTML = '<div class="fpic">' + (SVG[w.art] || "") + '</div><div class="flab">' + w.word + '</div>';
-    } else {
-      btn.innerHTML = '<div class="flab">' + ch + '</div>';
-    }
-    btn.addEventListener("click", () => onFindTap(btn, ch, r));
-    grid.appendChild(btn);
-  });
-  playFindPrompt(withMenu);
-}
-async function onFindTap(btn, choice, round) {
-  if (findLock) return;
-  audioSeq++;
-  if (choice === round.target) {
-    findLock = true;
-    btn.classList.add("good");
-    chime(); burstFrom(btn);
-    findScore++;
-    renderStars();
-    await playKey(praiseKey());
-    await wait(350);
-    findIndex++;
-    if (findIndex >= findRounds.length) {
-      document.getElementById("cele").classList.add("show");
-      playKey("done_all");
-    } else {
-      renderFind(false);
-    }
-  } else {
-    btn.classList.add("wrong");
-    const seq = ++audioSeq;
-    setTimeout(() => btn.classList.remove("wrong"), 400);
-    const spoken = round.kind === "pic" ? ("w_" + choice) : SYL_KEYS[choice];
-    const target = round.kind === "pic" ? ("w_" + round.target) : SYL_KEYS[round.target];
-    if (spoken) await playKey(spoken);
-    if (seq !== audioSeq) return;
-    await playKey(retryKey());
-    if (seq !== audioSeq) return;
-    await wait(150);
-    if (seq !== audioSeq) return;
-    if (target) await playKey(target);
-  }
-}
-function startFind(withMenu) {
-  findRounds = makeFindRounds(); findIndex = 0; findScore = 0;
-  document.getElementById("cele").classList.remove("show");
-  renderFind(withMenu);
-}
-
-document.getElementById("shuffleFind").addEventListener("click", () => startFind(false));
-document.getElementById("celeAgain").addEventListener("click", () => startFind(false));
-
 /* GAME 4: SPIN THE WHEEL */
 let wheelWords = [], wheelAngle = 0, wheelSpinning = false;
 const WHEEL_COLS = ["#FF6B6B","#FF9F1C","#FACC15","#34D399","#38BDF8","#60A5FA","#A78BFA","#F472B6"];
+const WHEEL_SPINS = { 0: 0, 1000: 2, 2500: 5, 4000: 8 };
+let wheelDuration = 2500;
+let wheelBag = [], wheelLast = null, wheelGeneration = 0, wheelRaf = 0, wheelTimer = 0;
+let wheelFinish = null;
+window.__wheel = { selected: -1, slice: -1, duration: 2500, started: 0, ended: 0 };
 
+function wheelRandInt(n) {
+  if (n <= 1) return 0;
+  try {
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const a = new Uint32Array(1);
+      const limit = Math.floor(4294967296 / n) * n;
+      do { window.crypto.getRandomValues(a); } while (a[0] >= limit);
+      return a[0] % n;
+    }
+  } catch (e) {}
+  return Math.floor(Math.random() * n);
+}
+function wheelShuffle(indices) {
+  const a = indices.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = wheelRandInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function cancelWheelAnimation() {
+  wheelGeneration++;
+  if (wheelRaf) cancelAnimationFrame(wheelRaf);
+  if (wheelTimer) clearTimeout(wheelTimer);
+  wheelRaf = 0; wheelTimer = 0; wheelFinish = null;
+  wheelSpinning = false;
+  const btn = document.getElementById("spinBtn");
+  if (btn) btn.disabled = false;
+}
+function resetWheelBag() {
+  if (wheelSpinning) cancelWheelAnimation();
+  wheelBag = [];
+  if (document.getElementById("wheel").classList.contains("active")) {
+    wheelWords = wheelShuffle(WORDS.map((w, i) => i)).slice(0, 8).map(i => WORDS[i]);
+    drawWheel();
+    document.getElementById("wheelResult").innerHTML = '<div class="wr-hint">Πάτα «Γύρνα τον τροχό!», <span class="voc">Πραξιτέλη</span>!</div>';
+    applyChildName();
+  }
+}
+function drawWheelWinner() {
+  if (!WORDS.length) return -1;
+  if (!wheelBag.length) {
+    wheelBag = wheelShuffle(WORDS.map((w, i) => i));
+    const end = wheelBag.length - 1;
+    if (end > 0 && wheelBag[end] === wheelLast) {
+      const j = wheelRandInt(end);
+      [wheelBag[end], wheelBag[j]] = [wheelBag[j], wheelBag[end]];
+    }
+  }
+  const winner = wheelBag.pop();
+  wheelLast = winner;
+  return winner;
+}
 function initWheel() {
-  wheelWords = shuffle(WORDS).slice(0, 8);
-  wheelAngle = 0; wheelSpinning = false;
+  cancelWheelAnimation();
+  wheelWords = wheelShuffle(WORDS.map((w, i) => i)).slice(0, 8).map(i => WORDS[i]);
+  wheelAngle = 0;
   drawWheel();
-  document.getElementById("wheelSvg").style.transform = "rotate(0deg)";
+  const svg = document.getElementById("wheelSvg");
+  svg.style.transition = "none";
+  svg.style.transform = "rotate(0deg)";
   document.getElementById("wheelResult").innerHTML = '<div class="wr-hint">Πάτα «Γύρνα τον τροχό!», <span class="voc">Πραξιτέλη</span>!</div>';
+  applyChildName();
+  syncWheelSpeed();
 }
 function drawWheel() {
   const svg = document.getElementById("wheelSvg");
@@ -2427,86 +2991,125 @@ function showWheelWinner(w) {
   wheelPickLock = false;
   const res = document.getElementById("wheelResult");
   res.innerHTML = "";
-  const promptEl = document.createElement("div");
-  promptEl.className = "wr-hint";
-  promptEl.textContent = "Βρες την εικόνα:";
+  res.dataset.word = w.id;
+  const art = document.createElement("div");
+  art.className = "wr-art";
+  art.innerHTML = SVG[w.art] || "";
+  art.addEventListener("click", () => playKey("w_" + w.id));
   const wordEl = document.createElement("div");
   wordEl.className = "wr-word";
   wordEl.textContent = w.word;
   wordEl.style.cursor = "pointer";
   wordEl.addEventListener("click", () => playKey("w_" + w.id));
-  res.appendChild(promptEl);
+  res.appendChild(art);
   res.appendChild(wordEl);
   res.appendChild(makeSylPills(w));
-
-  const distractors = shuffle(WORDS.filter(x => x.id !== w.id)).slice(0, 2);
-  const choices = shuffle([w, ...distractors]);
-  const grid = document.createElement("div");
-  grid.className = "wr-choices";
-  choices.forEach(ch => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "wr-choice";
-    btn.innerHTML = '<div class="wcpic">' + (SVG[ch.art] || "") + '</div>';
-    btn.addEventListener("click", async () => {
-      if (wheelPickLock) return;
-      audioSeq++;
-      if (ch.id === w.id) {
-        wheelPickLock = true;
-        btn.classList.add("good");
-        burstFrom(btn);
-        chime();
-        await playKey("w_" + w.id);
-        await playKey(praiseKey());
-      } else {
-        btn.classList.add("wrong");
-        const seq = ++audioSeq;
-        setTimeout(() => btn.classList.remove("wrong"), 400);
-        await playKey("w_" + ch.id);
-        if (seq !== audioSeq) return;
-        await playKey(retryKey());
-        if (seq !== audioSeq) return;
-        await playKey("w_" + w.id);
-      }
-    });
-    grid.appendChild(btn);
-  });
-  res.appendChild(grid);
   rememberPrompt(["w_" + w.id]);
+  cancelSpeakSequence();
   playKey("w_" + w.id);
 }
 function spinWheel() {
-  if (wheelSpinning) return;
-  wheelSpinning = true;
-  document.getElementById("spinBtn").disabled = true;
+  if (wheelSpinning || !wheelWords.length) return;
+  // Decide the winner before moving the wheel; animation never determines the result.
+  const winnerIndex = drawWheelWinner();
+  if (winnerIndex < 0) return;
+  const winner = WORDS[winnerIndex];
+  let pick = wheelWords.findIndex(w => w.id === winner.id);
+  if (pick < 0) {
+    // Keep eight readable slices while drawing from the whole lesson.
+    pick = wheelRandInt(wheelWords.length);
+    wheelWords[pick] = winner;
+    drawWheel();
+  }
+  const duration = wheelDuration;
   const n = wheelWords.length, sliceDeg = 360 / n;
-  const pick = Math.floor(Math.random() * n);
   const targetCenter = pick * sliceDeg + sliceDeg / 2;
-  const extra = 360 * (4 + Math.floor(Math.random() * 2));
+  const finalMod = ((360 - targetCenter) % 360 + 360) % 360;
   const startAngle = wheelAngle;
-  const finalMod = (360 - targetCenter) % 360;
-  const delta = extra + ((finalMod - (startAngle % 360) + 360) % 360);
-  const dur = 2400, t0 = performance.now();
-  let lastTickSlice = -1;
+  const currentMod = ((startAngle % 360) + 360) % 360;
+  const exactDelta = (finalMod - currentMod + 360) % 360;
+  const fullSpins = WHEEL_SPINS[duration];
+  const targetAngle = duration === 0 ? finalMod : startAngle + fullSpins * 360 + exactDelta;
+  const gen = ++wheelGeneration;
   const svg = document.getElementById("wheelSvg");
+  const t0 = performance.now();
+  window.__wheel = { selected: winnerIndex, slice: pick, duration, started: t0, ended: 0, startAngle, targetAngle };
+  svg.style.transition = "none";
+
+  function finish() {
+    if (gen !== wheelGeneration || !wheelSpinning) return;
+    if (wheelRaf) cancelAnimationFrame(wheelRaf);
+    if (wheelTimer) clearTimeout(wheelTimer);
+    wheelRaf = 0; wheelTimer = 0; wheelFinish = null;
+    wheelAngle = targetAngle % 360;
+    svg.style.transform = "rotate(" + wheelAngle + "deg)";
+    wheelSpinning = false;
+    document.getElementById("spinBtn").disabled = false;
+    window.__wheel.ended = performance.now();
+    if (document.getElementById("wheel").classList.contains("active")) showWheelWinner(winner);
+  }
+  wheelSpinning = true;
+  wheelFinish = finish;
+  if (duration === 0) { finish(); return; }
+
+  document.getElementById("spinBtn").disabled = true;
+  document.getElementById("wheelResult").innerHTML = '<div class="wr-hint">🎡 …</div>';
+  delete document.getElementById("wheelResult").dataset.word;
+  cancelSpeakSequence();
+  let lastTickSlice = -1;
   function step(now) {
-    const p = Math.min(1, (now - t0) / dur);
+    if (gen !== wheelGeneration || !wheelSpinning) return;
+    const p = Math.max(0, Math.min(1, (now - t0) / duration));
+    if (p >= 1) { finish(); return; }
     const ease = 1 - Math.pow(1 - p, 3);
-    wheelAngle = startAngle + delta * ease;
-    svg.style.transform = "rotate(" + wheelAngle.toFixed(2) + "deg)";
+    wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+    svg.style.transform = "rotate(" + wheelAngle + "deg)";
     const curSlice = Math.floor(((wheelAngle % 360) + 360) % 360 / sliceDeg);
     if (curSlice !== lastTickSlice) { lastTickSlice = curSlice; wheelTick(); }
-    if (p < 1) requestAnimationFrame(step);
-    else {
-      wheelSpinning = false;
-      document.getElementById("spinBtn").disabled = false;
-      showWheelWinner(wheelWords[pick]);
-    }
+    wheelRaf = requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
+  wheelTimer = setTimeout(() => {
+    if (gen !== wheelGeneration || !wheelSpinning) return;
+    const remaining = duration - (performance.now() - t0);
+    if (remaining > 1) {
+      wheelTimer = setTimeout(finish, remaining);
+    } else finish();
+  }, duration);
+  wheelRaf = requestAnimationFrame(step);
 }
+function syncWheelSpeed() {
+  document.querySelectorAll("[data-wheel-ms]").forEach(b => {
+    const active = Number(b.dataset.wheelMs) === wheelDuration;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const spin = document.getElementById("spinBtn");
+  if (spin) spin.textContent = wheelDuration === 0 ? "🎲 Τυχαία επιλογή!" : "🎡 Γύρνα τον τροχό!";
+}
+document.querySelectorAll("[data-wheel-ms]").forEach(b => {
+  b.addEventListener("click", () => {
+    const ms = Number(b.dataset.wheelMs);
+    if (!Object.prototype.hasOwnProperty.call(WHEEL_SPINS, ms)) return;
+    wheelDuration = ms;
+    try { localStorage.setItem("telis_wheel_duration", String(ms)); } catch (e) {}
+    syncWheelSpeed();
+    if (ms === 0 && wheelSpinning && wheelFinish) wheelFinish();
+  });
+});
+try {
+  const savedWheelDuration = localStorage.getItem("telis_wheel_duration");
+  if (savedWheelDuration !== null && Object.prototype.hasOwnProperty.call(WHEEL_SPINS, savedWheelDuration)) {
+    wheelDuration = Number(savedWheelDuration);
+  }
+} catch (e) {}
+syncWheelSpeed();
 document.getElementById("spinBtn").addEventListener("click", spinWheel);
-document.getElementById("shuffleWheel").addEventListener("click", () => { initWheel(); chime(); });
+document.getElementById("shuffleWheel").addEventListener("click", () => {
+  resetWheelBag();
+  initWheel();
+  cancelSpeakSequence();
+  chime();
+});
 
 /* GAME 5: OPEN THE BOX */
 const BOX_COLS = ["#F97316","#3B82F6","#10B981","#EC4899","#8B5CF6","#EAB308","#06B6D4","#EF4444","#14B8A6","#F59E0B","#6366F1","#22C55E"];
