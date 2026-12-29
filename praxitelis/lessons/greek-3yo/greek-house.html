@@ -1485,7 +1485,8 @@ const MEM = {
   cols: 0, rows: 0, n: 0, matched: 0, first: null, busy: false, done: false, gen: 0, deck: null,
   mode: "1p", turn: 1, scores: [0, 0],
   role: null, myPlayer: 1, roomCode: "", peer: null, conn: null, connected: false, guestMaxPairs: 0,
-  cardIds: [], net: null, remoteRound: 0
+  cardIds: [], net: null, remoteRound: 0,
+  remoteQueue: [], pendingTurn: null, leaveSent: false, drainingRemote: false
 };
 window.__memory = MEM;
 
@@ -1665,8 +1666,59 @@ function memCleanupNet() {
   MEM.connected = false;
   MEM.role = null;
   MEM.guestMaxPairs = 0;
+  MEM.remoteQueue = [];
+  MEM.pendingTurn = null;
+  MEM.drainingRemote = false;
   if (MEM.conn) { try { MEM.conn.close(); } catch (e) {} MEM.conn = null; }
   if (MEM.peer) { try { MEM.peer.destroy(); } catch (e) {} MEM.peer = null; }
+}
+function memSendLeave(opts) {
+  if (MEM.leaveSent) return;
+  if (!MEM.conn && !MEM.net && !MEM.peer) return;
+  MEM.leaveSent = true;
+  const msg = { type: "leave" };
+  try {
+    // Always prefer keepalive so the leave packet still goes out if the tab
+    // or relay is closing immediately afterwards.
+    if (MEM.conn && typeof MEM.conn.sendKeepalive === "function") MEM.conn.sendKeepalive(msg);
+    else memNetSend(msg);
+  } catch (e) {}
+}
+function memLeaveRoom(opts) {
+  if (MEM.mode === "remote" || MEM.net || MEM.conn || MEM.peer) memSendLeave(opts);
+  memCleanupNet();
+}
+function memHandleRemoteLeave() {
+  MEM.leaveSent = true;
+  memCleanupNet();
+  MEM.roomCode = "";
+  MEM.cardIds = [];
+  MEM.done = false;
+  MEM.busy = false;
+  MEM.first = null;
+  memHideDone();
+  if (MEM.mode !== "remote") return;
+  memShowLobby(true);
+  const cw = document.getElementById("memCodeWrap");
+  if (cw) cw.hidden = true;
+  const ft = document.getElementById("memLobbyFoot");
+  if (ft) ft.hidden = false;
+  const act = document.getElementById("memLobbyActions");
+  if (act) act.hidden = false;
+  memSetLobbyStatus("Ο άλλος παίκτης αποχώρησε από το δωμάτιο.", false);
+  memUpdateCount();
+}
+let memLeaveBound = false;
+function memOnPageLeave() {
+  if (MEM.mode !== "remote") return;
+  if (!MEM.net && !MEM.conn && !MEM.peer) return;
+  memLeaveRoom({ keepalive: true });
+}
+function memBindLeaveHandlers() {
+  if (memLeaveBound) return;
+  memLeaveBound = true;
+  window.addEventListener("pagehide", memOnPageLeave);
+  window.addEventListener("beforeunload", memOnPageLeave);
 }
 let memPeerJsPromise = null;
 function memLoadPeerJS() {
@@ -1711,12 +1763,104 @@ function memNetSend(msg) {
     try { MEM.conn.send(msg); } catch (e) {}
   }
 }
+function memMatchedIdxs() {
+  return [...document.querySelectorAll('#sylBoard .mem-card.matched')].map(c => Number(c.dataset.idx));
+}
+function memSendTurnSync() {
+  if (MEM.mode !== "remote" || !MEM.connected) return;
+  memNetSend({
+    type: "turn",
+    turn: MEM.turn,
+    scores: MEM.scores.slice(),
+    matched: memMatchedIdxs(),
+    round: MEM.remoteRound
+  });
+}
+function memApplyRemoteFlipMessage(msg) {
+  const card = document.querySelector('#sylBoard .mem-card[data-idx="' + msg.idx + '"]');
+  if (card) memApplyFlip(card, true);
+}
+function memApplyTurnSync(msg) {
+  if (!msg || typeof msg !== "object") return;
+  if (msg.round && MEM.remoteRound && msg.round !== MEM.remoteRound) return;
+  const wantTurn = msg.turn === 2 ? 2 : 1;
+  const matched = Array.isArray(msg.matched) ? msg.matched.map(Number) : [];
+  const localMatched = memMatchedIdxs().slice().sort((a, b) => a - b).join(",");
+  const remoteMatched = matched.slice().sort((a, b) => a - b).join(",");
+  const scoresSame = Array.isArray(msg.scores) && msg.scores.length >= 2
+    && MEM.scores[0] === (Number(msg.scores[0]) || 0)
+    && MEM.scores[1] === (Number(msg.scores[1]) || 0);
+  if (MEM.turn === wantTurn && scoresSame && localMatched === remoteMatched) return;
+  matched.forEach(idx => {
+    const card = document.querySelector('#sylBoard .mem-card[data-idx="' + idx + '"]');
+    if (!card || card.classList.contains("matched")) return;
+    card.classList.remove("open", "closed", "mismatch");
+    card.classList.add("matched");
+    card.classList.add(wantTurn === 2 ? "by-p2" : "by-p1");
+  });
+  document.querySelectorAll("#sylBoard .mem-card.open, #sylBoard .mem-card.mismatch").forEach(card => {
+    if (!card.classList.contains("matched")) memClose(card);
+  });
+  MEM.first = null;
+  if (Array.isArray(msg.scores) && msg.scores.length >= 2) {
+    MEM.scores = [Number(msg.scores[0]) || 0, Number(msg.scores[1]) || 0];
+  }
+  MEM.matched = Math.floor(document.querySelectorAll("#sylBoard .mem-card.matched").length / 2);
+  if (MEM.matched >= MEM.n && MEM.n) {
+    MEM.done = true;
+    memFillDoneOverlay();
+    const d = document.getElementById("memDone");
+    if (d) d.hidden = false;
+  }
+  MEM.turn = wantTurn;
+  memUpdateCount();
+}
+function memDrainRemote() {
+  if (MEM.drainingRemote) return;
+  MEM.drainingRemote = true;
+  try {
+    if (!MEM.remoteQueue) MEM.remoteQueue = [];
+    while (!MEM.busy && !MEM.done && MEM.remoteQueue.length) {
+      const item = MEM.remoteQueue.shift();
+      if (!item) break;
+      if (item.type === "turn") memApplyTurnSync(item);
+      else if (item.type === "flip") memApplyRemoteFlipMessage(item);
+    }
+    if (!MEM.busy && MEM.pendingTurn) {
+      const pending = MEM.pendingTurn;
+      MEM.pendingTurn = null;
+      memApplyTurnSync(pending);
+    }
+  } finally {
+    MEM.drainingRemote = false;
+  }
+}
+function memQueueRemoteFlip(msg) {
+  if (MEM.done) return;
+  if (!MEM.remoteQueue) MEM.remoteQueue = [];
+  if (MEM.busy || MEM.remoteQueue.length) {
+    MEM.remoteQueue.push(msg);
+    return;
+  }
+  memApplyRemoteFlipMessage(msg);
+}
+function memQueueRemoteTurn(msg) {
+  if (!MEM.remoteQueue) MEM.remoteQueue = [];
+  if (MEM.busy || MEM.remoteQueue.length) {
+    MEM.remoteQueue.push(msg);
+    return;
+  }
+  memApplyTurnSync(msg);
+}
 function memRenderCards(cards, exactPairs) {
   const board = document.getElementById("sylBoard");
   if (!board) return;
   MEM.gen++;
   MEM.first = null; MEM.busy = false; MEM.done = false; MEM.matched = 0;
   MEM.scores = [0, 0];
+  MEM.remoteQueue = [];
+  MEM.pendingTurn = null;
+  MEM.drainingRemote = false;
   MEM.cardIds = cards.map(w => w.id);
   memHideDone();
   const size = memStageSize();
@@ -1799,7 +1943,7 @@ function dealMemory(reshuffle) {
 }
 function memSetMode(mode) {
   if (mode !== "1p" && mode !== "2p" && mode !== "remote") mode = "1p";
-  if (MEM.mode === "remote" && mode !== "remote") memCleanupNet();
+  if (MEM.mode === "remote" && mode !== "remote") memLeaveRoom();
   MEM.mode = mode;
   document.querySelectorAll(".mem-mode").forEach(b => {
     const active = b.dataset.memMode === mode;
@@ -1856,7 +2000,9 @@ function memArmTimeout(n, message, ms) {
   }, ms || 10000);
 }
 function memNewNetState(role) {
+  if (MEM.conn || MEM.net || MEM.peer) memSendLeave();
   memCleanupNet();
+  MEM.leaveSent = false;
   MEM.role = role;
   MEM.myPlayer = role === "host" ? 1 : 2;
   const n = { role, retry: 0, timeout: 0, started: false, failed: false, lastStart: null, round: 0, peerFailed: false, relayFailed: false };
@@ -2024,7 +2170,8 @@ function memRelayPrepare(n) {
     interval: 0, attempt: 0, lastSeen: Date.now(), transport: "ntfy", seq: 0,
     seen: {}, seenNtfy: {}, lastNtfyId: null, ntfyOpenedOnce: false, joinTries: 0,
     ntfyHost: null, ntfyHostIndex: 0,
-    connectTimer: 0, reconnectTimer: 0, connecting: false, connGen: 0
+    connectTimer: 0, reconnectTimer: 0, connecting: false, connGen: 0,
+    sendChain: Promise.resolve()
   };
   n.relay = r;
   const brokers = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
@@ -2071,18 +2218,37 @@ function memRelayPrepare(n) {
     if (n.role === "host") memHostRevealLobby(n);
     if (n.role === "guest" && n.peerFailed && !n.started && !n.usingRelay) beginGuestFallback();
   }
-  function publish(kind, data) {
-    if (!r.ready) return false;
+  function ntfyPost(body, keepalive) {
+    const host = r.ntfyHost;
+    if (!host) return Promise.resolve();
+    const opts = { method: "POST", body };
+    if (keepalive) opts.keepalive = true;
+    return fetch("https://" + host + "/" + ntfyOutgoing, opts)
+      .then(res => {
+        if (!keepalive && (!res || res.status === 429 || res.status === 403 || !res.ok)) failoverNtfy();
+      })
+      .catch(() => { if (!keepalive) failoverNtfy(); });
+  }
+  function publish(kind, data, opts) {
+    const keepalive = !!(opts && opts.keepalive);
+    const force = !!(opts && opts.force) || keepalive;
+    if (!r.ready && !force) return false;
     if (kind === "ping" && r.transport === "ntfy") return false;
     r.seq = (r.seq || 0) + 1;
     const msg = { kind, from: id, to: r.peerId, role: n.role, data: data || null, seq: r.seq };
     if (r.transport === "ntfy") {
-      const host = r.ntfyHost;
-      fetch("https://" + host + "/" + ntfyOutgoing, { method: "POST", body: JSON.stringify(msg) })
-        .then(res => {
-          if (!res || res.status === 429 || res.status === 403 || !res.ok) failoverNtfy();
-        })
-        .catch(() => failoverNtfy());
+      const body = JSON.stringify(msg);
+      if (keepalive) {
+        ntfyPost(body, true);
+        return true;
+      }
+      r.sendChain = (r.sendChain || Promise.resolve()).then(() => {
+        if (r.closed) return;
+        return ntfyPost(body, false);
+      }, () => {
+        if (r.closed) return;
+        return ntfyPost(body, false);
+      });
       return true;
     }
     return raw(0x30, [...str(outgoing), ...enc.encode(JSON.stringify(msg))]);
@@ -2097,9 +2263,12 @@ function memRelayPrepare(n) {
         if (!c.open) return;
         publish("data", data);
       },
+      sendKeepalive(data) {
+        publish("data", data, { keepalive: true, force: true });
+      },
       close() {
         if (!c.open) return;
-        publish("bye", null);
+        publish("bye", null, { keepalive: true, force: true });
         c.open = false;
       }
     };
@@ -2543,7 +2712,7 @@ function memAttachConn(conn, role) {
     if (!valid() || MEM.mode !== "remote") return;
     if (n.started) {
       MEM.connected = false;
-      memRoomFail("Ο άλλος παίκτης αποσυνδέθηκε. Επιστρέψτε στο δωμάτιο και δοκιμάστε ξανά.");
+      memHandleRemoteLeave();
     } else {
       memRoomFail("Η σύνδεση διακόπηκε πριν ξεκινήσει το παιχνίδι. Δοκιμάστε ξανά.");
     }
@@ -2602,13 +2771,17 @@ function memHandleRemoteMsg(msg) {
     if (!duplicate) {
       MEM.turn = msg.turn === 2 ? 2 : 1;
       MEM.customBoard = !!msg.customBoard;
+      MEM.remoteRound = msg.round || 0;
       memShowLobby(false);
       memRenderCards(cards, msg.n || Math.floor(cards.length / 2));
     }
     memNetSend({ type: "start-ack", round: msg.round || 0 });
   } else if (msg.type === "flip" && typeof msg.idx === "number") {
-    const card = document.querySelector('#sylBoard .mem-card[data-idx="' + msg.idx + '"]');
-    if (card) memApplyFlip(card, true);
+    memQueueRemoteFlip(msg);
+  } else if (msg.type === "turn") {
+    memQueueRemoteTurn(msg);
+  } else if (msg.type === "leave") {
+    memHandleRemoteLeave();
   }
 }
 MEM.handleRemoteMsg = memHandleRemoteMsg;
@@ -2759,32 +2932,39 @@ async function memApplyFlip(card, fromRemote) {
         memUpdateCount();
       }
       MEM.busy = false;
+      if (MEM.mode === "remote" && !fromRemote) memSendTurnSync();
+      memDrainRemote();
     });
     playKey("w_" + w.id);
     memBoop();
     await closed;
     return;
   }
-  await playKey("w_" + w.id);
-  if (gen !== MEM.gen) return;
-  {
-    burstFrom(first); burstFrom(card);
-    MEM.matched++;
+  // Resolve the match immediately so slow LTE audio cannot hold MEM.busy
+  // and desynchronize the other device.
+  [first, card].forEach(c => {
+    c.classList.remove("open", "closed", "mismatch");
+    c.classList.add("matched");
     if (MEM.mode === "2p" || MEM.mode === "remote") {
-      MEM.scores[MEM.turn - 1]++;
+      c.classList.add(MEM.turn === 1 ? "by-p1" : "by-p2");
     }
-    memUpdateCount();
-    const opponentFound = MEM.mode === "remote" && (fromRemote || MEM.turn !== MEM.myPlayer);
-    const matchClip = opponentFound ? "mem_opp_found" : praiseKey();
-    if (MEM.matched >= MEM.n) {
-      MEM.done = true;
-      MEM.busy = false;
-      memFillDoneOverlay();
-      const d0 = document.getElementById("memDone");
-      if (d0) d0.hidden = false;
-      await playKey(matchClip);
-      if (gen !== MEM.gen) return;
-      await wait(250);
+  });
+  burstFrom(first); burstFrom(card);
+  MEM.matched++;
+  if (MEM.mode === "2p" || MEM.mode === "remote") {
+    MEM.scores[MEM.turn - 1]++;
+  }
+  memUpdateCount();
+  const opponentFound = MEM.mode === "remote" && (fromRemote || MEM.turn !== MEM.myPlayer);
+  const matchClip = opponentFound ? "mem_opp_found" : praiseKey();
+  if (MEM.matched >= MEM.n) {
+    MEM.done = true;
+    MEM.busy = false;
+    memFillDoneOverlay();
+    const d0 = document.getElementById("memDone");
+    if (d0) d0.hidden = false;
+    if (MEM.mode === "remote" && !fromRemote) memSendTurnSync();
+    playKey("w_" + w.id).then(() => playKey(matchClip)).then(() => {
       if (gen !== MEM.gen) return;
       burst(innerWidth * 0.5, innerHeight * 0.35);
       burst(innerWidth * 0.25, innerHeight * 0.45);
@@ -2793,11 +2973,18 @@ async function memApplyFlip(card, fromRemote) {
       if (!opponentFound) playKey(praiseKey());
       const d = document.getElementById("memDone");
       if (d) d.hidden = false;
-    } else {
-      MEM.busy = false;
-      playKey(matchClip);
-    }
+    });
+    return;
   }
+  playKey("w_" + w.id).then(() => {
+    if (gen !== MEM.gen) return;
+    playKey(matchClip);
+  });
+  await wait(150);
+  if (gen !== MEM.gen) return;
+  MEM.busy = false;
+  if (MEM.mode === "remote" && !fromRemote) memSendTurnSync();
+  memDrainRemote();
 }
 document.querySelectorAll(".mem-mode").forEach(b => {
   b.addEventListener("click", () => { chime(); memSetMode(b.dataset.memMode); });
@@ -2822,10 +3009,11 @@ document.getElementById("memCopyBtn")?.addEventListener("click", async () => {
   }
 });
 document.getElementById("memLobbyReset")?.addEventListener("click", () => {
-  memCleanupNet();
+  memLeaveRoom();
   MEM.roomCode = "";
   memSetMode("remote");
 });
+memBindLeaveHandlers();
 document.getElementById("sylNext")?.addEventListener("click", () => { dealMemory(true); chime(); });
 document.getElementById("memAgain")?.addEventListener("click", () => { dealMemory(true); chime(); playKey("menu_memory"); });
 /* Selectable memory board size */
@@ -3188,7 +3376,10 @@ document.querySelectorAll(".homebtn").forEach(b => { b.innerHTML = SVG.home; });
 document.getElementById("goBtn").addEventListener("click", () => {
   unlockAudio(); chime(); show("home"); playWelcome();
 });
-document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => show("home")));
+document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => {
+  if (MEM.mode === "remote" && (MEM.net || MEM.conn || MEM.peer)) memLeaveRoom();
+  show("home");
+}));
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
   const g = b.dataset.go;
   show(g);
