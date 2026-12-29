@@ -1993,6 +1993,10 @@ function memRelayPrepare(n) {
   const slug = String(MEM_MOD_SLUG || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   const ntfyIncoming = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-h" : "-g");
   const ntfyOutgoing = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-g" : "-h");
+  // ntfy.sh still accepts subscriptions on port 443, but since 17 Dec 2026 it
+  // rejects browser publishes from other websites. Keep the same ntfy protocol
+  // and fail over to public ntfy servers that still accept those POSTs.
+  const ntfyHosts = ["ntfy.sh", "ntfy.envs.net", "ntfy.adminforge.de"];
   const base = "markopoulos/greek3yo/memory/v1/" + MEM_MOD_SLUG + "/" + MEM.roomCode;
   const incoming = base + (n.role === "host" ? "/host" : "/guest");
   const outgoing = base + (n.role === "host" ? "/guest" : "/host");
@@ -2000,6 +2004,7 @@ function memRelayPrepare(n) {
     id, peerId: null, ready: false, closed: false, ws: null, es: null, conn: null,
     interval: 0, attempt: 0, lastSeen: Date.now(), transport: "ntfy", seq: 0,
     seen: {}, seenNtfy: {}, lastNtfyId: null, ntfyOpenedOnce: false, joinTries: 0,
+    ntfyHost: null, ntfyHostIndex: 0,
     connectTimer: 0, reconnectTimer: 0, connecting: false, connGen: 0
   };
   n.relay = r;
@@ -2023,6 +2028,8 @@ function memRelayPrepare(n) {
     if (r.closed || r.transport !== "mqtt" || !r.ws || r.ws.readyState !== 1) return false;
     try { r.ws.send(packet(type, body)); return true; } catch (e) { return false; }
   }
+  function ntfyHttp() { return "https://" + r.ntfyHost; }
+  function ntfyWs() { return "wss://" + r.ntfyHost; }
   function ntfySinceQuery() {
     if (r.lastNtfyId) return "?since=" + encodeURIComponent(r.lastNtfyId);
     if (r.ntfyOpenedOnce) return "?since=10s";
@@ -2051,9 +2058,12 @@ function memRelayPrepare(n) {
     r.seq = (r.seq || 0) + 1;
     const msg = { kind, from: id, to: r.peerId, role: n.role, data: data || null, seq: r.seq };
     if (r.transport === "ntfy") {
-      fetch("https://ntfy.sh/" + ntfyOutgoing, { method: "POST", body: JSON.stringify(msg) })
-        .then(res => { if (res && res.status === 429) failoverToMqtt(); })
-        .catch(() => {});
+      const host = r.ntfyHost;
+      fetch("https://" + host + "/" + ntfyOutgoing, { method: "POST", body: JSON.stringify(msg) })
+        .then(res => {
+          if (!res || res.status === 429 || res.status === 403 || !res.ok) failoverNtfy();
+        })
+        .catch(() => failoverNtfy());
       return true;
     }
     return raw(0x30, [...str(outgoing), ...enc.encode(JSON.stringify(msg))]);
@@ -2138,7 +2148,7 @@ function memRelayPrepare(n) {
     if (n.role === "guest" && !r.peerId && msg.role === "host") r.peerId = msg.from;
     if (msg.from !== r.peerId) return;
     r.lastSeen = Date.now();
-    if (msg.kind === "ping") return;
+    if (msg.kind === "ping" || msg.kind === "probe") return;
     if (msg.kind === "data") r.conn.emit("data", msg.data);
     else if (msg.kind === "bye") {
       const c = r.conn;
@@ -2179,8 +2189,8 @@ function memRelayPrepare(n) {
     const gen = r.connGen;
     r.connecting = true;
     let es;
-    try { es = new EventSource("https://ntfy.sh/" + ntfyIncoming + "/sse" + ntfySinceQuery()); }
-    catch (e) { r.connecting = false; failoverToMqtt(); return; }
+    try { es = new EventSource(ntfyHttp() + "/" + ntfyIncoming + "/sse" + ntfySinceQuery()); }
+    catch (e) { r.connecting = false; failoverNtfy(); return; }
     r.es = es;
     const onPayload = ev => {
       if (gen !== r.connGen || r.closed) return;
@@ -2199,14 +2209,14 @@ function memRelayPrepare(n) {
       if (gen !== r.connGen || r.ready || r.closed) return;
       try { es.close(); } catch (e) {}
       r.connecting = false;
-      failoverToMqtt();
+      failoverNtfy();
     }, 3000);
     es.onerror = () => {
       if (gen !== r.connGen || r.closed || r.transport !== "ntfy") return;
       if (!r.ready) {
         try { es.close(); } catch (e) {}
         r.connecting = false;
-        failoverToMqtt();
+        failoverNtfy();
         return;
       }
       r.ready = false;
@@ -2220,7 +2230,7 @@ function memRelayPrepare(n) {
     const gen = r.connGen;
     r.connecting = true;
     let ws;
-    try { ws = new WebSocket("wss://ntfy.sh/" + ntfyIncoming + "/ws" + ntfySinceQuery()); }
+    try { ws = new WebSocket(ntfyWs() + "/" + ntfyIncoming + "/ws" + ntfySinceQuery()); }
     catch (e) { r.connecting = false; connectNtfySse(); return; }
     r.ws = ws;
     let wsOpened = false;
@@ -2255,10 +2265,51 @@ function memRelayPrepare(n) {
       scheduleNtfyReconnect();
     };
   }
+  function probeNtfyHost(host) {
+    return fetch("https://" + host + "/" + ntfyOutgoing, { method: "POST", body: "{\"kind\":\"probe\"}" })
+      .then(res => !!(res && res.ok))
+      .catch(() => false);
+  }
+  function failoverNtfy() {
+    if (r.closed || MEM.net !== n || r.transport !== "ntfy" || r.ntfyFailing) return;
+    r.ntfyFailing = true;
+    r.ntfyHostIndex++;
+    r.ntfyHost = null;
+    r.ready = false;
+    r.connecting = false;
+    if (r.connectTimer) { clearTimeout(r.connectTimer); r.connectTimer = 0; }
+    if (r.reconnectTimer) { clearTimeout(r.reconnectTimer); r.reconnectTimer = 0; }
+    closeNtfySockets();
+    connectNtfy();
+  }
   function connectNtfy() {
     if (r.closed || MEM.net !== n) return;
     r.transport = "ntfy";
-    connectNtfyWs();
+    if (r.ntfyHost) {
+      r.ntfyFailing = false;
+      connectNtfyWs();
+      return;
+    }
+    const tryHost = () => {
+      if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+      if (r.ntfyHostIndex >= ntfyHosts.length) {
+        failoverToMqtt();
+        return;
+      }
+      const host = ntfyHosts[r.ntfyHostIndex];
+      probeNtfyHost(host).then(ok => {
+        if (r.closed || MEM.net !== n || r.transport !== "ntfy") return;
+        if (!ok) {
+          r.ntfyHostIndex++;
+          tryHost();
+          return;
+        }
+        r.ntfyHost = host;
+        r.ntfyFailing = false;
+        connectNtfyWs();
+      });
+    };
+    tryHost();
   }
   function startMqttKeepalive() {
     if (r.interval) clearInterval(r.interval);
