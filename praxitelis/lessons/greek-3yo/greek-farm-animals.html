@@ -852,6 +852,8 @@ body.dark .wheel-speed.active { background: #7C3AED; color: #fff; }
 .mem-lobby-pairs { margin-bottom: 12px; }
 #syllables .mem-stage { align-items: center; justify-content: center; }
 #syllables .mem-board.mem-custom { flex: 0 0 auto; margin: auto; }
+#syllables .mem-stage.mem-scroll { overflow-y: auto; overflow-x: hidden; align-items: flex-start; -webkit-overflow-scrolling: touch; }
+#syllables .mem-board.mem-scroll { flex: 0 0 auto; height: auto; grid-template-rows: none; grid-auto-rows: minmax(114px, auto); padding-bottom: 12px; }
 body.dark .mem-pair-picker { background: #1E293B; color: #E2E8F0; border-color: #475569; }
 body.dark .mem-pair-picker select { background: #0F172A; color: #F8FAFC; }
 @media (max-width: 620px) {
@@ -2287,11 +2289,7 @@ function memSelectedPairs() {
   return MEM.chosenPairs || 0;
 }
 function memEffectiveMax() {
-  let max = memCalcMaxPairs();
-  if (MEM.mode === "remote" && MEM.role === "host" && MEM.connected && MEM.guestMaxPairs) {
-    max = Math.min(max, MEM.guestMaxPairs);
-  }
-  return Math.min(max, WORDS.length);
+  return Math.min(memCalcMaxPairs(), WORDS.length);
 }
 function memDesiredPairs(max) {
   return Math.min(MEM.chosenPairs || max, max, WORDS.length);
@@ -2324,7 +2322,26 @@ function memApplyLayout() {
   if (!board || !MEM.cardIds.length) return;
   const w = size.w || window.innerWidth, h = size.h || window.innerHeight * .72;
   const n = MEM.cardIds.length / 2;
-  const custom = !!MEM.customBoard;
+  const needScroll = n > memCalcMaxPairs();
+  const custom = !!MEM.customBoard && !needScroll;
+  const stage = document.getElementById("memStage");
+  if (stage) stage.classList.toggle("mem-scroll", needScroll);
+  board.classList.toggle("mem-scroll", needScroll);
+  if (needScroll) {
+    const vw = window.innerWidth;
+    const cols = vw <= 480 ? 3 : (vw <= 820 ? 4 : 6);
+    const rows = Math.ceil((2 * n) / cols);
+    const gap = vw <= 480 ? 8 : (vw <= 820 ? 10 : 12);
+    MEM.cols = cols; MEM.rows = rows;
+    board.style.setProperty("--mem-cols", String(cols));
+    board.style.setProperty("--mem-rows", String(rows));
+    board.style.gap = gap + "px";
+    board.dataset.cols = cols; board.dataset.rows = rows;
+    board.classList.remove("mem-custom");
+    board.style.width = "100%";
+    board.style.height = "auto";
+    return;
+  }
   const lay = custom ? memCustomLayout(w, h, n) : memChooseLayout(w, h, n);
   MEM.cols = lay.cols; MEM.rows = lay.rows;
   board.style.setProperty("--mem-cols", String(lay.cols));
@@ -2407,14 +2424,7 @@ addEventListener("resize", () => {
     if (!scr || !scr.classList.contains("active")) return;
     memSyncPairSelectors();
     if (MEM.mode === "remote") {
-      if (MEM.connected && MEM.cardIds.length) {
-        const max = memCalcMaxPairs();
-        if (MEM.n > max) {
-          MEM.guestMaxPairs = MEM.role === "guest" ? max : MEM.guestMaxPairs;
-          if (MEM.role === "host") dealMemory(true);
-          else memNetSend({ type: "rematch", maxPairs: max });
-        } else memApplyLayout();
-      }
+      if (MEM.connected && MEM.cardIds.length) memApplyLayout();
       fitSyllables();
       return;
     }
