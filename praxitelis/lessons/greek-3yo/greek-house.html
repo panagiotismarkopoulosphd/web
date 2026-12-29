@@ -2013,9 +2013,9 @@ function memRelayPrepare(n) {
   const ntfyIncoming = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-h" : "-g");
   const ntfyOutgoing = "mkp-g3-" + slug + "-" + MEM.roomCode + (n.role === "host" ? "-g" : "-h");
   // ntfy.sh still accepts subscriptions on port 443, but since 17 Dec 2026 it
-  // rejects browser publishes from other websites. Keep the same ntfy protocol
-  // and fail over to public ntfy servers that still accept those POSTs.
-  const ntfyHosts = ["ntfy.sh", "ntfy.envs.net", "ntfy.adminforge.de"];
+  // rejects browser publishes from other websites. Use the same ntfy protocol
+  // on public ntfy servers that still accept those POSTs.
+  const ntfyHosts = ["ntfy.envs.net", "ntfy.adminforge.de"];
   const base = "markopoulos/greek3yo/memory/v1/" + MEM_MOD_SLUG + "/" + MEM.roomCode;
   const incoming = base + (n.role === "host" ? "/host" : "/guest");
   const outgoing = base + (n.role === "host" ? "/guest" : "/host");
