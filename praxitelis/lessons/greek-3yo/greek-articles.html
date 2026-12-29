@@ -697,15 +697,30 @@ let voiceName = "maria";
 try { const savedVoice = localStorage.getItem("telis_voice"); if (savedVoice === "nikos" || savedVoice === "maria") voiceName = savedVoice; } catch (e) {}
 function praiseKey() {
   const pool = ["bravo_ola","bravo_mporeis","bravo_katapliktikos","bravo_fantastikos","bravo_teleia","bravo_kataferes","bravo_spoudaios","bravo_mpampas","bravo_akribos","bravo_megalo_agori"];
-  if (!childName || childName.trim() === "Πραξιτέλη" || childName.trim() === "Πραξιτέλης") {
+  if (isDefaultChild()) {
     pool.unshift("bravo_praxiteli", "bravo_mama_praxitelis");
   }
   return pool[Math.floor(Math.random()*pool.length)];
 }
-function voiceSrc(key) {
-  return "audio/" + voiceName + "/" + key + ".mp3";
+const CHILD_PERSONAL_AUDIO = {"bravo": "praise", "bravo_praxiteli": "praise", "bravo_mama_praxitelis": "praise", "menu_memory": "menu_memory_gen", "menu_boxes": "menu_boxes_gen", "welcome_m1": "welcome_m1_gen", "welcome_m2": "welcome_m2_gen", "welcome_m3": "welcome_m3_gen", "welcome_m4": "welcome_m4_gen", "welcome_m5": "welcome_m5_gen", "welcome_m6": "welcome_m6_gen", "welcome_m7": "welcome_m7_gen", "welcome_m8": "welcome_m8_gen", "welcome_m9": "welcome_m9_gen"};
+const CHILD_GENERIC_PRAISE = ["bravo_spoudaios","bravo_teleia","bravo_akribos","bravo_fantastikos","bravo_katapliktikos","bravo_kataferes"];
+function resolveChildAudioKey(key) {
+  if (!Object.prototype.hasOwnProperty.call(CHILD_PERSONAL_AUDIO, key)) return key;
+  let name = childName;
+  try {
+    const saved = localStorage.getItem("telis_child_name");
+    if (saved !== null) name = saved;
+  } catch (e) {}
+  const n = (name || "").trim().normalize("NFC");
+  if (!n || n === "Πραξιτέλης" || n === "Πραξιτέλη") return key;
+  const target = CHILD_PERSONAL_AUDIO[key];
+  if (target === "praise") return CHILD_GENERIC_PRAISE[Math.floor(Math.random() * CHILD_GENERIC_PRAISE.length)];
+  return target;
 }
-const AUDIO = {"adj_charoumenos_f": "adj_charoumenos_f", "adj_charoumenos_m": "adj_charoumenos_m", "adj_charoumenos_p": "adj_charoumenos_p", "adj_dynatos_f": "adj_dynatos_f", "adj_dynatos_m": "adj_dynatos_m", "adj_dynatos_p": "adj_dynatos_p", "adj_etoimos_f": "adj_etoimos_f", "adj_etoimos_m": "adj_etoimos_m", "adj_etoimos_p": "adj_etoimos_p", "adj_exypnos_f": "adj_exypnos_f", "adj_exypnos_m": "adj_exypnos_m", "adj_exypnos_p": "adj_exypnos_p", "adj_grigoros_f": "adj_grigoros_f", "adj_grigoros_m": "adj_grigoros_m", "adj_grigoros_p": "adj_grigoros_p", "adj_kalos_f": "adj_kalos_f", "adj_kalos_m": "adj_kalos_m", "adj_kalos_p": "adj_kalos_p", "adj_kourasmenos_f": "adj_kourasmenos_f", "adj_kourasmenos_m": "adj_kourasmenos_m", "adj_kourasmenos_p": "adj_kourasmenos_p", "adj_megalos_f": "adj_megalos_f", "adj_megalos_m": "adj_megalos_m", "adj_megalos_p": "adj_megalos_p", "again": "again", "bravo": "bravo", "bravo2": "bravo2", "bravo_akribos": "bravo_akribos", "bravo_fantastikos": "bravo_fantastikos", "bravo_kataferes": "bravo_kataferes", "bravo_katapliktikos": "bravo_katapliktikos", "bravo_mama_praxitelis": "bravo_mama_praxitelis", "bravo_megalo_agori": "bravo_megalo_agori", "bravo_mpampas": "bravo_mpampas", "bravo_mporeis": "bravo_mporeis", "bravo_ola": "bravo_ola", "bravo_praxiteli": "bravo_praxiteli", "bravo_spoudaios": "bravo_spoudaios", "bravo_teleia": "bravo_teleia", "done_all": "done_all", "m9_for_baba": "m9_for_baba", "m9_for_christina": "m9_for_christina", "m9_for_giagia": "m9_for_giagia", "m9_for_group": "m9_for_group", "m9_for_mama": "m9_for_mama", "m9_for_nana": "m9_for_nana", "m9_for_pappou": "m9_for_pappou", "m9_for_praxiteli": "m9_for_praxiteli", "m9_menu_art": "m9_menu_art", "m9_menu_say": "m9_menu_say", "m9_menu_wheel": "m9_menu_wheel", "m9_menu_who": "m9_menu_who", "m9_ti_leme": "m9_ti_leme", "m9_wheel_prefix": "m9_wheel_prefix", "menu_sounds": "menu_sounds", "phr_amaxi": "phr_amaxi", "phr_asteri": "phr_asteri", "phr_babas": "phr_babas", "phr_chelona": "phr_chelona", "phr_elefantas": "phr_elefantas", "phr_gata": "phr_gata", "phr_giagia": "phr_giagia", "phr_ilios": "phr_ilios", "phr_kampana": "phr_kampana", "phr_karekla": "phr_karekla", "phr_krokodilos": "phr_krokodilos", "phr_liontari": "phr_liontari", "phr_lykos": "phr_lykos", "phr_mama": "phr_mama", "phr_milo": "phr_milo", "phr_morouli": "phr_morouli", "phr_mpala": "phr_mpala", "phr_pappous": "phr_pappous", "w_xristina": "w_xristina", "w_nana": "w_nana", "phr_xristina": "phr_xristina", "phr_nana": "phr_nana", "w_pappous2": "w_pappous2", "phr_pappous2": "phr_pappous2", "phr_praxitelis": "phr_praxitelis", "phr_psari": "phr_psari", "phr_pyravlos": "phr_pyravlos", "phr_skylos": "phr_skylos", "phr_spiti": "phr_spiti", "phr_thalassa": "phr_thalassa", "phr_treno": "phr_treno", "syl_i2": "syl_i2", "syl_o": "syl_o", "syl_to": "syl_to", "try_again": "try_again", "w_amaxi": "w_amaxi", "w_asteri": "w_asteri", "w_babas": "w_babas", "w_chelona": "w_chelona", "w_elefantas": "w_elefantas", "w_gata": "w_gata", "w_giagia": "w_giagia", "w_ilios": "w_ilios", "w_kampana": "w_kampana", "w_karekla": "w_karekla", "w_krokodilos": "w_krokodilos", "w_liontari": "w_liontari", "w_lykos": "w_lykos", "w_mama": "w_mama", "w_milo": "w_milo", "w_morouli": "w_morouli", "w_mpala": "w_mpala", "w_pappous": "w_pappous", "w_praxitelis": "w_praxitelis", "w_psari": "w_psari", "w_pyravlos": "w_pyravlos", "w_skylos": "w_skylos", "w_spiti": "w_spiti", "w_thalassa": "w_thalassa", "w_treno": "w_treno", "welcome_m9": "welcome_m9"};
+function voiceSrc(key) {
+  return "audio/" + voiceName + "/" + resolveChildAudioKey(key) + ".mp3";
+}
+const AUDIO = {"adj_charoumenos_f": "adj_charoumenos_f", "adj_charoumenos_m": "adj_charoumenos_m", "adj_charoumenos_p": "adj_charoumenos_p", "adj_dynatos_f": "adj_dynatos_f", "adj_dynatos_m": "adj_dynatos_m", "adj_dynatos_p": "adj_dynatos_p", "adj_etoimos_f": "adj_etoimos_f", "adj_etoimos_m": "adj_etoimos_m", "adj_etoimos_p": "adj_etoimos_p", "adj_exypnos_f": "adj_exypnos_f", "adj_exypnos_m": "adj_exypnos_m", "adj_exypnos_p": "adj_exypnos_p", "adj_grigoros_f": "adj_grigoros_f", "adj_grigoros_m": "adj_grigoros_m", "adj_grigoros_p": "adj_grigoros_p", "adj_kalos_f": "adj_kalos_f", "adj_kalos_m": "adj_kalos_m", "adj_kalos_p": "adj_kalos_p", "adj_kourasmenos_f": "adj_kourasmenos_f", "adj_kourasmenos_m": "adj_kourasmenos_m", "adj_kourasmenos_p": "adj_kourasmenos_p", "adj_megalos_f": "adj_megalos_f", "adj_megalos_m": "adj_megalos_m", "adj_megalos_p": "adj_megalos_p", "again": "again", "bravo": "bravo", "bravo2": "bravo2", "bravo_akribos": "bravo_akribos", "bravo_fantastikos": "bravo_fantastikos", "bravo_kataferes": "bravo_kataferes", "bravo_katapliktikos": "bravo_katapliktikos", "bravo_mama_praxitelis": "bravo_mama_praxitelis", "bravo_megalo_agori": "bravo_megalo_agori", "bravo_mpampas": "bravo_mpampas", "bravo_mporeis": "bravo_mporeis", "bravo_ola": "bravo_ola", "bravo_praxiteli": "bravo_praxiteli", "bravo_spoudaios": "bravo_spoudaios", "bravo_teleia": "bravo_teleia", "done_all": "done_all", "m9_for_baba": "m9_for_baba", "m9_for_christina": "m9_for_christina", "m9_for_giagia": "m9_for_giagia", "m9_for_group": "m9_for_group", "m9_for_mama": "m9_for_mama", "m9_for_nana": "m9_for_nana", "m9_for_pappou": "m9_for_pappou", "m9_for_praxiteli": "m9_for_praxiteli", "m9_menu_art": "m9_menu_art", "m9_menu_say": "m9_menu_say", "m9_menu_wheel": "m9_menu_wheel", "m9_menu_who": "m9_menu_who", "m9_ti_leme": "m9_ti_leme", "m9_wheel_prefix": "m9_wheel_prefix", "menu_sounds": "menu_sounds", "phr_amaxi": "phr_amaxi", "phr_asteri": "phr_asteri", "phr_babas": "phr_babas", "phr_chelona": "phr_chelona", "phr_elefantas": "phr_elefantas", "phr_gata": "phr_gata", "phr_giagia": "phr_giagia", "phr_ilios": "phr_ilios", "phr_kampana": "phr_kampana", "phr_karekla": "phr_karekla", "phr_krokodilos": "phr_krokodilos", "phr_liontari": "phr_liontari", "phr_lykos": "phr_lykos", "phr_mama": "phr_mama", "phr_milo": "phr_milo", "phr_morouli": "phr_morouli", "phr_mpala": "phr_mpala", "phr_pappous": "phr_pappous", "w_xristina": "w_xristina", "w_nana": "w_nana", "phr_xristina": "phr_xristina", "phr_nana": "phr_nana", "w_pappous2": "w_pappous2", "phr_pappous2": "phr_pappous2", "phr_praxitelis": "phr_praxitelis", "phr_psari": "phr_psari", "phr_pyravlos": "phr_pyravlos", "phr_skylos": "phr_skylos", "phr_spiti": "phr_spiti", "phr_thalassa": "phr_thalassa", "phr_treno": "phr_treno", "syl_i2": "syl_i2", "syl_o": "syl_o", "syl_to": "syl_to", "try_again": "try_again", "w_amaxi": "w_amaxi", "w_asteri": "w_asteri", "w_babas": "w_babas", "w_chelona": "w_chelona", "w_elefantas": "w_elefantas", "w_gata": "w_gata", "w_giagia": "w_giagia", "w_ilios": "w_ilios", "w_kampana": "w_kampana", "w_karekla": "w_karekla", "w_krokodilos": "w_krokodilos", "w_liontari": "w_liontari", "w_lykos": "w_lykos", "w_mama": "w_mama", "w_milo": "w_milo", "w_morouli": "w_morouli", "w_mpala": "w_mpala", "w_pappous": "w_pappous", "w_praxitelis": "w_praxitelis", "w_psari": "w_psari", "w_pyravlos": "w_pyravlos", "w_skylos": "w_skylos", "w_spiti": "w_spiti", "w_thalassa": "w_thalassa", "w_treno": "w_treno", "welcome_m9": "welcome_m9", "menu_memory_gen": "menu_memory_gen", "menu_boxes_gen": "menu_boxes_gen", "welcome_m1_gen": "welcome_m1_gen", "welcome_m2_gen": "welcome_m2_gen", "welcome_m3_gen": "welcome_m3_gen", "welcome_m4_gen": "welcome_m4_gen", "welcome_m5_gen": "welcome_m5_gen", "welcome_m6_gen": "welcome_m6_gen", "welcome_m7_gen": "welcome_m7_gen", "welcome_m8_gen": "welcome_m8_gen", "welcome_m9_gen": "welcome_m9_gen"};
 
 const ART_AUDIO = { o: "syl_o", i: "syl_i2", to: "syl_to" };
 const ART_LABEL = { o: "Ο", i: "Η", to: "ΤΟ" };
@@ -720,20 +735,74 @@ function safeSetLS(k, v) {
 let speechRate = parseFloat(safeGetLS("telis_speech_rate", "1")) || 1;
 let childName = (safeGetLS("telis_child_name", "Πραξιτέλη") || "Πραξιτέλη").trim() || "Πραξιτέλη";
 
-function vocative(name) {
-  const n = (name || "Πραξιτέλης").trim();
-  if (!n) return "Πραξιτέλη";
+
+const ORIGINAL_CHILD_TITLE = document.title;
+function escapeChildHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function persistChildName() {
+  try { localStorage.setItem("telis_child_name", childName); } catch (e) {}
+}
+function syncChildNameFromStorage() {
+  try {
+    childName = (localStorage.getItem("telis_child_name") || "").trim() || "Πραξιτέλη";
+  } catch (e) {}
+  applyChildName();
+}
+function applyChildNameExtras() {
+  const v = vocativeOf(childName);
+  document.title = isDefaultChild()
+    ? ORIGINAL_CHILD_TITLE
+    : ORIGINAL_CHILD_TITLE.replace(/Πραξιτέλης|Πραξιτέλη/g, () => v);
+  const inp = document.getElementById("childName");
+  if (inp) {
+    inp.placeholder = isDefaultChild() ? "π.χ. Πραξιτέλη, Παναγιώτη" : "π.χ. Κώστα, Παναγιώτη";
+    if (document.activeElement !== inp) inp.value = childName;
+  }
+}
+function saveChildNameInput() {
+  childName = document.getElementById("childName").value.trim() || "Πραξιτέλη";
+  persistChildName();
+  stopPersonalizedChildAudio();
+  applyChildName();
+}
+function installChildNameSync() {
+  window.addEventListener("storage", e => {
+    if (e.key === "telis_child_name" || e.key === null) {
+      syncChildNameFromStorage();
+      stopPersonalizedChildAudio();
+    }
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) syncChildNameFromStorage();
+  });
+  document.getElementById("childName").addEventListener("change", saveChildNameInput);
+}
+
+function stopPersonalizedChildAudio() {
+  if (isDefaultChild()) return;
+  const a = curAudio;
+  if (!a) return;
+  const key = decodeURIComponent((a.currentSrc || a.src || "").split("/").pop().replace(/\.mp3(?:[?#].*)?$/, ""));
+  if (typeof CHILD_PERSONAL_AUDIO !== "undefined" && Object.prototype.hasOwnProperty.call(CHILD_PERSONAL_AUDIO, key)) stopAudio();
+}
+function vocativeOf(name) {
+  const n = (name || "").trim().normalize("NFC");
+  if (!n || n === "Πραξιτέλης" || n === "Πραξιτέλη") return "Πραξιτέλη";
   if (n.endsWith("ης") || n.endsWith("ής")) return n.slice(0, -1);
   if (n.endsWith("ος") || n.endsWith("ός")) return n.slice(0, -2) + "ε";
   if (n.endsWith("ας") || n.endsWith("άς")) return n.slice(0, -1);
   return n;
 }
-
+function vocative(name) { return vocativeOf(name); }
+function isDefaultChild() {
+  const n = (childName || "").trim().normalize("NFC");
+  return !n || n === "Πραξιτέλης" || n === "Πραξιτέλη";
+}
 function applyChildName() {
-  const voc = vocative(childName);
+  const voc = vocativeOf(childName);
   document.querySelectorAll(".voc").forEach(el => el.textContent = voc);
-  const inp = document.getElementById("childName");
-  if (inp && document.activeElement !== inp) inp.value = childName;
+  applyChildNameExtras();
 }
 
 function updateRateUI() {
@@ -865,7 +934,7 @@ function playSeq(keys, onDone) {
 }
 
 function playWelcome() {
-  if (childName === "Πραξιτέλης" || childName === "Πραξιτέλη") {
+  if (isDefaultChild()) {
     playClip("welcome_m9");
   } else if (window.speechSynthesis) {
     stopAudio();
@@ -1401,17 +1470,16 @@ const settingsEl = document.getElementById("settings");
 document.querySelectorAll("[data-settings]").forEach(b => {
   b.onclick = () => {
     updateRateUI();
-    applyChildName();
+    syncChildNameFromStorage();
     settingsEl.classList.add("show");
   };
 });
 document.getElementById("settingsClose").onclick = () => {
-  const v = document.getElementById("childName").value.trim();
-  childName = v || "Πραξιτέλη";
-  safeSetLS("telis_child_name", childName);
-  applyChildName();
+  saveChildNameInput();
   settingsEl.classList.remove("show");
 };
+document.getElementById("childName").addEventListener("input", saveChildNameInput);
+installChildNameSync();
 document.querySelectorAll(".rate-btn").forEach(b => {
   b.onclick = () => {
     speechRate = parseFloat(b.dataset.rate) || 1;
