@@ -1658,6 +1658,7 @@ function memShowLobby(show) {
   memSyncPairSelectors();
 }
 function memCleanupNet() {
+  memUnbindNetResume();
   memRelayClose(MEM.net);
   memClearNetTimers(true);
   MEM.net = null;
@@ -1858,10 +1859,11 @@ function memNewNetState(role) {
   memCleanupNet();
   MEM.role = role;
   MEM.myPlayer = role === "host" ? 1 : 2;
-  const n = { role, retry: 0, timeout: 0, started: false, failed: false, lastStart: null, round: 0 };
+  const n = { role, retry: 0, timeout: 0, started: false, failed: false, lastStart: null, round: 0, peerFailed: false, relayFailed: false };
   MEM.net = n;
   const ft = document.getElementById("memLobbyFoot");
   if (ft) ft.hidden = true;
+  memBindNetResume();
   return n;
 }
 function memPeerOptions() {
@@ -1887,16 +1889,80 @@ function memPeerError(err, code) {
   if (type === "webrtc") return "Οι δύο συσκευές δεν μπόρεσαν να συνδεθούν μεταξύ τους. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλο δίκτυο.";
   return "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.";
 }
+let memNetResumeBound = false;
+function memOnNetResume() {
+  const n = MEM.net;
+  if (!n || n.started || n.failed) return;
+  if (document.visibilityState === "hidden") return;
+  const r = n.relay;
+  if (!r || r.closed) return;
+  const ws = r.ws;
+  if (ws && ws.readyState !== 2 && ws.readyState !== 3) return;
+  if (typeof r.reconnect === "function") r.reconnect();
+}
+function memBindNetResume() {
+  if (memNetResumeBound) return;
+  memNetResumeBound = true;
+  document.addEventListener("visibilitychange", memOnNetResume);
+  window.addEventListener("online", memOnNetResume);
+}
+function memUnbindNetResume() {
+  if (!memNetResumeBound) return;
+  memNetResumeBound = false;
+  document.removeEventListener("visibilitychange", memOnNetResume);
+  window.removeEventListener("online", memOnNetResume);
+}
+function memHostRevealLobby(n) {
+  if (!n || MEM.net !== n || n.role !== "host" || n.started || MEM.conn) return;
+  const wrapEl = document.getElementById("memCodeWrap");
+  if (wrapEl) wrapEl.hidden = false;
+  memClearNetTimers(true);
+  memSetLobbyStatus("Περιμένουμε τον Παίκτη 2… (Κωδικός: " + MEM.roomCode + ")", false);
+}
+function memGuestStartRelayFallback(n) {
+  if (!n || MEM.net !== n || n.role !== "guest" || n.started || n.usingRelay) return;
+  const r = n.relay;
+  if (r && typeof r.beginGuestFallback === "function") r.beginGuestFallback();
+}
+function memPeerTransportFailed(n, err, code, loadFailed) {
+  if (!n || MEM.net !== n || n.failed) return;
+  n.peerFailed = true;
+  const type = err && err.type ? err.type : "network";
+  const relayReady = !!(n.relay && n.relay.ready);
+  if (n.role === "host" && type === "unavailable-id" && !relayReady) {
+    memRoomFail(memPeerError(err, code));
+    return;
+  }
+  if (n.role === "guest" && !n.started && !n.usingRelay) memGuestStartRelayFallback(n);
+  if (!n.relayFailed) return;
+  if (n.started && MEM.conn && MEM.conn.open) return;
+  const message = loadFailed
+    ? "Δεν ήταν δυνατή η φόρτωση της σύνδεσης για 2 συσκευές. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά."
+    : memPeerError(err, code);
+  memRoomFail(message);
+}
+function memRelayTransportFailed(n) {
+  if (!n || MEM.net !== n || n.failed) return;
+  n.relayFailed = true;
+  if (!n.peerFailed) return;
+  if (n.started) return;
+  memRoomFail("Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.");
+}
 function memWatchPeer(peer, n, code) {
+  peer.on("open", () => {
+    if (MEM.net !== n) return;
+    n.peerFailed = false;
+  });
   peer.on("error", err => {
     if (MEM.net !== n) return;
     if (n.usingRelay) return;
     // A signaling interruption does not necessarily interrupt an established game.
     if (n.started && MEM.conn && MEM.conn.open && err && ["network","socket-error","socket-closed","server-error"].includes(err.type)) return;
-    memRoomFail(memPeerError(err, code));
+    memPeerTransportFailed(n, err, code);
   });
   peer.on("disconnected", () => {
     if (MEM.net !== n || peer.destroyed) return;
+    if (!n.started && !n.usingRelay) memPeerTransportFailed(n, { type: "network" }, code);
     setTimeout(() => {
       if (MEM.net !== n || peer.destroyed || !peer.disconnected) return;
       try { peer.reconnect(); } catch (e) {}
@@ -1937,7 +2003,7 @@ function memRelayPrepare(n) {
   const outgoing = base + (n.role === "host" ? "/guest" : "/host");
   const r = { id, peerId: null, ready: false, closed: false, ws: null, conn: null, interval: 0, attempt: 0, lastSeen: Date.now() };
   n.relay = r;
-  const brokers = ["wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081/mqtt"];
+  const brokers = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
   const str = value => {
     const b = enc.encode(value);
     return [b.length >> 8, b.length & 255, ...b];
@@ -2000,7 +2066,8 @@ function memRelayPrepare(n) {
   function beginGuestFallback() {
     if (MEM.net !== n || r.closed || n.started) return;
     if (!r.ready) {
-      if (Date.now() - r.requestedAt < 5000) setTimeout(beginGuestFallback, 250);
+      const waitFrom = r.requestedAt || Date.now();
+      if (Date.now() - waitFrom < 5000) setTimeout(beginGuestFallback, 250);
       return;
     }
     if (!n.usingRelay) {
@@ -2008,6 +2075,7 @@ function memRelayPrepare(n) {
       publish("join", { maxPairs: memCalcMaxPairs(), lesson: MEM_MOD_SLUG });
     }
   }
+  r.beginGuestFallback = beginGuestFallback;
   function receive(msg) {
     if (!msg || typeof msg !== "object" || MEM.net !== n || r.closed) return;
     if (msg.from === id) return;
@@ -2045,11 +2113,17 @@ function memRelayPrepare(n) {
 
   function connect() {
     if (r.closed || MEM.net !== n) return;
-    if (r.attempt >= brokers.length) return;
+    if (r.connecting) return;
+    if (r.attempt >= brokers.length) {
+      r.connecting = false;
+      memRelayTransportFailed(n);
+      return;
+    }
+    r.connecting = true;
     const index = r.attempt;
     let ws;
     try { ws = new WebSocket(brokers[index], "mqtt"); }
-    catch (e) { r.attempt++; connect(); return; }
+    catch (e) { r.connecting = false; r.attempt++; connect(); return; }
     r.ws = ws;
     ws.binaryType = "arraybuffer";
     let buffer = new Uint8Array(0);
@@ -2057,6 +2131,7 @@ function memRelayPrepare(n) {
     function next() {
       if (switched || r.closed || MEM.net !== n) return;
       switched = true;
+      r.connecting = false;
       const wasReady = r.ready;
       r.ready = false;
       if (n.usingRelay && wasReady) {
@@ -2108,6 +2183,10 @@ function memRelayPrepare(n) {
           clearTimeout(connectTimer);
           if (body[2] === 128) { ws.close(); next(); return; }
           r.ready = true;
+          r.connecting = false;
+          n.relayFailed = false;
+          if (n.role === "host") memHostRevealLobby(n);
+          if (n.role === "guest" && n.peerFailed && !n.started && !n.usingRelay) beginGuestFallback();
         } else if (type === 3) {
           const topicLen = (body[0] << 8) | body[1];
           try { receive(JSON.parse(dec.decode(body.slice(2 + topicLen)))); } catch (e) {}
@@ -2115,6 +2194,16 @@ function memRelayPrepare(n) {
       }
     };
   }
+  r.reconnect = () => {
+    if (r.closed || MEM.net !== n || n.started || n.failed) return;
+    const ws = r.ws;
+    if (ws && ws.readyState !== 2 && ws.readyState !== 3) return;
+    r.attempt = 0;
+    r.ready = false;
+    r.connecting = false;
+    n.relayFailed = false;
+    connect();
+  };
   connect();
   r.interval = setInterval(() => {
     if (r.closed || MEM.net !== n) return;
@@ -2284,6 +2373,7 @@ async function memHostRoom() {
   memSetLobbyStatus("Σύνδεση με διακομιστή…", false);
   memArmTimeout(n, "Ο διακομιστής δεν απάντησε σε 10 δευτερόλεπτα. Δοκιμάστε ξανά.", 10000);
   memUpdateCount();
+  memRelayPrepare(n);
   try {
     const PeerCtor = await memLoadPeerJS();
     if (MEM.net !== n) return;
@@ -2292,12 +2382,8 @@ async function memHostRoom() {
     memWatchPeer(peer, n, code);
     peer.on("open", () => {
       if (MEM.net !== n) return;
-      if (wrapEl) wrapEl.hidden = false;
-      memRelayPrepare(n);
-      if (!MEM.conn) {
-        memClearNetTimers(true);
-        memSetLobbyStatus("Περιμένουμε τον Παίκτη 2… (Κωδικός: " + code + ")", false);
-      }
+      n.peerFailed = false;
+      memHostRevealLobby(n);
     });
     peer.on("connection", conn => {
       if (MEM.net !== n || n.usingRelay) { try { conn.close(); } catch (e) {} return; }
@@ -2308,7 +2394,7 @@ async function memHostRoom() {
       memAttachConn(conn, "host");
     });
   } catch (e) {
-    if (MEM.net === n) memRoomFail("Δεν ήταν δυνατή η φόρτωση της σύνδεσης για 2 συσκευές. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.");
+    if (MEM.net === n) memPeerTransportFailed(n, { type: "network" }, code, true);
   }
 }
 async function memJoinRoom(codeRaw) {
@@ -2324,6 +2410,7 @@ async function memJoinRoom(codeRaw) {
   memUpdateCount();
   memSetLobbyStatus("Σύνδεση με διακομιστή…", false);
   memArmTimeout(n, "Η σύνδεση με το δωμάτιο " + code + " δεν ολοκληρώθηκε σε 10 δευτερόλεπτα. Ελέγξτε τον κωδικό και ότι και οι δύο συσκευές είναι στο ίδιο μάθημα.", 10000);
+  memRelayPrepare(n);
   try {
     const PeerCtor = await memLoadPeerJS();
     if (MEM.net !== n) return;
@@ -2332,10 +2419,10 @@ async function memJoinRoom(codeRaw) {
     memWatchPeer(peer, n, code);
     peer.on("open", () => {
       if (MEM.net !== n) return;
+      n.peerFailed = false;
       // Reopening the signaling connection must not create a second game connection.
       if (MEM.conn) return;
       memSetLobbyStatus("Σύνδεση με Παίκτη 1…", false);
-      memRelayPrepare(n);
       try {
         const conn = peer.connect("greek3yo-" + MEM_MOD_SLUG + "-" + code, {
           serialization: "json", reliable: true,
@@ -2344,11 +2431,11 @@ async function memJoinRoom(codeRaw) {
         if (!conn) throw new Error("Connection unavailable");
         memAttachConn(conn, "guest");
       } catch (e) {
-        memRoomFail("Δεν ήταν δυνατή η σύνδεση με τον Παίκτη 1. Δοκιμάστε ξανά.");
+        memPeerTransportFailed(n, { type: "webrtc" }, code);
       }
     });
   } catch (e) {
-    if (MEM.net === n) memRoomFail("Δεν ήταν δυνατή η φόρτωση της σύνδεσης για 2 συσκευές. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.");
+    if (MEM.net === n) memPeerTransportFailed(n, { type: "network" }, code, true);
   }
 }
 function memReveal(card) {
