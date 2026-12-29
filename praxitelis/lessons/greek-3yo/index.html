@@ -324,5 +324,32 @@
       Praxitelis's Greek Language Playground
     </footer>
   </div>
+<script>
+(function() {
+  const originalTitle = document.title;
+  const badge = document.querySelector(".badge");
+  const footer = document.querySelector("footer");
+  const originalBadge = badge.textContent;
+  const originalFooter = footer.textContent;
+  function vocativeOf(name) {
+    const n = (name || "").trim().normalize("NFC");
+    return !n || n === "Πραξιτέλης" || n === "Πραξιτέλη" ? "Πραξιτέλη" : n;
+  }
+  function applyChildName() {
+    let name = "";
+    try { name = (localStorage.getItem("telis_child_name") || "").trim().normalize("NFC"); } catch (e) {}
+    const v = vocativeOf(name);
+    const isDefault = !name || name === "Πραξιτέλης" || name === "Πραξιτέλη";
+    badge.textContent = isDefault ? originalBadge : "🇬🇷 Ελληνικά — " + v;
+    document.title = isDefault ? originalTitle : "Ελληνικά — " + v + " — Μαθήματα";
+    footer.textContent = isDefault ? originalFooter : v + " — Greek Language Playground";
+  }
+  applyChildName();
+  window.addEventListener("pageshow", applyChildName);
+  window.addEventListener("storage", e => {
+    if (e.key === "telis_child_name" || e.key === null) applyChildName();
+  });
+})();
+</script>
 </body>
 </html>
